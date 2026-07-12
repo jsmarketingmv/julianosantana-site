@@ -3,17 +3,23 @@
 
   var PILARES = [
     {side:"acao", name:"Atitude", icon:"ic-atitude", explain:"Atitude é movimento e coragem. É se permitir andar mesmo sem todas as respostas, com margem pra errar e sabedoria pra corrigir a rota no caminho. Ninguém começa pronto, a gente fica pronto caminhando.",
-      qs:["Quando vejo uma oportunidade, eu ajo antes de ter todas as garantias.","Não fico esperando o momento perfeito pra dar o primeiro passo.","Prefiro uma decisão imperfeita hoje a uma decisão perfeita que nunca chega."]},
+      qs:["Quando vejo uma oportunidade, eu ajo antes de ter todas as garantias.","Não fico esperando o momento perfeito pra dar o primeiro passo.","Prefiro uma decisão imperfeita hoje a uma decisão perfeita que nunca chega."],
+      iaQ:"Eu vejo a IA como oportunidade pra crescer, não como uma ameaça que vai me substituir."},
     {side:"acao", name:"Verdade", icon:"ic-verdade", explain:"Verdade é enxergar seu negócio como ele realmente é, com carinho e sem se enganar. No começo pode incomodar, mas é nesse chão honesto que tudo que é firme se constrói.",
-      qs:["Eu encaro os números e a real do meu negócio, mesmo quando doem.","Prometo pro meu cliente só aquilo que consigo entregar de verdade.","Sei exatamente onde meu negócio está travando neste momento."]},
+      qs:["Eu encaro os números e a real do meu negócio, mesmo quando doem.","Prometo pro meu cliente só aquilo que consigo entregar de verdade.","Sei exatamente onde meu negócio está travando neste momento."],
+      iaQ:"Eu sei, de verdade, como a IA já está mudando o meu mercado, sem me enganar sobre isso."},
     {side:"acao", name:"Resiliência", icon:"ic-resiliencia", explain:"Resiliência é seguir quando a trilha aperta. Todo caminho que vale a pena tem subida, e cansar faz parte. O que conta é ter fôlego pra continuar no seu ritmo, um passo de cada vez.",
-      qs:["Quando o caminho aperta, eu adapto a rota em vez de parar.","Já levei quedas no negócio e continuei mesmo assim.","Mantenho o ritmo mesmo quando os resultados demoram a aparecer."]},
+      qs:["Quando o caminho aperta, eu adapto a rota em vez de parar.","Já levei quedas no negócio e continuei mesmo assim.","Mantenho o ritmo mesmo quando os resultados demoram a aparecer."],
+      iaQ:"Mesmo sem entender tudo de IA, eu sigo testando e aprendendo, no meu ritmo."},
     {side:"reacao", name:"Empatia", icon:"ic-empatia", explain:"Empatia é sentir quem está do outro lado. Quando você entende de verdade a dor e o desejo de quem compra, o mercado responde, porque as pessoas percebem na hora quando são vistas.",
-      qs:["Eu sei, de verdade, por que meu cliente compra de mim.","Consigo enxergar minha oferta pelos olhos de quem paga por ela.","Escuto meu cliente mais do que falo da minha solução."]},
+      qs:["Eu sei, de verdade, por que meu cliente compra de mim.","Consigo enxergar minha oferta pelos olhos de quem paga por ela.","Escuto meu cliente mais do que falo da minha solução."],
+      iaQ:"Eu entendo o que meu cliente passou a esperar de mim depois que a IA virou parte do dia a dia dele."},
     {side:"reacao", name:"Confiança", icon:"ic-confianca", explain:"Confiança se constrói devagar, uma entrega de cada vez. Ela não vem de promessa bonita, vem da constância de quem cumpre o combinado. E cada vez que você cumpre, ela cresce.",
-      qs:["Meus clientes confiam em mim pela constância, não pela propaganda.","Tenho reputação construída ao longo do tempo, não de uma campanha.","As pessoas sabem exatamente o que esperar quando fecham comigo."]},
+      qs:["Meus clientes confiam em mim pela constância, não pela propaganda.","Tenho reputação construída ao longo do tempo, não de uma campanha.","As pessoas sabem exatamente o que esperar quando fecham comigo."],
+      iaQ:"Uso ferramentas de IA sem abrir mão da minha voz e da confiança que construí com quem me acompanha."},
     {side:"reacao", name:"Fidelidade", icon:"ic-fidelidade", explain:"Fidelidade é quando o cliente volta porque teve resultado, e ainda leva seu nome adiante. É a prova mais bonita de que o seu trabalho tocou alguém de verdade.",
-      qs:["Boa parte da minha receita vem de quem já é cliente e volta.","As pessoas me indicam porque tiveram resultado, não só porque gostaram.","Meus clientes voltam sem eu precisar puxar com desconto."]}
+      qs:["Boa parte da minha receita vem de quem já é cliente e volta.","As pessoas me indicam porque tiveram resultado, não só porque gostaram.","Meus clientes voltam sem eu precisar puxar com desconto."],
+      iaQ:"Mesmo com tanta oferta gerada por IA no mercado, meus clientes continuam escolhendo voltar pra mim."}
   ];
 
   var SCALE = [
@@ -26,9 +32,12 @@
 
   var WHATSAPP = "5547984079480";
   var GRUPO_LINK = "https://chat.whatsapp.com/ECQvwH1c3uTA94Js3yWiKX?s=cl&p=i&ilr=0";
+  var UM_A_UM_LINK = "/diagnostico/";
+  var CRYIA_LINK = "https://www.cryia.com.br/cryia/";
 
   var lead = {nome:"", email:"", wpp:""};
   var answers = PILARES.map(function(){return [null,null,null];});
+  var iaAnswers = PILARES.map(function(){return null;});
   var current = 0;
   var isSubmitting = false;
 
@@ -76,7 +85,8 @@
           '<div class="pilar-head"><span class="pilar-num">0'+(i+1)+'</span><span class="pilar-name">'+p.name+'</span></div>'+
           '<p class="pilar-explain">'+p.explain+'</p>'+
         '</div>'+
-      '</div>';
+      '</div>'+
+      '<div class="q-group-label">Sobre comportamento empreendedor</div>';
 
     p.qs.forEach(function(q,qi){
       html += '<div class="q '+qClass+'" data-q="'+qi+'"><p class="q-text">'+q+'</p><div class="scale" role="group" aria-label="'+q+'">';
@@ -86,26 +96,41 @@
       });
       html += '</div></div>';
     });
+
+    html += '<div class="q-group-label ia">Sobre inteligência artificial</div>'+
+      '<div class="q '+qClass+'" data-q="ia"><p class="q-text">'+p.iaQ+'</p><div class="scale" role="group" aria-label="'+p.iaQ+'">';
+    SCALE.forEach(function(sc){
+      var pressed = iaAnswers[i]===sc.v?'true':'false';
+      html += '<button type="button" data-v="'+sc.v+'" aria-pressed="'+pressed+'">'+sc.t+'</button>';
+    });
+    html += '</div></div>';
+
     el("quiz-body").innerHTML = html;
 
     el("quiz-body").querySelectorAll(".q").forEach(function(g){
-      var qi = parseInt(g.getAttribute("data-q"),10);
+      var qAttr = g.getAttribute("data-q");
       g.querySelectorAll(".scale button").forEach(function(b){
         b.addEventListener("click",function(){
-          answers[i][qi]=parseFloat(b.getAttribute("data-v"));
+          var v = parseFloat(b.getAttribute("data-v"));
+          if(qAttr==="ia"){ iaAnswers[i]=v; } else { answers[i][parseInt(qAttr,10)]=v; }
           g.querySelectorAll(".scale button").forEach(function(x){x.setAttribute("aria-pressed","false");});
           b.setAttribute("aria-pressed","true");
           updateNext();
         });
       });
     });
-    el("back-btn").textContent = i===0 ? "Voltar" : "Voltar";
+    el("back-btn").textContent = "Voltar";
     el("next-btn").textContent = i===5 ? "Ver meu laudo" : "Continuar";
     updateNext();
   }
-  function complete(i){return answers[i].every(function(v){return v!==null;});}
+  function complete(i){return answers[i].every(function(v){return v!==null;}) && iaAnswers[i]!==null;}
   function updateNext(){el("next-btn").disabled = !complete(current);}
   function pilarScore(i){return (answers[i][0]+answers[i][1]+answers[i][2])/3;}
+  function iaIndex(){
+    var sum=0;
+    for(var i=0;i<iaAnswers.length;i++) sum+=iaAnswers[i];
+    return sum/iaAnswers.length;
+  }
 
   function computeLaudo(){
     var acao = (pilarScore(0)+pilarScore(1)+pilarScore(2))/3;
@@ -150,20 +175,48 @@
     });
     el("bars").innerHTML = barsHtml;
 
+    var ia = iaIndex();
+    var iaBand = band(ia);
+    el("ia-score").innerHTML = round1(ia)+'<small>/10</small>';
+    el("ia-band").textContent = iaBand.label;
+    var iaEyebrow, iaTitle, iaBody;
+    if(iaBand.k==="forca"){
+      iaEyebrow="Adaptação à IA";
+      iaTitle=pre+"você já anda lado a lado com a IA.";
+      iaBody="A IA já virou ferramenta de trabalho no seu dia a dia, não motivo de medo. Esse é um terreno raro, e é exatamente esse tipo de postura que separa quem lidera a mudança de quem só reage a ela.";
+    } else if(iaBand.k==="firme"){
+      iaEyebrow="Adaptação à IA";
+      iaTitle=pre+"você já usa a IA a seu favor, mas ainda dá pra ir mais fundo.";
+      iaBody="Você não está de fora dessa mudança, já testa, já usa, já entende o valor. O próximo passo é transformar isso em rotina, não em exceção.";
+    } else if(iaBand.k==="constru"){
+      iaEyebrow="Adaptação à IA";
+      iaTitle=pre+"a IA ainda é mais dúvida do que ferramenta no seu dia a dia.";
+      iaBody="Isso também é ponto de partida. Ninguém nasce pronto pra essa mudança, e dá tempo de se colocar no jogo antes que ele passe por cima.";
+    } else {
+      iaEyebrow="Adaptação à IA";
+      iaTitle=pre+"a IA ainda não faz parte da sua rota.";
+      iaBody="E ela já está mudando o terreno que você pisa. Não precisa entender tudo de uma vez, precisa só dar o primeiro passo.";
+    }
+    el("ia-eyebrow").textContent = iaEyebrow;
+    el("ia-title").textContent = iaTitle;
+    el("ia-body").textContent = iaBody;
+
     el("rota-body").textContent = (nome?nome+", ":"")+"esse pré-diagnóstico já aponta onde a sua rota pede atenção. No Diagnóstico Ação & Reação 1:1 eu sento com você, escuto a sua dor e escolho uma ferramenta sob medida pro seu momento pra a gente traçar, juntos, o primeiro trecho da sua caminhada.";
 
-    var msg = "Oi Juliano! Fiz o Autodiagnóstico Ação e Reação e quero conversar com você.\n\n"+
+    var msg = "Oi Juliano! Fiz o Fast Diagnóstico Ação e Reação e quero conversar com você.\n\n"+
       "Meu pré-diagnóstico:\n"+
       "Ação " + round1(acao) + " (" + band(acao).label + ") · Reação " + round1(reacao) + " (" + band(reacao).label + ")\n"+
-      "Pilar mais frágil: " + PILARES[weakIdx].name + " (" + round1(weakVal) + ")\n\n"+
+      "Pilar mais frágil: " + PILARES[weakIdx].name + " (" + round1(weakVal) + ")\n"+
+      "Índice de Adaptação à IA: " + round1(ia) + " (" + iaBand.label + ")\n\n"+
       "Por pilar:\n"+
       "Atitude " + round1(pilarScore(0)) + " · Verdade " + round1(pilarScore(1)) + " · Resiliência " + round1(pilarScore(2)) + "\n"+
       "Empatia " + round1(pilarScore(3)) + " · Confiança " + round1(pilarScore(4)) + " · Fidelidade " + round1(pilarScore(5)) +
       (lead.nome ? ("\n\nSou " + lead.nome + ".") : "");
-    el("rota-cta").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+    el("rota-cta-whats").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+    el("rota-cta-1a1").href = UM_A_UM_LINK;
 
-    var canal = lead.wpp ? ("no WhatsApp <b>"+lead.wpp+"</b>") : ("no e-mail <b>"+lead.email+"</b>");
-    el("rota-sent").innerHTML = "Ao tocar, seu WhatsApp abre com o pré-diagnóstico já preenchido pra você me chamar. O laudo completo também chega "+canal+", com o convite do grupo junto.";
+    var canal = lead.wpp ? "no seu WhatsApp" : "no seu e-mail";
+    el("rota-sent").innerHTML = "O laudo completo chega "+canal+", com o convite do grupo junto.";
 
     show("step-laudo");
     el("progress-fill").style.width="100%";
@@ -171,10 +224,10 @@
       el("bars").querySelectorAll(".bar-fill").forEach(function(b){b.style.width=b.getAttribute("data-w")+"%";});
     });});
 
-    submitToBrevo(acao, reacao, weakIdx, weakVal);
+    submitToBrevo(acao, reacao, weakIdx, weakVal, ia);
   }
 
-  function submitToBrevo(acao, reacao, weakIdx, weakVal){
+  function submitToBrevo(acao, reacao, weakIdx, weakVal, ia){
     if(isSubmitting) return;
     isSubmitting = true;
 
@@ -191,7 +244,8 @@
       confianca: Math.round(pilarScore(4)*10)/10,
       fidelidade: Math.round(pilarScore(5)*10)/10,
       pilar_fraco: PILARES[weakIdx].name,
-      nota_fraco: Math.round(weakVal*10)/10
+      nota_fraco: Math.round(weakVal*10)/10,
+      indice_ia: Math.round(ia*10)/10
     };
 
     fetch("/api/diagnostico", {
@@ -226,10 +280,14 @@
       el("group-btn").textContent="Boa, "+(firstName()||"peregrino")+"! O convite do grupo vai junto com o seu laudo.";
       el("group-btn").disabled=true;
     });
+    el("cryia-btn") && el("cryia-btn").addEventListener("click",function(){
+      window.open(CRYIA_LINK, "_blank");
+    });
     el("restart-btn").addEventListener("click",function(){
       answers=PILARES.map(function(){return [null,null,null];});
+      iaAnswers=PILARES.map(function(){return null;});
       current=0;
-      el("rota-cta").href="#";
+      el("rota-cta-whats").href="#";
       el("group-btn").disabled=false;el("group-btn").innerHTML="Entra no grupo Ação &amp; Reação e caminha comigo &rarr;";
       isSubmitting=false;
       show("step-intro");
