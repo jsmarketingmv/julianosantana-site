@@ -2,6 +2,14 @@
 
 Memória de contexto do repositório. Atualizado em: 2026-06-13.
 
+## Sessões com gatilho
+
+Quando o Juliano abrir uma sessão com uma destas frases, leia o briefing ANTES de qualquer coisa:
+
+| Gatilho | Briefing |
+|---|---|
+| `UPDATE SITE Juliano Santana` | `docs/sessoes/UPDATE-SITE-Juliano-Santana.md` (o site virou institucional em 06/11/2026: ele, a carreira, Ação & Reação e o NORTE DO MARKETING) |
+
 ---
 
 ## Proprietário
