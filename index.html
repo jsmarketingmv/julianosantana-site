@@ -121,6 +121,8 @@
     .numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
     .numeros strong{display:block;font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,5vw,4.2rem);line-height:1;letter-spacing:-.03em}
     .numeros strong em{font-style:italic;color:var(--laranja-tinta)}
+    .numeros strong.km{white-space:nowrap}
+    .numeros strong.km em{font-size:.5em;margin-left:.12em;letter-spacing:0}
     .numeros span{display:block;margin-top:10px;color:var(--tinta-2);font-size:1rem}
     @media (max-width:800px){.numeros{grid-template-columns:repeat(2,1fr);gap:40px 24px}}
 
@@ -387,7 +389,7 @@
       <div class="wrap numeros">
         <div class="surge"><strong>25<em>+</em></strong><span>anos de comunicação e marketing</span></div>
         <div class="surge"><strong>37</strong><span>países percorridos</span></div>
-        <div class="surge"><strong>2.100<em> km</em></strong><span>de trilha só em 2023</span></div>
+        <div class="surge"><strong class="km">2.100<em>km</em></strong><span>caminhados só em 2023</span></div>
         <div class="surge"><strong>2<em> topos</em></strong><span>Kilimanjaro e Huayna Potosí</span></div>
       </div>
     </section>
