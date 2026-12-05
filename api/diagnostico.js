@@ -1,3 +1,220 @@
+// Diagnóstico Ação & Reação: grava o contato no Brevo e envia o resultado por e-mail.
+// Os textos do e-mail acompanham os da página /diagnostico/fast/ (ar.js). Mudou lá, muda aqui.
+
+const SITE = 'https://www.julianosantana.com.br';
+const MENTORIA = `${SITE}/?assunto=mentoria#contato`;
+const VIVER = 'https://viverinegociavel.com';
+
+const PILARES = [
+  { campo: 'atitude', nome: 'Atitude', lado: 'acao' },
+  { campo: 'verdade', nome: 'Verdade', lado: 'acao' },
+  { campo: 'resiliencia', nome: 'Resiliência', lado: 'acao' },
+  { campo: 'empatia', nome: 'Empatia', lado: 'reacao' },
+  { campo: 'confianca', nome: 'Confiança', lado: 'reacao' },
+  { campo: 'fidelidade', nome: 'Fidelidade', lado: 'reacao' },
+];
+
+const num = (v) => {
+  const n = parseFloat(v);
+  return Number.isFinite(n) ? Math.min(10, Math.max(0, n)) : 0;
+};
+const um = (n) => (Math.round(n * 10) / 10).toString().replace('.', ',');
+const esc = (s) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function faixa(s) {
+  if (s >= 8) return { k: 'forca', label: 'Força de rota' };
+  if (s >= 6) return { k: 'firme', label: 'Caminho firme' };
+  if (s >= 4) return { k: 'constru', label: 'Em construção' };
+  return { k: 'cego', label: 'Pede cuidado' };
+}
+
+// Monta o e-mail. Exportado à parte para dar para testar sem enviar nada.
+export function montarEmail(d) {
+  const nome = String(d.nome || '').trim();
+  const primeiro = nome.split(/\s+/)[0] || '';
+  const pre = primeiro ? `${primeiro}, ` : '';
+  const acao = num(d.acao);
+  const reacao = num(d.reacao);
+  const ia = d.indice_ia === undefined || d.indice_ia === null || d.indice_ia === '' ? null : num(d.indice_ia);
+  const notas = PILARES.map((p) => ({ ...p, nota: num(d[p.campo]) }));
+
+  // pilar que mais pede cuidado: o que veio da página, ou o menor
+  let fraco = notas.reduce((a, b) => (b.nota < a.nota ? b : a), notas[0]);
+  const informado = notas.find((p) => p.nome === d.pilar_fraco);
+  if (informado) fraco = informado;
+
+  const gap = acao - reacao;
+  let rotulo, titulo, texto;
+  if (gap > 1.5) {
+    rotulo = 'A sua ação está na frente';
+    titulo = `${pre}você planta muito, e merece colher mais.`;
+    texto = 'Você tem atitude, olha a realidade de frente e não desiste fácil. Isso é força de verdade. Só que o mundo ainda não te responde na mesma altura. Quando acontece essa distância, o cuidado costuma estar do lado da reação: em como as pessoas entendem, confiam e voltam. A base já existe. Agora é ajudar as pessoas a sentirem o valor do que você entrega.';
+  } else if (gap < -1.5) {
+    rotulo = 'A sua reação está na frente';
+    titulo = `${pre}as pessoas te respondem bem, e você pode provocar ainda mais.`;
+    texto = 'Você tem empatia, confiança e gente por perto. Esse é um terreno bonito. Hoje é a reação que sustenta o seu caminho, enquanto a ação ficou um pouco para trás. Um pouco mais de atitude para provocar movimento, de verdade para enxergar o cenário sem filtro e de resiliência para manter o ritmo, e você coloca para fora todo o potencial que já tem.';
+  } else {
+    rotulo = 'Ação e reação em equilíbrio';
+    titulo = `${pre}você está em equilíbrio, e isso é raro.`;
+    texto = 'A sua ação e a sua reação caminham juntas, e pouca gente consegue isso. Quando os dois lados estão nivelados, o próximo passo não é forçar mais um lado só. É cuidar do pilar que hoje está mais frágil, porque é ele que segura o resto.';
+  }
+
+  let iaTitulo = '', iaTexto = '';
+  if (ia !== null) {
+    const k = faixa(ia).k;
+    if (k === 'forca') {
+      iaTitulo = `${pre}você já caminha lado a lado com a IA.`;
+      iaTexto = 'A IA virou ferramenta no seu dia a dia, e não motivo de medo. É uma postura rara, e é ela que separa quem conduz a mudança de quem só corre atrás.';
+    } else if (k === 'firme') {
+      iaTitulo = `${pre}você já usa a IA a seu favor, e dá para ir mais longe.`;
+      iaTexto = 'Você não está de fora dessa mudança: já testa, já usa, já entende o valor. O próximo passo é transformar isso em rotina, e não em exceção.';
+    } else if (k === 'constru') {
+      iaTitulo = `${pre}a IA ainda é mais dúvida do que ferramenta para você.`;
+      iaTexto = 'E tudo bem, isso também é ponto de partida. Ninguém nasce pronto para essa mudança, e ainda dá tempo de entrar no jogo com calma e do seu jeito.';
+    } else {
+      iaTitulo = `${pre}a IA ainda não faz parte do seu caminho.`;
+      iaTexto = 'Ela já está mudando o terreno em que você pisa, mas não precisa assustar. Você não precisa entender tudo de uma vez. Só precisa dar o primeiro passo.';
+    }
+  }
+
+  // Paleta do site
+  const C = {
+    noite: '#0D1A12', floresta: '#15301E', areia: '#F4ECDD', areiaClara: '#FBF7EF',
+    dourado: '#D9AE5B', douradoTinta: '#80601C', laranja: '#F26522', laranjaTinta: '#A8390B',
+    tinta: '#17211A', tinta2: '#4A544D', claro: '#FBF5EA', claro2: '#D6D1C6', linha: '#E6DCCB',
+  };
+  const SERIF = "Georgia,'Times New Roman',serif";
+  const SANS = "'Helvetica Neue',Helvetica,Arial,sans-serif";
+
+  const barras = notas
+    .map((p) => {
+      const w = Math.round(p.nota * 10);
+      const cor = p.lado === 'acao' ? C.laranja : C.dourado;
+      return `
+          <tr><td style="padding:0 0 14px">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="font:600 15px/1.3 ${SANS};color:${C.tinta}">${p.nome} <span style="font:600 11px ${SANS};letter-spacing:.12em;text-transform:uppercase;color:${C.tinta2}">&nbsp;${p.lado === 'acao' ? 'Ação' : 'Reação'}</span></td>
+                <td align="right" style="font:600 13px/1.3 ${SANS};color:${C.tinta2}">${faixa(p.nota).label} &nbsp;<b style="font:700 15px ${SANS};color:${C.tinta}">${um(p.nota)}</b></td>
+              </tr>
+              <tr><td colspan="2" style="padding-top:7px">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.linha};border-radius:99px">
+                  <tr><td width="${Math.max(w, 2)}%" style="background:${cor};height:8px;border-radius:99px;font-size:0;line-height:0">&nbsp;</td><td style="font-size:0;line-height:0">&nbsp;</td></tr>
+                </table>
+              </td></tr>
+            </table>
+          </td></tr>`;
+    })
+    .join('');
+
+  const botao = (href, txt, bg, cor) =>
+    `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:${bg};border-radius:999px"><a href="${href}" style="display:inline-block;padding:15px 28px;font:700 15px ${SANS};color:${cor};text-decoration:none;border-radius:999px">${txt}</a></td></tr></table>`;
+
+  const html = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>O seu resultado Ação &amp; Reação</title>
+</head>
+<body style="margin:0;padding:0;background:${C.areia}">
+  <div style="display:none;max-height:0;overflow:hidden">Ação ${um(acao)} e Reação ${um(reacao)}. O pilar que mais pede cuidado agora é ${esc(fraco.nome)}.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.areia}">
+    <tr><td align="center" style="padding:28px 12px">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px">
+
+        <!-- topo escuro com o placar -->
+        <tr><td style="background:${C.noite};border-radius:20px 20px 0 0;padding:36px 36px 32px">
+          <p style="margin:0;font:600 18px ${SERIF};color:${C.claro}">Juliano Sant'Ana</p>
+          <p style="margin:28px 0 0;font:700 12px ${SANS};letter-spacing:.16em;text-transform:uppercase;color:${C.dourado}">O seu retrato de hoje</p>
+          <h1 style="margin:12px 0 0;font:600 32px/1.12 ${SERIF};color:${C.claro}">${primeiro ? esc(primeiro) + ', aqui' : 'Aqui'} está a verdade do seu <span style="color:${C.laranja}">caminho.</span></h1>
+          <p style="margin:14px 0 0;font:400 16px/1.6 ${SANS};color:${C.claro2}">Obrigado por olhar para dentro com tanta sinceridade. Este é o retrato do equilíbrio entre o que você provoca e o que o mundo te devolve, nos 6 pilares.</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:26px;border:1px solid #2E3B32;border-radius:16px">
+            <tr>
+              <td width="50%" align="center" style="padding:22px 10px;border-right:1px solid #2E3B32">
+                <p style="margin:0;font:700 11px ${SANS};letter-spacing:.16em;text-transform:uppercase;color:${C.claro2}">Ação</p>
+                <p style="margin:6px 0 0;font:600 46px/1 ${SERIF};color:${C.laranja}">${um(acao)}<span style="font:400 15px ${SANS};color:${C.claro2}">/10</span></p>
+                <p style="margin:8px 0 0;font:600 13px ${SANS};color:${C.claro}">${faixa(acao).label}</p>
+              </td>
+              <td width="50%" align="center" style="padding:22px 10px">
+                <p style="margin:0;font:700 11px ${SANS};letter-spacing:.16em;text-transform:uppercase;color:${C.claro2}">Reação</p>
+                <p style="margin:6px 0 0;font:600 46px/1 ${SERIF};color:${C.dourado}">${um(reacao)}<span style="font:400 15px ${SANS};color:${C.claro2}">/10</span></p>
+                <p style="margin:8px 0 0;font:600 13px ${SANS};color:${C.claro}">${faixa(reacao).label}</p>
+              </td>
+            </tr>
+          </table>
+        </td></tr>
+
+        <!-- leitura -->
+        <tr><td style="background:${C.areiaClara};padding:34px 36px 8px">
+          <p style="margin:0;font:700 12px ${SANS};letter-spacing:.16em;text-transform:uppercase;color:${C.douradoTinta}">${rotulo}</p>
+          <h2 style="margin:10px 0 0;font:600 24px/1.2 ${SERIF};color:${C.tinta}">${esc(titulo)}</h2>
+          <p style="margin:12px 0 0;font:400 16px/1.65 ${SANS};color:${C.tinta2}">${texto}</p>
+          <p style="margin:18px 0 0;padding:16px 18px;background:${C.areia};border-radius:12px;font:400 15px/1.55 ${SANS};color:${C.tinta}">O pilar que mais pede cuidado agora é <b style="color:${C.laranjaTinta}">${esc(fraco.nome)}</b> (${um(fraco.nota)} de 10, ${faixa(fraco.nota).label.toLowerCase()}). É um ótimo lugar para começar.</p>
+        </td></tr>
+
+        <!-- pilares -->
+        <tr><td style="background:${C.areiaClara};padding:26px 36px 10px">
+          <p style="margin:0 0 16px;font:700 12px ${SANS};letter-spacing:.16em;text-transform:uppercase;color:${C.douradoTinta}">Pilar por pilar</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${barras}
+          </table>
+        </td></tr>
+${ia === null ? '' : `
+        <!-- IA -->
+        <tr><td style="background:${C.areiaClara};padding:12px 36px 30px">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid ${C.linha};border-radius:16px">
+            <tr><td style="padding:22px 22px">
+              <p style="margin:0;font:700 12px ${SANS};letter-spacing:.16em;text-transform:uppercase;color:${C.douradoTinta}">Você e a IA · ${um(ia)}/10 · ${faixa(ia).label}</p>
+              <p style="margin:8px 0 0;font:600 19px/1.3 ${SERIF};color:${C.tinta}">${esc(iaTitulo)}</p>
+              <p style="margin:8px 0 0;font:400 15px/1.6 ${SANS};color:${C.tinta2}">${iaTexto}</p>
+            </td></tr>
+          </table>
+        </td></tr>`}
+
+        <!-- mentoria: o convite principal -->
+        <tr><td style="background:${C.floresta};padding:36px 36px 34px">
+          <p style="margin:0;font:700 12px ${SANS};letter-spacing:.16em;text-transform:uppercase;color:${C.dourado}">Mentoria Ação &amp; Reação</p>
+          <h2 style="margin:10px 0 0;font:600 28px/1.15 ${SERIF};color:${C.claro}">Ninguém precisa caminhar <span style="color:${C.laranja}">sozinho.</span></h2>
+          <p style="margin:12px 0 0;font:400 16px/1.65 ${SANS};color:${C.claro2}">${esc(pre)}esse retrato já mostra onde o seu caminho pede atenção. Na mentoria eu caminho junto com você, como um guia nas trilhas e montanhas: com presença, apoio e uma rota pensada para o seu momento, começando por ${esc(fraco.nome)}.</p>
+          <p style="margin:12px 0 22px;font:400 15px/1.6 ${SANS};color:${C.claro2}">Tudo começa com uma conversa, sem compromisso.</p>
+          ${botao(MENTORIA, 'Quero conhecer a mentoria &rarr;', C.laranja, C.tinta)}
+        </td></tr>
+
+        <!-- VIVER: sugestão leve -->
+        <tr><td style="background:${C.areiaClara};padding:30px 36px">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid ${C.linha};border-radius:16px">
+            <tr><td style="padding:22px">
+              <p style="margin:0;font:700 12px ${SANS};letter-spacing:.16em;text-transform:uppercase;color:${C.douradoTinta}">Prefere começar no seu ritmo?</p>
+              <p style="margin:8px 0 0;font:600 20px/1.3 ${SERIF};color:${C.tinta}">VIVER é inegociável. A caminhada é <i style="color:${C.douradoTinta}">sua.</i></p>
+              <p style="margin:8px 0 16px;font:400 15px/1.6 ${SANS};color:${C.tinta2}">Uma conversa com o GU.IA, o guia que pergunta, escuta e ajuda você a trabalhar ${esc(fraco.nome)}, um passo de cada vez.</p>
+              ${botao(VIVER, 'Conhecer o VIVER &rarr;', C.floresta, C.claro)}
+            </td></tr>
+          </table>
+        </td></tr>
+
+        <!-- assinatura -->
+        <tr><td align="center" style="background:${C.areiaClara};border-radius:0 0 20px 20px;padding:6px 36px 34px">
+          <p style="margin:0;font:italic 600 24px ${SERIF};color:${C.laranjaTinta}">Buen Camino.</p>
+          <p style="margin:10px 0 0;font:700 14px ${SANS};color:${C.tinta}">Juliano Sant'Ana</p>
+          <p style="margin:2px 0 0;font:400 13px ${SANS};color:${C.tinta2}">Criador da filosofia Ação &amp; Reação</p>
+        </td></tr>
+
+        <tr><td align="center" style="padding:20px 24px 0;font:400 12px/1.6 ${SANS};color:${C.tinta2}">
+          Você recebeu este e-mail porque fez o Diagnóstico Ação &amp; Reação.<br>
+          <a href="${SITE}" style="color:${C.tinta2}">julianosantana.com.br</a>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+
+  const assunto = primeiro ? `${primeiro}, aqui está o seu resultado Ação & Reação` : 'O seu resultado Ação & Reação';
+  return { html, assunto, primeiro };
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -17,7 +234,7 @@ export default async function handler(req, res) {
     fidelidade,
     pilar_fraco,
     nota_fraco,
-  } = req.body;
+  } = req.body || {};
 
   if (!email || !nome) {
     return res.status(400).json({ error: 'Missing required fields' });
@@ -30,7 +247,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    // Create/upsert contact in Brevo
+    // Cria ou atualiza o contato no Brevo (mesmos atributos de antes)
     const contactPayload = {
       email: email,
       attributes: {
@@ -47,17 +264,12 @@ export default async function handler(req, res) {
         PILAR_FRACO: pilar_fraco || '',
         NOTA_FRACO: parseFloat(nota_fraco) || 0,
       },
-      listIds: [
-        parseInt(process.env.BREVO_LIST_ID_AUTODIAG) || 0,
-      ],
+      listIds: [parseInt(process.env.BREVO_LIST_ID_AUTODIAG) || 0],
     };
 
     const contactResponse = await fetch('https://api.brevo.com/v3/contacts', {
       method: 'POST',
-      headers: {
-        'api-key': BREVO_API_KEY,
-        'Content-Type': 'application/json',
-      },
+      headers: { 'api-key': BREVO_API_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify(contactPayload),
     });
 
@@ -66,176 +278,26 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'Failed to create contact' });
     }
 
-    // Send transactional email with laudo
-    const firstName = nome.trim().split(/\s+/)[0] || 'Peregrino';
-    const gap = parseFloat(acao) - parseFloat(reacao);
-    let eyebrow, title, body;
-
-    if (gap > 1.5) {
-      eyebrow = 'Ação na frente da reação';
-      title = `${firstName}, você provoca muito, mas colhe menos do que merece.`;
-      body =
-        'Você tem atitude, encara a verdade e não desiste fácil, isso é força de verdade. Só que o mercado ainda não te responde na mesma altura. Esse tipo de distância costuma estar do lado da reação: em como o seu cliente entende, confia e volta. A base já existe. O que falta é fazer as pessoas sentirem o valor do que você entrega.';
-    } else if (gap < -1.5) {
-      eyebrow = 'Reação na frente da ação';
-      title = `${firstName}, o mercado te responde bem, mas você provoca de menos.`;
-      body =
-        'Você tem empatia, confiança e gente por perto, esse é um bom terreno. Mas hoje é a reação que sustenta o negócio, enquanto a ação ficou pra trás. Falta um pouco de atitude pra provocar mais movimento, verdade pra enxergar o cenário sem filtro e resiliência pra manter o ritmo. Você tem mais potencial do que está colocando pra fora.';
-    } else {
-      eyebrow = 'Ação e reação em equilíbrio';
-      title = `${firstName}, você está equilibrado, e isso é raro. Agora o foco é o seu pilar mais fraco.`;
-      body =
-        'A sua ação e a sua reação caminham juntas, e poucas pessoas conseguem isso. Quando os dois lados estão nivelados, o crescimento vem de cuidar do pilar que hoje está mais frágil, porque é ele que segura o resto.';
-    }
-
-    const barsHtml = [
-      { name: 'Atitude', side: 'Ação', val: atitude },
-      { name: 'Verdade', side: 'Ação', val: verdade },
-      { name: 'Resiliência', side: 'Ação', val: resiliencia },
-      { name: 'Empatia', side: 'Reação', val: empatia },
-      { name: 'Confiança', side: 'Reação', val: confianca },
-      { name: 'Fidelidade', side: 'Reação', val: fidelidade },
-    ]
-      .map((p) => {
-        const w = (parseFloat(p.val) * 10) || 0;
-        const fillClass = p.side === 'Ação' ? 'a' : 'r';
-        return `<div class="prow"><div class="pn">${p.name}</div><div class="track"><div class="fill ${fillClass}" style="width:${w}%"></div></div><div class="pv">${(Math.round(p.val * 10) / 10).toString().replace('.', ',')}</div></div>`;
-      })
-      .join('');
-
-    const emailHtml = `<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seu laudo Ação & Reação</title>
-  <style>
-    body{font-family:'Montserrat',sans-serif;background:#d9d5cb;padding:30px 16px;color:#333}
-    .inbox{max-width:600px;margin:0 auto}
-    .meta{background:#fff;border-radius:10px 10px 0 0;padding:16px 20px;border:1px solid #cfc9bd;border-bottom:none;color:#2a2a2a}
-    .meta .from{display:flex;align-items:center;gap:12px}
-    .meta .avatar{width:40px;height:40px;border-radius:50%;background:#15301E;color:#CFA24C;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;flex:none}
-    .meta .who{font-size:.86rem;line-height:1.35}
-    .meta .who b{display:block;font-size:.95rem;color:#111}
-    .meta .who span{color:#6b6b6b}
-    .meta .subj{margin-top:12px;font-weight:700;font-size:1.02rem;color:#111}
-    .email{background:#15301E;border:1px solid #2C5638;border-top:none;border-radius:0 0 10px 10px;overflow:hidden;color:#F4EFE3}
-    .pad{padding:34px 40px}
-    .brandbar{padding:22px 40px;border-bottom:1px solid #2C5638;text-align:center}
-    .wordmark{font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1.15rem;color:#F4EFE3}
-    .wordmark .amp{color:#CFA24C}
-    .wordmark small{display:block;font-weight:700;font-size:.6rem;letter-spacing:.34em;color:#8CA091;margin-top:6px}
-    .kick{font-weight:700;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:#CFA24C}
-    h1{font-weight:800;font-size:1.8rem;line-height:1.1;margin:14px 0 0}
-    h1 .g{color:#CFA24C}
-    .intro{color:#F4EFE3;opacity:.85;font-size:.98rem;margin-top:14px;max-width:52ch}
-    .split{display:flex;border:1px solid #2C5638;border-radius:8px;overflow:hidden;margin:26px 0 22px;background:#1F4429}
-    .col{flex:1;padding:24px 16px;text-align:center}
-    .col .l{font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;margin-bottom:8px}
-    .col.a .l{color:#CFA24C}
-    .col.r .l{color:#C77A6F}
-    .col .n{font-weight:800;font-size:2.7rem;line-height:1}
-    .col.a .n{color:#CFA24C}
-    .col.r .n{color:#C77A6F}
-    .col .n small{font-size:.9rem;opacity:.5}
-    .col .b{margin-top:8px;font-weight:700;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#F4EFE3}
-    .reading{background:#F2EEE4;color:#15301E;border-radius:8px;padding:22px 24px;margin-bottom:24px}
-    .reading .e{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.66rem;color:#A65248;margin-bottom:10px}
-    .reading h2{font-weight:800;font-size:1.15rem;line-height:1.2;margin-bottom:10px}
-    .reading p{font-size:.92rem;color:#3d4a40;line-height:1.6}
-    .reading .weak{margin-top:14px;padding-top:14px;border-top:1px solid rgba(21,48,30,.14);font-size:.88rem;color:#3d4a40}
-    .reading .weak b{color:#A65248}
-    .pilares{margin-bottom:26px}
-    .pilares .h{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;color:#8CA091;margin-bottom:14px}
-    .prow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-    .prow .pn{width:96px;font-size:.84rem;font-weight:600;color:#F4EFE3;flex:none}
-    .prow .track{flex:1;height:8px;background:#1F4429;border:1px solid #2C5638;border-radius:99px;overflow:hidden}
-    .prow .fill{height:100%;border-radius:99px}
-    .prow .fill.a{background:linear-gradient(90deg,#CFA24C,#E4C583)}
-    .prow .fill.r{background:linear-gradient(90deg,#A65248,#C77A6F)}
-    .prow .pv{width:34px;text-align:right;font-weight:700;font-size:.9rem;flex:none}
-    .sign{padding:26px 40px 30px;border-top:1px solid #2C5638;text-align:center}
-    .sign .buen{font-style:italic;color:#CFA24C;font-size:1.3rem}
-    .sign .name{font-weight:700;font-size:.92rem;margin-top:14px;color:#F4EFE3}
-    .sign .role{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#8CA091;margin-top:4px}
-    .foot{padding:16px 40px 26px;text-align:center;color:#5E6E60;font-size:.68rem;line-height:1.6}
-  </style>
-</head>
-<body>
-  <div class="inbox">
-    <div class="meta">
-      <div class="from">
-        <div class="avatar">JS</div>
-        <div class="who"><b>Juliano Sant'Ana</b><span>contato@julianosantana.com.br</span></div>
-      </div>
-      <div class="subj">Seu laudo Ação &amp; Reação, ${nome}</div>
-    </div>
-    <div class="email">
-      <div class="brandbar">
-        <div class="wordmark">Ação <span class="amp">&amp;</span> Reação<small>por Juliano Sant'Ana</small></div>
-      </div>
-      <div class="pad">
-        <div class="kick">&gt;&gt; Seu retrato de hoje</div>
-        <h1>${firstName}, aqui está a <span class="g">verdade do seu terreno</span>.</h1>
-        <p class="intro">Você olhou pra dentro. Esse é o retrato do equilíbrio entre a ação que você provoca e a reação que o mercado te devolve, medido nos 6 pilares.</p>
-        <div class="split">
-          <div class="col a"><div class="l">Ação</div><div class="n">${(Math.round(acao * 10) / 10).toString().replace('.', ',')}<small>/10</small></div><div class="b">${acao >= 8 ? 'Força de rota' : acao >= 6 ? 'Caminho firme' : acao >= 4 ? 'Em construção' : 'Ponto cego'}</div></div>
-          <div style="width:1px;background:#2C5638;position:relative"><span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#1F4429;color:#CFA24C;padding:4px 0;font-size:1.1rem">&amp;</span></div>
-          <div class="col r"><div class="l">Reação</div><div class="n">${(Math.round(reacao * 10) / 10).toString().replace('.', ',')}<small>/10</small></div><div class="b">${reacao >= 8 ? 'Força de rota' : reacao >= 6 ? 'Caminho firme' : reacao >= 4 ? 'Em construção' : 'Ponto cego'}</div></div>
-        </div>
-        <div class="reading">
-          <div class="e">${eyebrow}</div>
-          <h2>${title}</h2>
-          <p>${body}</p>
-          <div class="weak">Pilar mais frágil hoje: <b>${pilar_fraco}</b> (${(Math.round(nota_fraco * 10) / 10).toString().replace('.', ',')}/${nota_fraco >= 8 ? 'Força de rota' : nota_fraco >= 6 ? 'Caminho firme' : nota_fraco >= 4 ? 'Em construção' : 'Ponto cego'}). É por aqui que a caminhada começa.</div>
-        </div>
-        <div class="pilares">
-          <div class="h">Nota por pilar</div>
-          ${barsHtml}
-        </div>
-      </div>
-      <div class="sign">
-        <div class="buen">Buen Camino.</div>
-        <div class="name">Juliano Sant'Ana</div>
-        <div class="role">Ação &amp; Reação</div>
-      </div>
-      <div class="foot">
-        Você recebeu este e-mail porque fez o Autodiagnóstico Ação &amp; Reação.<br>
-        Ação &amp; Reação por Juliano Sant'Ana · julianosantana.com.br
-      </div>
-    </div>
-  </div>
-</body>
-</html>`;
-
-    const emailPayload = {
-      to: [{ email: email, name: nome }],
-      sender: {
-        email: 'contato@julianosantana.com.br',
-        name: 'Juliano Sant\'Ana',
-      },
-      subject: `Seu laudo Ação & Reação, ${firstName}`,
-      htmlContent: emailHtml,
-    };
+    // Envia o e-mail com o resultado
+    const { html, assunto } = montarEmail(req.body);
 
     const emailResponse = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
-      headers: {
-        'api-key': BREVO_API_KEY,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(emailPayload),
+      headers: { 'api-key': BREVO_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        to: [{ email: email, name: nome }],
+        sender: { email: 'contato@julianosantana.com.br', name: "Juliano Sant'Ana" },
+        subject: assunto,
+        htmlContent: html,
+      }),
     });
 
     if (!emailResponse.ok) {
       console.error('Brevo email error:', emailResponse.status, await emailResponse.text());
-      // Don't fail if email fails, contact was already created
+      // não falha: o contato já foi gravado
     }
 
-    return res.status(200).json({
-      success: true,
-      message: 'Laudo enviado com sucesso',
-    });
+    return res.status(200).json({ success: true, message: 'Laudo enviado com sucesso' });
   } catch (error) {
     console.error('Error in diagnostico API:', error);
     return res.status(500).json({ error: 'Internal server error' });
