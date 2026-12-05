@@ -53,3 +53,37 @@ Hospedagem na Vercel, repo `jsmarketingmv/julianosantana-site`. O push no `main`
 Em outros repos do Juliano o deploy por push fica `Blocked` na Vercel (time Hobby `cryiateam`):
 se acontecer aqui, publicar da máquina com `vercel --prod --yes` e conferir no site.
 Nunca publicar sem o OK do Juliano.
+
+## 05/12/2026: home emocional (branch `feat/site-emocional-2026-12`, sem commit, sem push)
+
+Decisão do Juliano: manter o formato atual (HTML estático, mesma hospedagem). A home foi refeita na linguagem do bloco
+Ação & Reação do site da CRYIA (Fraunces + Plus Jakarta Sans, "&" em itálico laranja), com a paleta floresta, areia,
+dourado e laranja vivo. Saiu o tema claro/escuro. O Juliano vira o criador da filosofia e do ecossistema.
+
+Ordem: topo (Mont Blanc), marcas do caminho, quem sou, história em 5 capítulos, Ação & Reação, faixa laranja
+"Comece por você" (leva ao VIVER), o que nasceu da filosofia (VIVER, Família, Morada, Norte das Marcas, TRAKO),
+prêmios e marcas, blog, contato (Formspree `mrejdrqv`). Fotos novas em `assets/site/`, todas do acervo do Juliano.
+
+Pendências desta rodada:
+- [ ] Texto de "Quem sou" e o porquê da filosofia na voz do Juliano (o atual é provisório, marcado no HTML).
+- [ ] Autodiagnóstico A&R pessoal não existe: o que está no ar é o Fast Diagnóstico (negócios), que vai sair.
+- [ ] Confirmar o nome: Norte das Marcas ou NORTE DO MARKETING.
+- [ ] Blog (`/blog/`) e páginas de post no visual novo.
+- [ ] Prévia local: launch.json `site-juliano`, porta 3457.
+
+### 05/12/2026: blog no visual novo
+- `/blog/` e `/blog/post.html` refeitos com a linguagem da home (Fraunces, floresta, areia, laranja). CSS e JS compartilhados em `blog/blog.css` e `blog/blog.js`.
+- Os textos continuam em `content/blog/*.md`, editáveis pelo painel `/admin` (Decap). A lista vem da API do GitHub e, se ela falhar, usa uma lista fixa em `blog/blog.js` (atualizar ao publicar texto novo pelo painel não é obrigatório, a API cobre).
+- Travessões dos 4 textos trocados por outra pontuação.
+- CTA do fim do texto: "Conversar comigo" e VIVER (antes era "Quero um diagnóstico").
+- Pendente: as capas em `assets/blog` são fotos de 4000px, pesadas; vale reduzir. Dois textos ainda citam o Mapa da Verdade.
+
+### 05/12/2026: diagnóstico, CRYIA e ajustes finos
+- Diagnóstico Ação & Reação (/diagnostico/fast/) refeito no visual novo, textos mais suaves, funil para a mentoria no fim do laudo (leva para /?assunto=mentoria#contato com o formulário já preenchido).
+- Bloco do diagnóstico na home, dentro da filosofia, com os botões "Fazer o diagnóstico" e "Mentoria Ação & Reação".
+- CRYIA e "O que nasceu da filosofia" viraram uma seção só: primeiro a CRYIA como tecnologia, depois as soluções (#solucoes).
+- Formulário de contato acompanha a altura da coluna da esquerda (regra fixa no CSS).
+- Hero: rótulo, título, texto e botões numa coluna só, alinhados à esquerda.
+- Pendente: o e-mail do laudo (api/diagnostico.js) ainda tem os textos antigos e não convida para a mentoria.
+- Fim do laudo: além da mentoria, banner leve do VIVER ("A caminhada é sua.", botão "Começar minha caminhada" para viverinegociavel.com), com o pilar mais frágil citado no texto.
+- Home: diagnóstico virou faixa inteira (sem caixa) e a analogia da caminhada ganhou faixa verde própria. Foto do diagnóstico reenquadrada (rosto inteiro).

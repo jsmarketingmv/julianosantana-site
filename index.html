@@ -3,553 +3,695 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Juliano Sant'Ana · Estrategista, mentor e criador do NORTE DO MARKETING</title>
-  <meta name="description" content="25 anos de comunicação e marketing, 37 países e uma filosofia: Ação & Reação. Conheça a carreira de Juliano Sant'Ana e o NORTE DO MARKETING." />
+  <title>Juliano Sant'Ana · Toda ação gera uma reação</title>
+  <meta name="description" content="Juliano Sant'Ana, criador da filosofia Ação & Reação. 25 anos de comunicação, 37 países, montanhas e um ecossistema de soluções para a vida real." />
   <meta property="og:title" content="Juliano Sant'Ana · Toda ação gera uma reação" />
-  <meta property="og:description" content="Estrategista, mentor e criador do NORTE DO MARKETING. 25 anos de mercado, 37 países, uma filosofia." />
+  <meta property="og:description" content="Criador da filosofia Ação & Reação. 25 anos de mercado, 37 países, uma forma de viver." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.julianosantana.com.br/" />
   <meta property="og:image" content="https://www.julianosantana.com.br/assets/og-juliano.jpg" />
-  <meta name="theme-color" content="#F4F5FB" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0D0E1C" media="(prefers-color-scheme: dark)" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D0E1C'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='20' fill='%23F27350'%3E%26%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0D1A12" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1A12'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='22' fill='%23F26522'%3E%26amp;%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    /* tema salvo antes de pintar, pra não piscar */
-    (function(){try{var t=localStorage.getItem('js-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
+    /* ══════════════════════════════════════════════════════════════
+       Juliano Sant'Ana · floresta, areia, dourado e laranja vivo
+       Mesma linguagem do bloco Ação & Reação do site da CRYIA:
+       Fraunces nos títulos, "&" em itálico laranja, cenas em tela cheia.
+    ══════════════════════════════════════════════════════════════ */
     :root{
-      --fundo:#F4F5FB; --card:#FFFFFF; --tinta:#141729; --tinta-2:#4A4E66; --tinta-3:#6E7290;
-      --linha:rgba(20,23,41,.12); --linha-forte:rgba(20,23,41,.24);
-      --acao:#119C85; --reacao:#F25F3A; --ambar:#B76504;
-      --display:'Bricolage Grotesque',system-ui,sans-serif;
+      --noite:#0D1A12;        /* fundo escuro, floresta à noite */
+      --noite-2:#12241A;
+      --floresta:#15301E;
+      --areia:#F4ECDD;
+      --areia-clara:#FBF7EF;
+      --dourado:#D9AE5B;      /* rótulos sobre escuro */
+      --dourado-tinta:#80601C;/* rótulos sobre areia (AA) */
+      --laranja:#F26522;
+      --laranja-2:#FF8A3D;
+      --laranja-tinta:#A8390B;
+      --tinta:#17211A;
+      --tinta-2:rgba(23,33,26,.78);
+      --claro:#FBF5EA;
+      --claro-2:rgba(251,245,234,.8);
+      --linha-clara:rgba(251,245,234,.18);
+      --linha-escura:rgba(23,33,26,.14);
+      --display:'Fraunces',Georgia,serif;
       --texto:'Plus Jakarta Sans',system-ui,sans-serif;
-      --larg:1180px; --gutter:clamp(16px,4vw,40px);
-      --secao:clamp(80px,12vw,150px);
+      --larg:1180px; --gutter:clamp(20px,4vw,40px);
     }
-    @media (prefers-color-scheme: dark){
-      :root:not([data-theme="light"]){
-        --fundo:#0D0E1C; --card:#16182B; --tinta:#EFF1F8; --tinta-2:#B3B7CC; --tinta-3:#868BA6;
-        --linha:rgba(239,241,248,.12); --linha-forte:rgba(239,241,248,.26);
-        --acao:#26C5A0; --reacao:#F27350; --ambar:#F9B043;
-      }
-    }
-    :root[data-theme="dark"]{
-      --fundo:#0D0E1C; --card:#16182B; --tinta:#EFF1F8; --tinta-2:#B3B7CC; --tinta-3:#868BA6;
-      --linha:rgba(239,241,248,.12); --linha-forte:rgba(239,241,248,.26);
-      --acao:#26C5A0; --reacao:#F27350; --ambar:#F9B043;
-    }
-
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
-    body{background:var(--fundo);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.7;overflow-x:hidden;transition:background .3s ease,color .3s ease}
-    img{max-width:100%;height:auto;display:block}
-    a{color:inherit}
-    ::selection{background:var(--reacao);color:#fff}
-    :focus-visible{outline:2px solid var(--acao);outline-offset:3px;border-radius:2px}
-
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+    body{background:var(--areia-clara);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    ::selection{background:var(--laranja);color:var(--tinta)}
+    :focus-visible{outline:2px solid var(--laranja);outline-offset:3px;border-radius:4px}
     .wrap{max-width:var(--larg);margin:0 auto;padding:0 var(--gutter)}
-    section{padding:var(--secao) 0;border-top:1px solid var(--linha)}
-    h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
-    h2{font-size:clamp(2.1rem,5vw,3.6rem)}
-    h3{font-size:clamp(1.15rem,2vw,1.35rem);letter-spacing:-.01em;line-height:1.25}
-    p{color:var(--tinta-2);text-wrap:pretty}
-    .rotulo{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:600;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ambar);margin-bottom:28px}
-    .rotulo::before{content:"";width:28px;height:1px;background:currentColor}
-    .lede{font-size:clamp(1.05rem,1.6vw,1.2rem);max-width:58ch}
+    .display{font-family:var(--display);font-optical-sizing:auto;font-weight:600;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
+    .rotulo{font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-tinta)}
+    .escuro .rotulo,.rotulo.claro{color:var(--dourado)}
+    .laranja{color:var(--laranja)}
+    .escuro{background:var(--noite);color:var(--claro)}
+    .suave{color:var(--tinta-2)}
+    .escuro .suave{color:var(--claro-2)}
+    .amp{font-family:var(--display);font-style:italic;color:var(--laranja);text-shadow:0 0 40px rgba(242,101,34,.5)}
 
-    /* botões */
-    .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:.98rem;padding:14px 26px;border-radius:999px;border:1px solid var(--tinta);background:var(--tinta);color:var(--fundo);text-decoration:none;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
-    .btn:hover{transform:translateY(-2px)}
-    .btn:disabled{opacity:.6;cursor:wait;transform:none}
-    .btn-linha{background:transparent;color:var(--tinta);border-color:var(--linha-forte)}
-    .btn-linha:hover{border-color:var(--tinta)}
-    .seta{width:16px;height:16px;flex:none}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;padding:.95rem 1.6rem;font-weight:700;font-size:1rem;border:0;cursor:pointer;font-family:inherit;transition:transform .2s ease,background .2s ease}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-laranja{background:var(--laranja);color:var(--tinta)}
+    .btn-laranja:hover{background:var(--laranja-2)}
+    .btn-linha{border:1.5px solid rgba(251,245,234,.4);color:var(--claro)}
+    .btn-escuro{background:var(--tinta);color:var(--areia-clara)}
+    .link-seta{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;color:var(--laranja-tinta)}
+    .escuro .link-seta{color:var(--laranja-2)}
+    .seta{width:18px;height:18px}
 
-    /* navegação */
-    .nav{position:sticky;top:0;z-index:50;background:var(--fundo);border-bottom:1px solid transparent;transition:border-color .3s ease,background .3s ease}
-    @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
-      .nav{background:color-mix(in srgb,var(--fundo) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-    }
-    .nav.rolou{border-bottom-color:var(--linha)}
-    .nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
-    .marca{font-family:var(--display);font-weight:700;font-size:1.12rem;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
-    .marca span{color:var(--reacao)}
-    .nav-links{display:flex;align-items:center;gap:28px;list-style:none}
-    .nav-links a{font-size:.9rem;font-weight:500;color:var(--tinta-2);text-decoration:none;transition:color .2s ease}
-    .nav-links a:hover{color:var(--tinta)}
-    .nav-acoes{display:flex;align-items:center;gap:10px}
-    .icone-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--linha);background:transparent;color:var(--tinta);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s ease}
-    .icone-btn:hover{border-color:var(--linha-forte)}
-    .icone-btn svg{width:18px;height:18px}
-    .tema-lua{display:none}
-    :root[data-theme="dark"] .tema-sol{display:none} :root[data-theme="dark"] .tema-lua{display:block}
-    @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tema-sol{display:none}:root:not([data-theme="light"]) .tema-lua{display:block}}
-    .menu-btn{display:none}
-    .nav-cta{padding:10px 18px;font-size:.88rem}
-
-    /* hero */
-    .hero{border-top:0;padding:clamp(48px,8vw,110px) 0 clamp(64px,9vw,120px)}
-    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,6vw,90px);align-items:center}
-    .hero .rotulo{color:var(--tinta-3)}
-    .hero h1{font-size:clamp(3rem,8.5vw,6.6rem);font-weight:800;letter-spacing:-.04em;line-height:.95;margin-bottom:32px}
-    .hero-frase{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2.6vw,1.85rem);line-height:1.25;letter-spacing:-.015em;color:var(--tinta);max-width:24ch;margin-bottom:22px}
-    .hero-frase em{font-style:normal;color:var(--acao)}
-    .hero .lede{margin-bottom:38px;max-width:46ch}
-    .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
-    .retrato{position:relative;isolation:isolate;width:100%;max-width:440px;justify-self:end}
-    .retrato img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
-    .retrato::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--linha-forte);border-radius:6px;z-index:-1}
-    .retrato figcaption{position:absolute;left:16px;bottom:16px;font-family:var(--display);font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#EFF1F8;background:rgba(13,14,28,.72);padding:7px 12px;border-radius:4px}
-    .numeros{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--linha)}
-    .numero{padding:26px 20px 0 0}
-    .numero + .numero{padding-left:22px;border-left:1px solid var(--linha)}
-    .numero strong{display:block;font-family:var(--display);font-weight:700;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-    .numero span{display:block;margin-top:10px;font-size:.88rem;color:var(--tinta-3);line-height:1.4}
-
-    /* sobre */
-    .sobre-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,110px)}
-    .citacao{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.12;letter-spacing:-.025em;color:var(--tinta)}
-    .citacao span{color:var(--reacao)}
-    .sobre-texto p{margin-bottom:20px}
-    .sobre-texto p:first-child{color:var(--tinta);font-size:1.12rem}
-    .marcadores{list-style:none;margin-top:34px;border-top:1px solid var(--linha)}
-    .marcadores li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--linha);color:var(--tinta-2);font-size:.98rem}
-    .marcadores li::before{content:"";flex:none;width:7px;height:7px;margin-top:10px;border-radius:50%;background:var(--acao)}
-
-    /* carreira */
-    .carreira-topo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:end;margin-bottom:clamp(48px,7vw,80px)}
-    .foto-larga{margin-bottom:clamp(48px,7vw,80px)}
-    .foto-larga img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 40%;border-radius:6px}
-    .foto-larga figcaption{margin-top:14px;font-size:.84rem;color:var(--tinta-3)}
-    .linha-tempo{list-style:none;border-top:1px solid var(--linha)}
-    .marco{display:grid;grid-template-columns:140px 1fr 1.2fr;gap:clamp(16px,4vw,48px);padding:30px 0;border-bottom:1px solid var(--linha);align-items:baseline}
-    .marco time{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.02em;color:var(--tinta);font-variant-numeric:tabular-nums}
-    .marco p{font-size:.98rem}
-
-    /* filosofia */
-    .filosofia-topo{max-width:780px;margin-bottom:clamp(48px,7vw,84px)}
-    .filosofia-topo h2{margin-bottom:24px}
-    .filosofia-topo h2 .amp{color:var(--reacao);font-weight:500}
-    .forcas{display:grid;grid-template-columns:1fr auto 1fr;border:1px solid var(--linha);border-radius:6px;background:var(--card)}
-    .forca{padding:clamp(24px,4vw,48px)}
-    .forca-nome{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,4.6vw,3.4rem);letter-spacing:-.03em;line-height:1}
-    .forca.acao .forca-nome{color:var(--acao)}
-    .forca.reacao .forca-nome{color:var(--reacao)}
-    .forca-def{font-family:var(--display);font-weight:500;font-size:1.08rem;color:var(--tinta);margin:12px 0 4px}
-    .forca-pilares{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-3);margin-bottom:28px}
-    .forca ol{list-style:none;counter-reset:f}
-    .forca li{counter-increment:f;display:grid;grid-template-columns:34px 1fr;padding:16px 0;border-top:1px solid var(--linha)}
-    .forca li::before{content:counter(f,decimal-leading-zero);font-family:var(--display);font-weight:600;font-size:.82rem;color:var(--tinta-3);padding-top:3px}
-    .forca li strong{display:block;font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--tinta);margin-bottom:4px}
-    .forca li span{display:block;font-size:.94rem;color:var(--tinta-2);line-height:1.6}
-    .eixo{display:flex;align-items:center;justify-content:center;border-left:1px solid var(--linha);border-right:1px solid var(--linha);padding:0 clamp(14px,2vw,26px)}
-    .eixo span{font-family:var(--display);font-weight:400;font-size:clamp(3rem,6vw,4.6rem);color:var(--tinta-3);line-height:1}
-    .tagline{margin-top:clamp(40px,6vw,64px);font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.6vw,1.9rem);letter-spacing:-.02em;text-align:center;color:var(--tinta)}
-    .tagline span{color:var(--acao)}
-
-    /* norte */
-    .norte-caixa{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,90px);align-items:center;border:1px solid var(--linha);border-radius:6px;padding:clamp(24px,6vw,72px);background:var(--card)}
-    .norte-simbolo{width:56px;height:56px;color:var(--tinta);margin-bottom:28px}
-    .norte-simbolo .sinal{fill:var(--reacao)}
-    .norte-caixa h2{font-weight:800;letter-spacing:-.03em;margin-bottom:22px}
-    .norte-caixa .lede{margin-bottom:18px;color:var(--tinta)}
-    .norte-caixa .btn{margin-top:28px}
-    .passos{list-style:none;border-top:1px solid var(--linha)}
-    .passos li{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--linha)}
-    .passos li strong{font-family:var(--display);font-weight:600;font-size:1.05rem}
-    .passos li span{font-size:.92rem;color:var(--tinta-3);text-align:right}
-
-    /* prêmios */
-    .premios-topo{margin-bottom:clamp(40px,6vw,72px)}
-    .premios{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha)}
-    .premio{padding:32px 28px 32px 0}
-    .premio + .premio{padding-left:28px;border-left:1px solid var(--linha)}
-    .premio time{display:block;font-family:var(--display);font-weight:700;font-size:2.4rem;letter-spacing:-.03em;line-height:1;margin-bottom:18px;color:var(--ambar)}
-    .premio h3{margin-bottom:10px}
-    .premio p{font-size:.95rem}
-    .marcas-titulo{margin:clamp(56px,8vw,90px) 0 22px;font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-3)}
-    .marcas{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linha);border-left:1px solid var(--linha)}
-    .marcas li{padding:24px 20px;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha)}
-    .marcas strong{display:block;font-family:var(--display);font-weight:600;font-size:1.08rem;line-height:1.25}
-    .marcas span{display:block;margin-top:4px;font-size:.84rem;color:var(--tinta-3)}
-    .marcas-nota{margin-top:18px;font-size:.9rem;color:var(--tinta-3)}
-
-    /* blog */
-    .blog-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,64px)}
-    .artigos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3vw,32px)}
-    .artigo{display:flex;flex-direction:column;text-decoration:none}
-    .artigo-img{aspect-ratio:3/2;border-radius:6px;overflow:hidden;margin-bottom:20px;background:var(--card)}
-    .artigo-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-    .artigo:hover .artigo-img img{transform:scale(1.04)}
-    .artigo-meta{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-3);margin-bottom:10px}
-    .artigo h3{margin-bottom:10px;transition:color .2s ease}
-    .artigo:hover h3{color:var(--acao)}
-    .artigo p{font-size:.95rem}
-
-    /* contato */
-    .contato-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,100px)}
-    .contato h2{margin-bottom:22px}
-    .canais{list-style:none;margin-top:36px;border-top:1px solid var(--linha)}
-    .canais a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--linha);text-decoration:none;transition:color .2s ease}
-    .canais a:hover{color:var(--acao)}
-    .canais span{min-width:0}
-    .canais small{display:block;font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-3)}
-    .canais strong{display:block;font-family:var(--display);font-weight:600;font-size:1.05rem;overflow-wrap:anywhere}
-    .form{border:1px solid var(--linha);border-radius:6px;padding:clamp(20px,4vw,44px);background:var(--card)}
-    .campo{margin-bottom:20px}
-    .campo label{display:block;font-size:.84rem;font-weight:600;color:var(--tinta);margin-bottom:8px}
-    .campo input,.campo select,.campo textarea{width:100%;font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha-forte);border-radius:6px;padding:13px 14px;transition:border-color .2s ease}
-    .campo textarea{min-height:120px;resize:vertical}
-    .campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--acao)}
-    .form .btn{width:100%;justify-content:center}
-    .form-aviso{margin-top:14px;font-size:.88rem;color:var(--tinta-3);text-align:center}
-    .form-ok{display:none;text-align:center;padding:30px 0}
-    .form-ok h3{margin-bottom:10px;color:var(--acao)}
-
-    /* rodapé */
-    footer{border-top:1px solid var(--linha);padding:44px 0 56px}
-    .rodape{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-    .rodape p{font-size:.88rem;color:var(--tinta-3)}
-    .rodape ul{list-style:none;display:flex;gap:22px;flex-wrap:wrap}
-    .rodape a{font-size:.88rem;color:var(--tinta-2);text-decoration:none}
-    .rodape a:hover{color:var(--tinta)}
-
-    /* entrada suave */
-    .js .surge{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    /* Revelação suave (sem JS, tudo aparece) */
+    .js .surge{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
     .js .surge.visivel{opacity:1;transform:none}
-    @media (prefers-reduced-motion: reduce){.js .surge{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-    /* responsivo */
-    @media (max-width: 1024px){
-      .nav-links{gap:20px}
-      .marcas{grid-template-columns:repeat(2,1fr)}
-    }
-    @media (max-width: 900px){
-      .nav-links,.nav-cta{display:none}
+    /* ── Navegação ─────────────────────────────────────────── */
+    .nav{position:fixed;inset:0 0 auto 0;z-index:50;color:var(--claro);transition:background .3s ease,color .3s ease,border-color .3s ease;border-bottom:1px solid transparent}
+    .nav.rolou,.nav.aberto{background:rgba(251,247,239,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--tinta);border-color:var(--linha-escura)}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+    .marca{font-family:var(--display);font-size:1.4rem;font-weight:600;letter-spacing:-.01em}
+    .nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+    .nav-links a{font-size:.93rem;font-weight:600;opacity:.88}
+    .nav-links a:hover{opacity:1}
+    .nav-links .btn{opacity:1;padding:.6rem 1.2rem;font-size:.9rem}
+    .menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;align-items:center;justify-content:center}
+    @media (max-width:900px){
       .menu-btn{display:flex}
-      .nav-in{position:relative}
-      .nav-links.aberto{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:72px;left:0;right:0;background:var(--fundo);border-bottom:1px solid var(--linha);padding:8px var(--gutter) 20px}
-      .nav-links.aberto a{display:block;padding:14px 0;font-size:1.05rem;border-bottom:1px solid var(--linha);color:var(--tinta)}
-      .hero-grid,.sobre-grid,.carreira-topo,.norte-caixa,.contato-grid{grid-template-columns:1fr}
-      .retrato{max-width:420px;margin-right:14px;justify-self:start}
-      .marco{grid-template-columns:1fr;gap:8px}
-      .forcas{grid-template-columns:1fr}
-      .eixo{border:0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:14px 0}
-      .premios{grid-template-columns:1fr}
-      .premio,.premio + .premio{padding:28px 0;border-left:0}
-      .premio + .premio{border-top:1px solid var(--linha)}
-      .artigos{grid-template-columns:1fr}
+      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gutter) 24px;background:rgba(251,247,239,.97);color:var(--tinta)}
+      .nav-links.aberto{display:flex}
+      .nav-links a{padding:12px 0;font-size:1.05rem}
+      .nav-links .btn{margin-top:10px;padding:.9rem}
     }
-    @media (max-width: 600px){
-      body{font-size:16px}
-      .numeros{grid-template-columns:repeat(2,1fr)}
-      .numero,.numero + .numero{padding:22px 12px 22px 0;border-left:0}
-      .numero:nth-child(even){padding-left:16px;border-left:1px solid var(--linha)}
-      .numero:nth-child(n+3){border-top:1px solid var(--linha)}
-      .marcas{grid-template-columns:1fr}
-      .foto-larga img{aspect-ratio:4/3}
-      .passos li{flex-direction:column;gap:2px}
-      .passos li span{text-align:left}
-      .hero-ctas .btn{width:100%;justify-content:center}
+
+    /* ── Topo ──────────────────────────────────────────────── */
+    .hero{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--noite)}
+    .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+    .hero picture img{object-fit:cover;object-position:35% 50%}
+    .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+      linear-gradient(to top,rgba(13,26,18,.9) 0%,rgba(13,26,18,.45) 28%,rgba(13,26,18,0) 55%,rgba(13,26,18,0) 82%,rgba(13,26,18,.3) 100%),
+      linear-gradient(to left,rgba(13,26,18,.88) 0%,rgba(13,26,18,.7) 36%,rgba(13,26,18,0) 62%)}
+    @media (min-width:1101px){.hero .hero-in>*{margin-left:max(0px,calc(100% - 36rem));max-width:36rem}.hero .hero-in h1{font-size:clamp(3rem,6vw,5.4rem)}} /* uma coluna só: rótulo, título, texto e botões começam na mesma linha */
+    .hero-in{padding-top:140px;padding-bottom:clamp(56px,8vw,96px);width:100%}
+    .hero h1{font-size:clamp(3rem,8.4vw,6.6rem);max-width:11ch;color:var(--claro);text-shadow:0 2px 30px rgba(13,26,18,.55)}
+    .hero p.lead{text-shadow:0 1px 16px rgba(13,26,18,.6);margin-top:24px;max-width:36rem;font-size:clamp(1.08rem,1.6vw,1.25rem);color:var(--claro-2)}
+    .hero .acoes{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+    @media (max-width:1100px){
+      /* celular e tablet: a foto fica no alto e o texto entra embaixo, sem cobrir a pessoa */
+      .hero{min-height:auto}
+      .hero picture,.hero picture img{height:66svh;bottom:auto}
+      .hero picture img{object-position:35% 30%}
+      .hero::after{background:linear-gradient(to bottom,rgba(13,26,18,.35) 0,rgba(13,26,18,0) 14svh,rgba(13,26,18,0) 40svh,rgba(13,26,18,.85) 58svh,var(--noite) 66svh)}
+      .hero-in{padding-top:54svh}
+    }
+    @media (max-width:640px){.hero picture img{object-position:40% 0%}}
+    @media (max-width:640px){.hero .acoes .btn{width:100%}}
+
+    /* ── Marcas do caminho ─────────────────────────────────── */
+    .marcas-caminho{padding:clamp(64px,9vw,110px) 0;background:var(--areia-clara)}
+    .numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+    .numeros strong{display:block;font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,5vw,4.2rem);line-height:1;letter-spacing:-.03em}
+    .numeros strong em{font-style:italic;color:var(--laranja-tinta)}
+    .numeros span{display:block;margin-top:10px;color:var(--tinta-2);font-size:1rem}
+    @media (max-width:800px){.numeros{grid-template-columns:repeat(2,1fr);gap:40px 24px}}
+
+    /* ── Quem sou ──────────────────────────────────────────── */
+    .quem{padding:clamp(80px,11vw,140px) 0;background:var(--areia)}
+    .quem-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,80px);align-items:center}
+    .quem img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px}
+    .quem h2{font-size:clamp(2.2rem,4.6vw,3.6rem);margin-top:16px}
+    .quem .texto p{margin-top:18px;font-size:1.12rem;color:var(--tinta-2)}
+    @media (max-width:800px){.quem-grid{grid-template-columns:1fr}}
+
+    /* ── História em capítulos ─────────────────────────────── */
+    .historia-intro{padding:clamp(96px,12vw,150px) 0 clamp(48px,6vw,72px)}
+    .historia-intro h2{font-size:clamp(2.8rem,7vw,5.6rem);max-width:14ch;margin-top:18px}
+    .capitulo{display:grid;grid-template-columns:1fr 1fr;min-height:min(88svh,820px);border-top:1px solid var(--linha-clara)}
+    .capitulo figure{position:relative;overflow:hidden;min-height:420px}
+    .capitulo figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .capitulo figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(13,26,18,0) 55%,rgba(13,26,18,.65))}
+    .capitulo.inverte figure{order:2}
+    .capitulo.inverte figure::after{background:linear-gradient(to left,rgba(13,26,18,0) 55%,rgba(13,26,18,.65))}
+    .capitulo .texto{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,7vw,96px) clamp(24px,6vw,88px)}
+    .capitulo .ano{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,2vw,1.5rem);color:var(--laranja-2)}
+    .capitulo h3{font-size:clamp(2.4rem,5vw,4.2rem);margin-top:10px}
+    .capitulo p{margin-top:18px;font-size:1.12rem;color:var(--claro-2);max-width:34rem}
+    .capitulo p strong{color:var(--claro);font-weight:600}
+    @media (max-width:800px){
+      .capitulo{grid-template-columns:1fr;min-height:0}
+      .capitulo.inverte figure{order:0}
+      .capitulo figure{min-height:62svh}
+      .capitulo figure::after,.capitulo.inverte figure::after{background:linear-gradient(to bottom,rgba(13,26,18,0) 60%,var(--noite))}
+      .capitulo .texto{padding-top:8px}
+    }
+
+    /* ── Ação & Reação ─────────────────────────────────────── */
+    .ar-split{position:relative;isolation:isolate;background:var(--noite);color:var(--claro);overflow:hidden}
+    .ar-metade{position:absolute;top:0;bottom:0;width:50%;z-index:-2;background-size:cover;background-position:center}
+    .ar-metade::after{content:"";position:absolute;inset:0}
+    .ar-acao{left:0;background-image:url(/assets/site/acao.jpg)}
+    .ar-acao::after{background:linear-gradient(to right,rgba(13,26,18,.95),rgba(13,26,18,.74))}
+    .ar-reacao{right:0;background-image:url(/assets/site/reacao-ponte.jpg);background-position:46% center}
+    .ar-reacao::after{background:linear-gradient(to left,rgba(60,22,6,.93),rgba(60,22,6,.66))}
+    @media (max-width:767px){.ar-metade{width:100%}.ar-acao{height:50%;bottom:auto}.ar-reacao{top:50%;height:50%}}
+    .ar-in{padding-top:clamp(88px,11vw,130px);padding-bottom:clamp(72px,9vw,110px)}
+    .ar-topo{text-align:center}
+    .ar-titulo{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .28em;margin-top:20px}
+    .ar-palavra{font-family:var(--display);font-weight:600;line-height:.9;letter-spacing:-.03em;font-size:clamp(3.4rem,11vw,9.5rem)}
+    .ar-topo p.lead{max-width:44rem;margin:26px auto 0;font-size:clamp(1.08rem,1.6vw,1.3rem);color:var(--claro-2)}
+    .ar-colunas{display:grid;grid-template-columns:1fr 1fr;margin-top:64px;font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja-2)}
+    .ar-colunas p:last-child{text-align:right}
+    .pares{list-style:none;margin-top:16px}
+    .par{display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:center;padding:40px 0;border-top:1px solid var(--linha-clara)}
+    .par h3{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4vw,3.2rem);line-height:1.05}
+    .par p{margin-top:8px;color:var(--claro-2);max-width:22rem}
+    .par .direita{text-align:right}
+    .par .direita p{margin-left:auto}
+    .gera{white-space:nowrap;border:1.5px solid var(--laranja);color:var(--laranja-2);border-radius:999px;padding:.4rem 1rem;font-size:.9rem;font-weight:700;transition:background .6s ease .25s,color .6s ease .25s}
+    .par.visivel .gera{background:var(--laranja);color:var(--tinta)}
+    @media (max-width:640px){
+      .ar-colunas{display:none}
+      .par{grid-template-columns:1fr;gap:14px;padding:32px 0}
+      .gera{justify-self:start}
+      .par .direita{text-align:left}
+      .par .direita p{margin-left:0}
+    }
+    .gigante{font-family:var(--display);font-weight:600;line-height:.98;letter-spacing:-.03em;font-size:clamp(2.8rem,9vw,8rem)}
+    .bloco-noite{background:var(--noite);color:var(--claro)}
+    .frase-gigante{padding:clamp(96px,13vw,160px) 0 clamp(72px,9vw,110px)}
+    .frase-gigante p.sub{margin-top:28px;font-size:clamp(1.1rem,1.8vw,1.35rem);color:var(--claro-2);max-width:40rem}
+    .onde{padding-bottom:clamp(88px,11vw,130px)}
+    .onde ul{list-style:none;margin-top:24px}
+    .onde li{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:34px 0;border-top:1px solid var(--linha-clara)}
+    .onde li h3{font-family:var(--display);font-weight:600;font-size:clamp(2.2rem,5vw,4rem);line-height:1.05}
+    .onde li p{font-size:1.12rem;color:var(--claro-2)}
+    @media (max-width:800px){.onde li{grid-template-columns:1fr;gap:12px}}
+    .caminhada{display:grid;grid-template-columns:1fr 1fr;background:var(--floresta)}
+    .caminhada figure{position:relative;min-height:680px;order:2}
+    .caminhada figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .caminhada figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--floresta) 0%,rgba(21,48,30,0) 30%)}
+    .caminhada .texto{padding:clamp(80px,10vw,120px) clamp(32px,5vw,72px) clamp(80px,10vw,120px) max(var(--gutter),calc((100vw - var(--larg))/2 + var(--gutter)));display:flex;flex-direction:column;justify-content:center}
+    .caminhada .texto h3{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.2;margin-top:18px}
+    .caminhada .texto p{margin-top:20px;font-size:1.12rem;color:var(--claro-2)}
+    .caminhada .texto p.forte{color:var(--claro);font-weight:600}
+    @media (max-width:800px){.caminhada{grid-template-columns:1fr}.caminhada figure{order:0;min-height:420px}.caminhada figure::after{background:linear-gradient(to bottom,rgba(21,48,30,0) 55%,var(--floresta))}.caminhada .texto{padding:48px var(--gutter) 72px}}
+
+    /* ── Faixa laranja: comece por você ────────────────────── */
+    .diag{position:relative;isolation:isolate;overflow:hidden;background:var(--noite);color:var(--claro);padding:clamp(88px,11vw,140px) 0}
+    .diag::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 90% at 90% 100%,rgba(242,101,34,.2),transparent 70%)}
+    .diag-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end}
+    .diag .rotulo{color:var(--dourado)}
+    .diag h2{font-size:clamp(2.8rem,7vw,5.6rem);margin-top:18px;max-width:12ch}
+    .diag-grid p{margin-top:20px;font-size:1.15rem;color:var(--claro-2);max-width:36rem}
+    .diag-fatos{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+    .diag-fatos li{font-size:.85rem;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--linha-clara);color:var(--claro)}
+    .diag-acoes{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+    .diag-acoes .btn{justify-content:center}
+    .diag-acoes small{font-size:.92rem;color:var(--claro-2);margin-top:8px;padding-top:16px;border-top:1px solid var(--linha-clara)}
+    @media (max-width:900px){.diag-grid{grid-template-columns:1fr;align-items:start}}
+    .faixa{background:var(--laranja);color:var(--tinta);padding:clamp(88px,11vw,140px) 0}
+    .faixa-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end}
+    .faixa .rotulo{color:var(--tinta)}
+    .faixa h2{font-size:clamp(2.8rem,7vw,5.6rem);margin-top:18px}
+    .faixa p{font-size:1.15rem;font-weight:500;margin-top:20px;max-width:36rem}
+    .faixa ul{list-style:none;font-size:1.1rem;font-weight:500}
+    .faixa li{display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(23,33,26,.2)}
+    @media (max-width:900px){.faixa-grid{grid-template-columns:1fr}}
+
+    /* ── O que nasceu da filosofia ─────────────────────────── */
+    .eco{background:var(--areia-clara)}
+    .eco-corpo{padding-top:clamp(80px,10vw,120px);padding-bottom:clamp(96px,12vw,150px)}
+    .eco .eco-titulo{font-size:clamp(2.2rem,5vw,3.8rem);max-width:18ch;margin-top:16px}
+        .eco .intro{margin-top:22px;max-width:40rem;font-size:1.15rem;color:var(--tinta-2)}
+    .eco-lista{list-style:none;margin-top:56px}
+    .eco-item{display:grid;grid-template-columns:auto 1.1fr 1fr auto;gap:32px;align-items:center;padding:32px 0;border-top:1px solid var(--linha-escura)}
+    .eco-item:last-child{border-bottom:1px solid var(--linha-escura)}
+    .eco-item .n{font-family:var(--display);font-style:italic;color:var(--dourado-tinta);font-size:1.2rem;width:2.2em}
+    .eco-item h3{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.05}
+    .eco-item h3 small{display:block;font-family:var(--texto);font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dourado-tinta);margin-top:8px}
+    .eco-item p{color:var(--tinta-2);font-size:1.05rem}
+    .eco-item .status{font-size:.88rem;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:8px}
+    .eco-item .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--laranja)}
+    .eco-item.destaque h3{color:var(--floresta)}
+    .eco-assina{margin-top:32px;color:var(--tinta-2)}
+    .eco-assina a{font-weight:700;color:var(--laranja-tinta)}
+    @media (max-width:900px){.eco-item{grid-template-columns:2.2em 1fr;gap:10px 18px}.eco-item p,.eco-item .status,.eco-item .link-seta{grid-column:2}}
+
+    /* ── Prêmios e marcas ──────────────────────────────────── */
+    .premios{padding:clamp(88px,11vw,130px) 0;background:var(--floresta);color:var(--claro)}
+    .premios h2{font-size:clamp(2.4rem,5vw,4rem);margin-top:18px}
+    .premios-lista{list-style:none;margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+    .premios-lista strong{display:block;font-family:var(--display);font-style:italic;font-size:clamp(2.6rem,5vw,3.8rem);line-height:1;color:var(--dourado)}
+    .premios-lista h3{font-size:1.15rem;margin-top:14px}
+    .premios-lista p{margin-top:6px;color:var(--claro-2)}
+    @media (max-width:800px){.premios-lista{grid-template-columns:1fr}}
+
+    /* ── Faixa CRYIA: mesma luz do topo do site da CRYIA ───── */
+    .cryia{position:relative;isolation:isolate;overflow:hidden;background:#160D08;color:var(--claro);padding:clamp(96px,12vw,150px) 0}
+    .cryia::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/assets/site/cryia-por-do-sol.jpg) center/cover no-repeat}
+    .cryia::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,rgba(22,13,8,.94) 0%,rgba(22,13,8,.78) 45%,rgba(22,13,8,.35) 100%),linear-gradient(to top,rgba(22,13,8,.7),rgba(22,13,8,0) 40%)}
+    .cryia-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,80px);align-items:center}
+    .cryia-marca{font-family:var(--display);font-weight:600;font-size:1.5rem;letter-spacing:-.01em}
+    .cryia-marca>span{font-family:var(--texto);font-size:.72rem;font-weight:700;letter-spacing:.22em;color:var(--laranja-2);margin-left:6px}
+    .cryia .rotulo{color:var(--dourado)}
+    .cryia-marca{margin-top:22px}
+    .cryia-marca em{display:block;font-family:var(--texto);font-style:normal;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja-2);margin-top:8px}
+    .cryia h2{font-size:clamp(2.6rem,5.6vw,4.6rem);margin-top:16px;max-width:13ch}
+    .cryia p.lead{margin-top:22px;max-width:34rem;font-size:1.15rem;color:var(--claro-2)}
+    .cryia .acoes{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+    .portal{--d:clamp(240px,32vw,420px);position:relative;width:var(--d);height:var(--d);margin:0 auto}
+    .portal-glow{position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(circle,rgba(255,170,90,.55) 0%,rgba(242,101,34,.28) 30%,rgba(242,101,34,0) 62%);filter:blur(8px);animation:respira 6s ease-in-out infinite}
+    .portal-janela{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#FFE2BE 0%,#F7A35C 45%,#C8501A 100%);box-shadow:0 0 0 3px rgba(255,236,210,.95),0 0 40px 10px rgba(255,190,120,.75),0 0 140px 40px rgba(242,101,34,.45),inset 0 0 60px 10px rgba(255,220,180,.7)}
+    .portal-tela{position:absolute;width:40%;border-radius:14px;box-shadow:0 18px 40px rgba(90,30,0,.45);opacity:.95}
+    .portal-tela.a{left:13%;top:16%;transform:rotate(-6deg)}
+    .portal-tela.b{right:12%;top:24%;transform:rotate(5deg)}
+    .portal-brilho{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(255,240,220,0) 40%,rgba(255,214,170,.55) 78%,rgba(255,240,220,.9) 100%);mix-blend-mode:screen}
+    @keyframes respira{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+    @media (max-width:860px){.cryia-grid{grid-template-columns:1fr}.portal{order:-1;--d:min(68vw,300px);margin-bottom:24px}}
+
+    /* ── Blog ──────────────────────────────────────────────── */
+    .blog{padding:clamp(96px,12vw,150px) 0;background:var(--areia)}
+    .blog-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+    .blog h2{font-size:clamp(2.6rem,6vw,4.6rem);margin-top:18px;max-width:14ch}
+    .posts{list-style:none;margin-top:48px}
+    .posts a{display:grid;grid-template-columns:200px 1fr auto;gap:32px;align-items:center;padding:30px 0;border-top:1px solid var(--linha-escura);transition:padding .25s ease}
+    .posts li:last-child a{border-bottom:1px solid var(--linha-escura)}
+    .posts a:hover{padding-left:12px}
+    .posts .meta{font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dourado-tinta)}
+    .posts h3{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.15}
+    .posts p{margin-top:8px;color:var(--tinta-2)}
+    .posts .seta{color:var(--laranja-tinta);width:26px;height:26px}
+    @media (max-width:800px){.posts a{grid-template-columns:1fr;gap:8px}.posts .seta{display:none}}
+
+    /* ── Contato ───────────────────────────────────────────── */
+    .contato{padding:clamp(96px,12vw,150px) 0}
+    .contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,88px)}
+    .contato h2{font-size:clamp(2.8rem,6vw,5rem);margin-top:18px}
+    .contato .lead{margin-top:20px;font-size:1.15rem;color:var(--claro-2);max-width:30rem}
+    .mentoria{margin-top:32px;padding-top:24px;border-top:1px solid var(--linha-clara);color:var(--claro-2)}
+    .mentoria strong{color:var(--claro)}
+    .canais{list-style:none;margin-top:28px}
+    .canais a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid var(--linha-clara)}
+    .canais small{display:block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dourado)}
+    .canais strong{font-weight:600}
+    .canais .seta{color:var(--laranja-2)}
+    .canais a>span{display:flex;align-items:center;gap:16px}
+    .canais .icone{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--linha-clara);color:var(--laranja-2);transition:background .2s ease,color .2s ease,border-color .2s ease}
+    .canais .icone svg{width:22px;height:22px}
+    .canais a:hover .icone{background:var(--laranja);border-color:var(--laranja);color:var(--tinta)}
+    .canais em{font-style:normal;display:block;min-width:0}
+    .canais a>span{min-width:0}
+    .canais strong{overflow-wrap:break-word}
+    @media (max-width:420px){.canais strong{font-size:.92rem}}
+    .campo{margin-bottom:18px}
+    .campo label{display:block;font-size:.9rem;font-weight:600;margin-bottom:8px;color:var(--claro-2)}
+    .campo input,.campo select,.campo textarea{width:100%;font:inherit;font-size:1rem;color:var(--claro);background:rgba(251,245,234,.06);border:1px solid rgba(251,245,234,.22);border-radius:14px;padding:14px 16px}
+    .campo select option{color:var(--tinta)}
+    .campo textarea{min-height:120px;resize:vertical}
+    .campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--laranja)}
+    .form-aviso{margin-top:14px;font-size:.92rem;color:var(--claro-2)}
+    .form-ok{display:none;padding:32px 0}
+    .form-ok h3{font-family:var(--display);font-size:2rem}
+    .form-ok p{margin-top:10px;color:var(--claro-2)}
+    @media (max-width:900px){.contato-grid{grid-template-columns:1fr}}
+    /* Formulário acompanha a altura da coluna da esquerda: a mensagem cresce e o rodapé fecha alinhado com a mentoria */
+    @media (min-width:901px){
+      .contato-grid>.surge:last-child{display:flex;flex-direction:column}
+      #formContato{flex:1;display:flex;flex-direction:column}
+      #formContato .campo-mensagem{flex:1;display:flex;flex-direction:column}
+      #formContato .campo-mensagem textarea{flex:1;min-height:140px;resize:none}
+      #formContato .btn{align-self:flex-start}
+    }
+
+    footer{background:var(--noite);color:var(--claro-2);border-top:1px solid var(--linha-clara);padding:32px 0;font-size:.92rem}
+    .rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+    .rodape ul{display:flex;flex-wrap:wrap;gap:20px;list-style:none}
+    .rodape a:hover{color:var(--claro)}
+
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}
     }
   </style>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <script>document.documentElement.classList.add('js');</script>
 
   <header class="nav" id="nav">
     <div class="wrap nav-in">
-      <a href="#inicio" class="marca">Juliano Sant<span>'</span>Ana</a>
+      <a href="#inicio" class="marca">Juliano Sant'Ana</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#carreira">Carreira</a></li>
-        <li><a href="#filosofia">Ação &amp; Reação</a></li>
-        <li><a href="#norte">NORTE</a></li>
-        <li><a href="#premios">Prêmios</a></li>
+        <li><a href="#historia">Minha história</a></li>
+        <li><a href="#filosofia">A filosofia</a></li>
+        <li><a href="#ecossistema">O que nasceu dela</a></li>
         <li><a href="#blog">Blog</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#contato" class="btn btn-laranja">Conversar</a></li>
       </ul>
-      <div class="nav-acoes">
-        <button class="icone-btn" id="temaBtn" type="button" aria-label="Trocar entre tema claro e escuro">
-          <svg class="tema-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
-          <svg class="tema-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        </button>
-        <a href="#contato" class="btn nav-cta">Vamos conversar</a>
-        <button class="icone-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
-        </button>
-      </div>
     </div>
   </header>
 
   <main>
 
-    <!-- HERO -->
+    <!-- Topo -->
     <section class="hero" id="inicio">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div>
-            <p class="rotulo">Estrategista · Mentor · Comunicador</p>
-            <h1>Juliano<br>Sant'Ana</h1>
-            <p class="hero-frase">Guias de montanha não mentem sobre o terreno. <em>Nem eu sobre o seu negócio.</em></p>
-            <p class="lede">25 anos percorrendo mercados, montanhas e negócios. Minha filosofia não é método, é a forma como eu vivo, trabalho e conduzo quem quer sair do lugar com verdade.</p>
-            <div class="hero-ctas">
-              <a href="#carreira" class="btn">Conheça minha história
-                <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-              </a>
-              <a href="#norte" class="btn btn-linha">NORTE DO MARKETING</a>
-            </div>
-          </div>
-          <figure class="retrato">
-            <img src="assets/juliano-retrato.jpg" alt="Juliano Sant'Ana em retrato, fundo escuro" width="900" height="1200" fetchpriority="high" />
-            <figcaption>Ação &amp; Reação</figcaption>
-          </figure>
-        </div>
-
-        <div class="numeros">
-          <div class="numero"><strong>25+</strong><span>anos de comunicação e marketing</span></div>
-          <div class="numero"><strong>37</strong><span>países visitados</span></div>
-          <div class="numero"><strong>2.100</strong><span>km de trilha só em 2023</span></div>
-          <div class="numero"><strong>3</strong><span>prêmios que validam o caminho</span></div>
+      <picture>
+        <source media="(max-width:640px)" srcset="/assets/site/hero-glaciar-celular.jpg" />
+        <img src="/assets/site/hero-glaciar.jpg" alt="Juliano Sant'Ana de mochila, olhando um imenso glaciar entre montanhas nevadas na Patagônia" fetchpriority="high" />
+      </picture>
+      <div class="wrap hero-in">
+        <p class="rotulo claro">Criador da filosofia Ação &amp; Reação</p>
+        <h1 class="display" style="margin-top:18px">Toda ação gera uma <span class="laranja">reação.</span></h1>
+        <p class="lead">Sou Juliano Sant'Ana. Há mais de 25 anos eu caminho por mercados, montanhas e pela vida de muita gente. No caminho aprendi uma coisa simples: a vida devolve o que a gente planta. Foi daí que nasceu a filosofia Ação &amp; Reação, e tudo o que eu crio hoje.</p>
+        <div class="acoes">
+          <a href="#historia" class="btn btn-laranja">Conhecer a minha história
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+          <a href="#filosofia" class="btn btn-linha">Entender a filosofia</a>
         </div>
       </div>
     </section>
 
-    <!-- SOBRE -->
-    <section id="sobre">
-      <div class="wrap sobre-grid">
-        <div class="surge">
+    <!-- Marcas do caminho -->
+    <section class="marcas-caminho" aria-label="Marcas do caminho">
+      <div class="wrap numeros">
+        <div class="surge"><strong>25<em>+</em></strong><span>anos de comunicação e marketing</span></div>
+        <div class="surge"><strong>37</strong><span>países percorridos</span></div>
+        <div class="surge"><strong>2.100<em> km</em></strong><span>de trilha só em 2023</span></div>
+        <div class="surge"><strong>2<em> topos</em></strong><span>Kilimanjaro e Huayna Potosí</span></div>
+      </div>
+    </section>
+
+    <!-- Quem sou -->
+    <section class="quem" id="sobre">
+      <div class="wrap quem-grid">
+        <img class="surge" src="/assets/site/quem-sou.jpg" alt="Juliano Sant'Ana sorrindo, de boné e jaqueta de trilha, sentado num sofá de couro" style="object-position:47% 40%" loading="lazy" />
+        <div class="texto surge">
           <p class="rotulo">Quem sou</p>
-          <p class="citacao">Fui premiado, errei, caí, levantei, recomecei. <span>E segui caminhando.</span></p>
-        </div>
-        <div class="sobre-texto surge">
+          <!-- TEXTO PROVISÓRIO: trocar pela história contada pelo Juliano (áudio ou texto) -->
+          <h2 class="display">Fui premiado, errei, caí, levantei, recomecei. <span class="laranja">E segui caminhando.</span></h2>
           <p>Sou estrategista de comunicação e marketing há mais de 25 anos. Aprendi que resultado de verdade exige diagnóstico honesto, ação consistente e coragem de encarar o que está na frente.</p>
-          <p>É a mesma filosofia que me levou ao topo do Kilimanjaro, ao Aconcágua e a mais de 2.100 km de trilha em um único ano. Quem chega lá não é o mais talentoso, é o mais consistente.</p>
-          <p>Trabalho com empreendedores de todos os setores, do turismo às micro e pequenas empresas. Mentoria individual, direta, sem fórmula pronta, com presença e cobrança. E hoje coloco tudo isso numa plataforma: o NORTE DO MARKETING.</p>
-          <ul class="marcadores">
-            <li>Top ADVB 2003, Profissional de Marketing de Santa Catarina</li>
-            <li>37 países: visão global, execução local</li>
-            <li>Co-criador da AONIK Turismo de Natureza, Brasil e Portugal</li>
-            <li>Criador do NORTE DO MARKETING</li>
+          <p>É a mesma filosofia que me levou ao topo do Kilimanjaro e do Huayna Potosí, e a mais de 2.100 km de trilha em um único ano. Quem chega lá não é o mais talentoso. É o mais consistente.</p>
+          <p>A minha filosofia não é método. É a forma como eu vivo, trabalho e caminho junto de quem quer sair do lugar com verdade.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- História em capítulos -->
+    <section class="escuro" id="historia">
+      <div class="wrap historia-intro surge">
+        <p class="rotulo">Minha história</p>
+        <h2 class="display">Uma rota feita de mercado, montanha e gente.</h2>
+      </div>
+
+      <article class="capitulo">
+        <figure><img src="/assets/site/cap-mercado.jpg" alt="Juliano conversando com um grupo numa mesa de trabalho" loading="lazy" /></figure>
+        <div class="texto surge">
+          <p class="ano">2003 em diante</p>
+          <h3 class="display">O mercado</h3>
+          <p>Comecei na comunicação e no marketing, entre agências, marcas e salas de aula. Em 2003 veio o <strong>Top ADVB</strong>, como Profissional de Marketing de Santa Catarina.</p>
+          <p>Ali aprendi a primeira lição: comunicação boa resolve. E a falta dela cobra caro.</p>
+        </div>
+      </article>
+
+      <article class="capitulo inverte">
+        <figure><img src="/assets/site/cap-montanha-huayna.jpg" alt="Juliano de capacete e braço erguido no cume nevado do Huayna Potosí, na Bolívia, com o sol nascendo atrás" style="object-position:45% 50%" loading="lazy" /></figure>
+        <div class="texto surge">
+          <p class="ano">37 países</p>
+          <h3 class="display">A montanha</h3>
+          <p>Kilimanjaro, Aconcágua, Huayna Potosí, Patagônia, Alpes. Na montanha o terreno não mente: ou você lê a realidade como ela é, ou ela cobra a conta.</p>
+          <p>Foi lá que a <strong>Verdade</strong> virou regra de vida, e não só de trabalho.</p>
+        </div>
+      </article>
+
+      <article class="capitulo">
+        <figure><img src="/assets/site/cap-turismo-palco.jpg" alt="Juliano palestrando num palco, diante de um telão com fotos de trilha e a marca TARGET" style="object-position:55% 55%" loading="lazy" /></figure>
+        <div class="texto surge">
+          <p class="ano">TARGET, hoje AONIK</p>
+          <h3 class="display">O turismo</h3>
+          <p>Co-criei uma operadora de turismo de natureza que virou referência em trekking, entre o Brasil e Portugal.</p>
+          <p>Em 2020, o <strong>1º lugar em Inovação no Turismo Catarinense</strong> (DisrupTur, Fecomércio SC), com um app de segurança para turistas criado na pandemia. Em 2025, a operadora entrou para as <strong>10% melhores do mundo</strong> no TripAdvisor.</p>
+        </div>
+      </article>
+
+      <article class="capitulo inverte">
+        <figure><img src="/assets/site/cap-caminhada-santiago.jpg" alt="Juliano de camiseta TARGET, com a mochila e a concha do Caminho aos pés, diante da Catedral de Santiago de Compostela" style="object-position:50% 45%" loading="lazy" /></figure>
+        <div class="texto surge">
+          <p class="ano">2023</p>
+          <h3 class="display">A caminhada</h3>
+          <p>Um ano inteiro caminhando: <strong>2.100 km de trilha</strong>. Passo depois de passo, ficou claro que caminho longo se faz com constância.</p>
+          <p>Atitude para começar. Resiliência para continuar quando a trilha aperta.</p>
+        </div>
+      </article>
+
+      <article class="capitulo">
+        <figure><img src="/assets/site/cap-agora.jpg" alt="Juliano sentado numa poltrona, sorrindo, numa sala com grandes janelas" loading="lazy" /></figure>
+        <div class="texto surge">
+          <p class="ano">Agora</p>
+          <h3 class="display">A filosofia vira caminho para os outros</h3>
+          <p>Toda essa estrada virou uma filosofia. E a filosofia virou um ecossistema de soluções que cuidam da vida real: do autoconhecimento à família, do recomeço em outro país aos pequenos negócios.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Ação & Reação -->
+    <section id="filosofia" aria-labelledby="ar-titulo">
+      <div class="ar-split">
+        <div class="ar-metade ar-acao" aria-hidden="true"></div>
+        <div class="ar-metade ar-reacao" aria-hidden="true"></div>
+        <div class="wrap ar-in">
+          <div class="ar-topo surge">
+            <p class="rotulo claro">A filosofia por trás de tudo</p>
+            <h2 class="ar-titulo" id="ar-titulo">
+              <span class="ar-palavra">AÇÃO</span>
+              <span class="ar-palavra amp">&amp;</span>
+              <span class="ar-palavra">REAÇÃO</span>
+            </h2>
+            <p class="lead">Não é metodologia, não é framework. É a forma como eu conduzo a minha vida, a minha carreira e o caminho de quem escolhe caminhar comigo. O que a gente faz provoca uma resposta, e dá para escolher, com consciência, o que plantar.</p>
+          </div>
+
+          <div class="ar-colunas"><p>O que você provoca</p><p>O que o mundo devolve</p></div>
+          <ol class="pares">
+            <li class="par surge">
+              <div><h3>Verdade</h3><p>Olhar a realidade como ela é, mesmo quando dói.</p></div>
+              <span class="gera">gera →</span>
+              <div class="direita"><h3>Empatia</h3><p>Quem se sente entendido, se aproxima.</p></div>
+            </li>
+            <li class="par surge">
+              <div><h3>Atitude</h3><p>Ação imperfeita bate inércia elegante.</p></div>
+              <span class="gera">gera →</span>
+              <div class="direita"><h3>Confiança</h3><p>Não se promete. Se constrói, entrega por entrega.</p></div>
+            </li>
+            <li class="par surge">
+              <div><h3>Resiliência</h3><p>Caminho longo se faz com passos constantes.</p></div>
+              <span class="gera">gera →</span>
+              <div class="direita"><h3>Fidelidade</h3><p>Quem é bem cuidado volta, e traz alguém junto.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="bloco-noite">
+        <div class="wrap frase-gigante surge">
+          <p class="gigante">Aqui se <span class="laranja">colhe</span><br />o que se <span class="laranja">planta.</span></p>
+          <p class="sub">Toda ação gera uma reação. Faça a sua valer.</p>
+        </div>
+
+        <div class="wrap onde">
+          <p class="rotulo claro">Onde a filosofia se aplica</p>
+          <ul>
+            <li class="surge"><h3>Pessoas <span class="amp">&amp;</span> Pessoas</h3><p>Família, amizade, amor. Todo dia a gente planta alguma coisa na vida de alguém.</p></li>
+            <li class="surge"><h3>Marcas <span class="amp">&amp;</span> Pessoas</h3><p>Atendimento, venda, recompra. Cada conversa ensina ou desensina a confiar.</p></li>
+            <li class="surge"><h3>Marcas <span class="amp">&amp;</span> Marcas</h3><p>Toda parceria tem uma pessoa decidindo do outro lado. No fundo, é sempre gente com gente.</p></li>
           </ul>
         </div>
+
+        <div class="caminhada">
+          <figure><img src="/assets/site/caminhada.jpg" alt="Juliano de costas, com bastões de trilha, diante de um vale com o sol entre as montanhas" loading="lazy" /></figure>
+          <div class="texto surge">
+            <p class="rotulo claro">A analogia da caminhada</p>
+            <h3>Subir uma montanha pede os mesmos princípios que construir uma vida, uma família ou um negócio que dura.</h3>
+            <p>Atitude para dar o primeiro passo. Verdade para ler o terreno. Resiliência para continuar quando a trilha aperta. Empatia com quem caminha junto. Confiança no caminho. Fidelidade ao destino.</p>
+            <p class="forte">Não é método. É filosofia. É jeito de viver, de criar e de se relacionar.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- CARREIRA -->
-    <section id="carreira">
-      <div class="wrap">
-        <div class="carreira-topo surge">
-          <div>
-            <p class="rotulo">Carreira</p>
-            <h2>Uma rota feita de mercado, montanha e gente.</h2>
-          </div>
-          <p class="lede">Da agência ao turismo de natureza, da sala de aula ao topo das montanhas. Cada etapa me ensinou que comunicação boa resolve, e a falta dela cobra caro.</p>
+    <!-- Diagnóstico Ação & Reação: porta de entrada para a mentoria -->
+    <section class="diag" id="diagnostico" aria-labelledby="diag-titulo">
+      <div class="wrap diag-grid">
+            <div class="surge">
+              <p class="rotulo">Diagnóstico Ação <span class="amp">&amp;</span> Reação</p>
+              <h2 class="display" id="diag-titulo">Como está a sua <span class="laranja">caminhada</span> hoje?</h2>
+              <p>São 6 pilares, poucos minutos e nenhuma resposta certa. Você descobre onde já pisa firme, o que pede mais cuidado e recebe uma leitura sincera na hora, com uma cópia no seu e-mail. De graça, no seu tempo.</p>
+              <ul class="diag-fatos"><li>6 pilares</li><li>24 perguntas</li><li>uns 5 minutos</li><li>Resultado na hora</li></ul>
+            </div>
+            <div class="diag-acoes surge">
+              <a class="btn btn-laranja" href="/diagnostico/fast/">Fazer o diagnóstico <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-linha" href="/?assunto=mentoria#contato">Mentoria Ação &amp; Reação</a>
+              <small>Prefere caminhar com um guia? A mentoria começa por uma conversa.</small>
+            </div>
+      </div>
+    </section>
+
+    <!-- Comece por você -->
+    <section class="faixa" id="comece" aria-labelledby="comece-titulo">
+      <div class="wrap faixa-grid">
+        <div class="surge">
+          <p class="rotulo">Comece por você</p>
+          <h2 class="display" id="comece-titulo">E se o próximo passo fosse seu?</h2>
+          <p>O VIVER é inegociável é a filosofia Ação &amp; Reação aplicada à sua vida. Uma jornada de autoconhecimento que pergunta, escuta e ajuda você a sair do automático, no seu tempo.</p>
+          <a href="https://viverinegociavel.com" target="_blank" rel="noopener" class="btn btn-escuro" style="margin-top:32px">Conhecer o VIVER
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
         </div>
+        <ul class="surge">
+          <li><span aria-hidden="true">→</span><span>Você sente que a vida está parada e quer voltar a se mexer.</span></li>
+          <li><span aria-hidden="true">→</span><span>Você sabe que dá para ser diferente, mas não sabe por onde começar.</span></li>
+          <li><span aria-hidden="true">→</span><span>Você quer trocar a intenção por uma ação possível, hoje.</span></li>
+        </ul>
+      </div>
+    </section>
 
-        <figure class="foto-larga surge">
-          <img src="assets/juliano-montblanc.jpg" alt="Juliano caminhando numa crista rochosa, com montanhas nevadas ao fundo" width="1800" height="1350" loading="lazy" />
-          <figcaption>Na trilha, como no mercado: o terreno não mente.</figcaption>
-        </figure>
-
-        <ol class="linha-tempo">
-          <li class="marco surge">
-            <time>2003</time>
-            <h3>Top ADVB</h3>
-            <p>Reconhecido como Profissional de Marketing de Santa Catarina, no começo de uma carreira que já passa de 25 anos.</p>
+    <!-- O que nasceu da filosofia -->
+    <section class="eco" id="ecossistema" aria-labelledby="cryia-titulo">
+    <!-- O que nasceu da filosofia: primeiro a CRYIA, depois as soluções -->
+    <div class="cryia" id="cryia">
+      <div class="wrap cryia-grid">
+        <div class="surge">
+          <p class="rotulo">O que nasceu da filosofia</p>
+          <p class="cryia-marca">CRYIA<span>HUB</span> <em>tecnologia com gente dentro</em></p>
+          <h2 class="display" id="cryia-titulo">Onde a filosofia vira <span class="laranja">tecnologia.</span></h2>
+          <p class="lead">A CRYIA HUB é a empresa que eu fundei para levar a Ação &amp; Reação para o dia a dia. A gente escuta um problema de verdade e transforma em um aplicativo simples: para você, para a sua família, para quem recomeça em outro país e para quem toca um pequeno negócio.</p>
+          <div class="acoes">
+            <a class="btn btn-laranja" href="https://www.cryia.com.br" target="_blank" rel="noopener">Conhecer a CRYIA
+              <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a class="btn btn-linha" href="#solucoes">Ver as soluções</a>
+          </div>
+        </div>
+        <div class="portal" aria-hidden="true">
+          <div class="portal-glow"></div>
+          <div class="portal-janela">
+            <img class="portal-tela a" src="/assets/site/cryia-tela-viver.jpg" alt="" loading="lazy" />
+            <img class="portal-tela b" src="/assets/site/cryia-tela-familia.jpg" alt="" loading="lazy" />
+            <div class="portal-brilho"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="wrap eco-corpo" id="solucoes">
+        <div class="surge">
+          <p class="rotulo">O que já está a caminho</p>
+          <h3 class="display eco-titulo">Uma filosofia, várias formas de <span style="color:var(--laranja-tinta)">cuidar da vida real.</span></h3>
+          <p class="intro">Cada solução nasceu de uma pessoa real com um problema real. Todas têm nome, marca e jeito próprios, e carregam a mesma ideia: o que a gente faz hoje volta para a gente amanhã.</p>
+        </div>
+        <ol class="eco-lista">
+          <li class="eco-item destaque surge">
+            <span class="n">01</span>
+            <h3>VIVER é inegociável<small>Vida pessoal</small></h3>
+            <p>Autoconhecimento que desperta e leva você da inércia ao próximo passo.</p>
+            <a class="link-seta" href="https://viverinegociavel.com" target="_blank" rel="noopener">Lançamento em breve
+              <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
           </li>
-          <li class="marco surge">
-            <time>Turismo</time>
-            <h3>TARGET Trekking Tours, hoje AONIK</h3>
-            <p>Co-criei uma operadora de turismo de natureza que virou referência em trekking, com operação entre o Brasil e Portugal.</p>
+          <li class="eco-item surge">
+            <span class="n">02</span>
+            <!-- Nome provisório até o Juliano decidir a marca -->
+            <h3>Família<small>Pais e filhos</small></h3>
+            <p>Regras claras, autonomia e educação financeira desde cedo, sempre com conversa.</p>
+            <span class="status">Em teste com famílias</span>
           </li>
-          <li class="marco surge">
-            <time>2020</time>
-            <h3>Prêmio DisrupTur · Fecomércio SC</h3>
-            <p>1º lugar em Inovação no Turismo Catarinense, representando o Vale Europeu com um app de segurança para turistas criado na pandemia.</p>
+          <li class="eco-item surge">
+            <span class="n">03</span>
+            <h3>Morada<small>Recomeço em outro país</small></h3>
+            <p>A vida financeira de quem recomeça na Europa, clara e sem susto.</p>
+            <span class="status">Em desenvolvimento</span>
           </li>
-          <li class="marco surge">
-            <time>2023</time>
-            <h3>2.100 km de trilha</h3>
-            <p>Um ano inteiro caminhando. Kilimanjaro e Aconcágua já estavam no currículo de montanha.</p>
+          <li class="eco-item surge">
+            <span class="n">04</span>
+            <h3>Norte das Marcas<small>Pequenos negócios</small></h3>
+            <p>Direção, posicionamento e um plano de comunicação que dá para colocar em prática.</p>
+            <span class="status">Em revisão</span>
           </li>
-          <li class="marco surge">
-            <time>2025</time>
-            <h3>TripAdvisor · Excelência Global</h3>
-            <p>A operadora que ajudei a criar entre as 10% melhores operadoras de turismo do planeta.</p>
-          </li>
-          <li class="marco surge">
-            <time>2026</time>
-            <h3>NORTE DO MARKETING</h3>
-            <p>O Mapa da Verdade, a ferramenta que eu usava nas mentorias, cresce e vira plataforma para qualquer empreendedor.</p>
+          <li class="eco-item surge">
+            <span class="n">05</span>
+            <h3>TRAKO<small>Caminhos e territórios</small></h3>
+            <p>Caminhos de Portugal e Espanha mais fáceis de percorrer, e territórios que conhecem quem chega.</p>
+            <span class="status">Em desenvolvimento</span>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- FILOSOFIA -->
-    <section id="filosofia">
+
+    <!-- Conquistas -->
+    <section class="premios" id="premios">
       <div class="wrap">
-        <div class="filosofia-topo surge">
-          <p class="rotulo">A base de tudo</p>
-          <h2>Ação <span class="amp">&amp;</span> Reação</h2>
-          <p class="lede">Não é metodologia, não é framework. É a forma como eu conduzo a minha vida, a minha carreira e o caminho de quem escolhe caminhar comigo.</p>
+        <div class="surge">
+          <p class="rotulo claro">Conquistas</p>
+          <h2 class="display">Momentos incríveis que validam a jornada.</h2>
         </div>
-
-        <div class="forcas surge">
-          <div class="forca acao">
-            <p class="forca-nome">AÇÃO</p>
-            <p class="forca-def">O que você provoca no mundo</p>
-            <p class="forca-pilares">Atitude · Verdade · Resiliência</p>
-            <ol>
-              <li><div><strong>Diagnóstico honesto</strong><span>Antes de qualquer passo, a verdade do cenário. Mesmo que doa.</span></div></li>
-              <li><div><strong>Atitude proativa</strong><span>Quem espera o momento perfeito não sai do lugar. Ação imperfeita bate inércia elegante.</span></div></li>
-              <li><div><strong>Resiliência na execução</strong><span>A trilha tem pedras, o mercado tem obstáculos. Quem vai longe é quem continua.</span></div></li>
-              <li><div><strong>Sem promessa vazia</strong><span>Não vendo sonhos, vendo rotas. Metas reais, recursos reais, resultados reais.</span></div></li>
-            </ol>
-          </div>
-          <div class="eixo" aria-hidden="true"><span>&amp;</span></div>
-          <div class="forca reacao">
-            <p class="forca-nome">REAÇÃO</p>
-            <p class="forca-def">O que o mundo devolve pra você</p>
-            <p class="forca-pilares">Empatia · Confiança · Fidelidade</p>
-            <ol>
-              <li><div><strong>Empatia com o mercado</strong><span>Entender quem compra, por que compra e o que realmente sente. Isso muda tudo.</span></div></li>
-              <li><div><strong>Confiança construída</strong><span>Confiança não se compra com anúncio. Nasce de entrega consistente, no tempo.</span></div></li>
-              <li><div><strong>Fidelidade ao resultado</strong><span>O compromisso não é só com o cliente, é com o resultado que ele precisa alcançar.</span></div></li>
-              <li><div><strong>Verdade na rota</strong><span>Resultado vem com ação, constância e verdade. Sempre foi assim, sempre será.</span></div></li>
-            </ol>
-          </div>
-        </div>
-
-        <p class="tagline surge">Toda ação gera uma reação. <span>Faça a sua valer.</span></p>
-      </div>
-    </section>
-
-    <!-- NORTE DO MARKETING -->
-    <section id="norte">
-      <div class="wrap">
-        <div class="norte-caixa surge">
-          <div>
-            <svg class="norte-simbolo" viewBox="0 0 120 120" aria-hidden="true">
-              <rect x="6" y="26" width="108" height="27" rx="2" fill="currentColor"/>
-              <rect class="sinal" x="34" y="68" width="80" height="21" rx="2"/>
-            </svg>
-            <p class="rotulo">Meu projeto de agora</p>
-            <h2>NORTE DO MARKETING</h2>
-            <p class="lede">Uma plataforma de marketing e comunicação para micro, pequeno e médio empreendedor. Pra saber o que fazer, e em que ordem.</p>
-            <p>Nasceu como Mapa da Verdade, a ferramenta que eu usava nas minhas mentorias. Hoje tem o GU.IA, uma inteligência que conduz o empreendedor do diagnóstico ao plano, com a mesma filosofia Ação &amp; Reação que guia o meu trabalho.</p>
-            <a href="https://nortedosnegocios.com.br" class="btn" target="_blank" rel="noopener">Conhecer o NORTE
-              <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>
-            </a>
-          </div>
-          <ol class="passos">
-            <li><strong>Diagnóstico</strong><span>onde o seu negócio está de verdade</span></li>
-            <li><strong>Leitura do marketing</strong><span>pilar por pilar, com a IA do seu lado</span></li>
-            <li><strong>Plano</strong><span>o que fazer, e em que ordem</span></li>
-            <li><strong>Constância</strong><span>voltar amanhã e seguir a rota</span></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRÊMIOS E MARCAS -->
-    <section id="premios">
-      <div class="wrap">
-        <div class="premios-topo surge">
-          <p class="rotulo">Prêmios e marcas</p>
-          <h2>Conquistas que validam o caminho.</h2>
-        </div>
-
-        <div class="premios">
-          <article class="premio surge">
-            <time>2003</time>
-            <h3>Top ADVB</h3>
-            <p>Profissional de Marketing de Santa Catarina.</p>
-          </article>
-          <article class="premio surge">
-            <time>2020</time>
-            <h3>DisrupTur · Fecomércio SC</h3>
-            <p>1º lugar em Inovação no Turismo Catarinense, entre todas as regiões turísticas do estado.</p>
-          </article>
-          <article class="premio surge">
-            <time>2025</time>
-            <h3>TripAdvisor · Excelência Global</h3>
-            <p>TARGET Trekking Tours, hoje AONIK, entre as 10% melhores operadoras de turismo do mundo.</p>
-          </article>
-        </div>
-
-        <p class="marcas-titulo">Marcas que caminharam comigo</p>
-        <ul class="marcas surge">
-          <li><strong>Das Bier</strong><span>Cervejaria · Gaspar, SC</span></li>
-          <li><strong>Turismo Blumenau</strong><span>Blumenau, SC</span></li>
-          <li><strong>Oktoberfest Blumenau</strong><span>Blumenau, SC</span></li>
-          <li><strong>Vale Europeu Catarinense</strong><span>12 municípios, SC</span></li>
-          <li><strong>AONIK</strong><span>Turismo de Natureza · Brasil e Portugal</span></li>
-          <li><strong>Los Viajeros</strong><span>São Paulo, SP · Chile</span></li>
-          <li><strong>Ralo Linear</strong><span>Blumenau, SC</span></li>
-          <li><strong>PortugalNTN Walking</strong><span>Mirandela, Portugal</span></li>
+        <ul class="premios-lista">
+          <li class="surge"><strong>2003</strong><h3>Top ADVB</h3><p>Profissional de Marketing de Santa Catarina.</p></li>
+          <li class="surge"><strong>2020</strong><h3>DisrupTur · Fecomércio SC</h3><p>1º lugar em Inovação no Turismo Catarinense, entre todas as regiões turísticas do estado.</p></li>
+          <li class="surge"><strong>2025</strong><h3>TripAdvisor · Excelência Global</h3><p>TARGET Trekking Tours, hoje AONIK, entre as 10% melhores operadoras de turismo do mundo.</p></li>
         </ul>
-        <p class="marcas-nota">E dezenas de outras ao longo de 25 anos de comunicação e marketing.</p>
       </div>
     </section>
 
-    <!-- BLOG -->
-    <section id="blog">
+    <!-- Blog -->
+    <section class="blog" id="blog">
       <div class="wrap">
         <div class="blog-topo surge">
           <div>
             <p class="rotulo">Blog</p>
-            <h2>Pensamentos de quem caminha.</h2>
+            <h2 class="display">Pensamentos de quem caminha.</h2>
           </div>
-          <a href="/blog/" class="btn btn-linha">Ver todos os artigos</a>
+          <a class="link-seta" href="/blog/">Ver todos os textos
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="artigos">
-          <a class="artigo surge" href="/blog/post.html?slug=2025-05-01-os-5-olhares-estrategicos">
-            <div class="artigo-img"><img src="assets/blog-post-1.jpg" alt="" loading="lazy" /></div>
-            <p class="artigo-meta">Estratégia · Mai 2025</p>
-            <h3>Os 5 olhares estratégicos para criar experiências que vendem</h3>
-            <p>Experiência de compra não nasce no produto. Nasce na percepção, e percepção se constrói com intenção.</p>
-          </a>
-          <a class="artigo surge" href="/blog/post.html?slug=2025-04-01-o-turismo-mudou">
-            <div class="artigo-img"><img src="assets/blog-post-2.jpg" alt="" loading="lazy" /></div>
-            <p class="artigo-meta">Mercado · Abr 2025</p>
-            <h3>O turismo mudou. Minha bússola também!</h3>
-            <p>O viajante de hoje não quer destino, quer história. Não quer pacote, quer propósito.</p>
-          </a>
-          <a class="artigo surge" href="/blog/post.html?slug=2025-03-01-como-voce-lida-com-metas">
-            <div class="artigo-img"><img src="assets/blog-post-3.jpg" alt="" loading="lazy" /></div>
-            <p class="artigo-meta">Mentalidade · Mar 2025</p>
-            <h3>Como você lida com metas?</h3>
-            <p>Meta sem rota é desejo. Desejo sem ação é fantasia. A diferença está na constância.</p>
-          </a>
-        </div>
+        <ul class="posts">
+          <li class="surge"><a href="/blog/post.html?slug=2025-06-01-roteirizar-e-um-ato-de-coragem">
+            <span class="meta">Roteirização · Jun 2025</span>
+            <span><h3>Roteirizar é um ato de coragem</h3><p>Criar um roteiro com o olhar de quem compra, e não de quem vende, exige uma coragem que a maioria dos destinos ainda não tem.</p></span>
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li class="surge"><a href="/blog/post.html?slug=2025-05-01-os-5-olhares-estrategicos">
+            <span class="meta">Estratégia · Mai 2025</span>
+            <span><h3>Os 5 olhares estratégicos para criar experiências que vendem</h3><p>Experiência de compra não nasce no produto. Nasce na percepção, e percepção se constrói com intenção.</p></span>
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li class="surge"><a href="/blog/post.html?slug=2025-03-01-como-voce-lida-com-metas">
+            <span class="meta">Mentalidade · Mar 2025</span>
+            <span><h3>Como você lida com metas?</h3><p>Meta sem rota é desejo. Desejo sem ação é fantasia. A diferença está na constância.</p></span>
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ul>
       </div>
     </section>
 
-    <!-- CONTATO -->
-    <section class="contato" id="contato">
+    <!-- Contato -->
+    <section class="contato escuro" id="contato">
       <div class="wrap contato-grid">
         <div class="surge">
           <p class="rotulo">Contato</p>
-          <h2>Vamos conversar.</h2>
-          <p class="lede">Uma conversa sincera vale mais que qualquer proposta pronta. Me conta onde você está e pra onde quer ir.</p>
+          <h2 class="display">Vamos <span class="laranja">conversar.</span></h2>
+          <p class="lead">Uma conversa sincera vale mais que qualquer proposta pronta. Me conta onde você está e para onde quer ir.</p>
           <ul class="canais">
-            <li><a href="https://wa.me/5547984079480" target="_blank" rel="noopener"><span><small>WhatsApp</small><strong>+55 47 98407-9480</strong></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
-            <li><a href="mailto:marketing@julianosantana.com.br"><span><small>E-mail</small><strong>marketing@julianosantana.com.br</strong></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
-            <li><a href="https://instagram.com/julianopsantana" target="_blank" rel="noopener"><span><small>Instagram</small><strong>@julianopsantana</strong></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
-            <li><a href="https://www.linkedin.com/in/julianopsantana/" target="_blank" rel="noopener"><span><small>LinkedIn</small><strong>Juliano Sant'Ana</strong></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+            <li><a href="mailto:marketing@julianosantana.com.br"><span><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><em><small>E-mail</small><strong>marketing<wbr>@julianosantana.com.br</strong></em></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+            <li><a href="https://instagram.com/julianopsantana" target="_blank" rel="noopener"><span><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span><em><small>Instagram</small><strong>@julianopsantana</strong></em></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/julianopsantana/" target="_blank" rel="noopener"><span><span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6S16 11.4 16 13v3"/></svg></span><em><small>LinkedIn</small><strong>Juliano Sant'Ana</strong></em></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
           </ul>
+          <p class="mentoria"><strong>Mentoria individual.</strong> Direta, sem fórmula pronta, com presença e apoio. Para quem quer caminhar junto, com um guia, assim como nas trilhas e montanhas.</p>
         </div>
 
-        <div class="form surge">
+        <div class="surge">
           <form id="formContato" action="https://formspree.io/f/mrejdrqv" method="POST">
             <div class="campo">
               <label for="f-nome">Seu nome</label>
@@ -560,25 +702,21 @@
               <input id="f-email" type="email" name="email" placeholder="seu@email.com" autocomplete="email" required />
             </div>
             <div class="campo">
-              <label for="f-negocio">Seu negócio ou segmento</label>
-              <input id="f-negocio" type="text" name="negocio" placeholder="Ex: restaurante, agência de viagens, loja..." />
-            </div>
-            <div class="campo">
               <label for="f-assunto">Sobre o que você quer falar?</label>
               <select id="f-assunto" name="servico">
                 <option value="">Selecione...</option>
                 <option>Mentoria individual</option>
                 <option>Consultoria estratégica</option>
-                <option>NORTE DO MARKETING</option>
+                <option>Uma das soluções do ecossistema</option>
                 <option>Imprensa, parceria ou convite</option>
                 <option>Outro assunto</option>
               </select>
             </div>
-            <div class="campo">
+            <div class="campo campo-mensagem">
               <label for="f-contexto">Mensagem (opcional)</label>
               <textarea id="f-contexto" name="contexto" placeholder="Me conta um pouco do que está acontecendo..."></textarea>
             </div>
-            <button type="submit" class="btn">Enviar mensagem</button>
+            <button type="submit" class="btn btn-laranja">Enviar mensagem</button>
             <p class="form-aviso" id="formAviso">Respondo pessoalmente, normalmente em até 2 dias úteis.</p>
           </form>
           <div class="form-ok" id="formOk" role="status">
@@ -598,28 +736,14 @@
         <li><a href="https://instagram.com/julianopsantana" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://www.linkedin.com/in/julianopsantana/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li><a href="https://nortedosnegocios.com.br" target="_blank" rel="noopener">NORTE DO MARKETING</a></li>
+        <li><a href="https://viverinegociavel.com" target="_blank" rel="noopener">VIVER é inegociável</a></li>
       </ul>
     </div>
   </footer>
 
   <script>
   (function(){
-    var raiz=document.documentElement;
-
-    // tema claro/escuro
-    function temaAtual(){
-      var t=raiz.getAttribute('data-theme');
-      if(t) return t;
-      return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-    }
-    document.getElementById('temaBtn').addEventListener('click',function(){
-      var novo=temaAtual()==='dark'?'light':'dark';
-      raiz.setAttribute('data-theme',novo);
-      try{localStorage.setItem('js-tema',novo);}catch(e){}
-    });
-
-    // nav com linha ao rolar
+    // nav: texto claro sobre o topo, fundo areia ao rolar
     var nav=document.getElementById('nav');
     function rolou(){nav.classList.toggle('rolou',window.scrollY>10);}
     window.addEventListener('scroll',rolou,{passive:true});rolou();
@@ -628,16 +752,19 @@
     var menuBtn=document.getElementById('menuBtn'),links=document.getElementById('navLinks');
     menuBtn.addEventListener('click',function(){
       var aberto=links.classList.toggle('aberto');
+      nav.classList.toggle('aberto',aberto);
       menuBtn.setAttribute('aria-expanded',aberto?'true':'false');
+      menuBtn.setAttribute('aria-label',aberto?'Fechar menu':'Abrir menu');
     });
     links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
-      links.classList.remove('aberto');menuBtn.setAttribute('aria-expanded','false');
+      links.classList.remove('aberto');nav.classList.remove('aberto');menuBtn.setAttribute('aria-expanded','false');
     });});
 
     // entrada suave
     var itens=document.querySelectorAll('.surge');
-    if('IntersectionObserver' in window){
-      var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visivel');obs.unobserve(e.target);}});},{threshold:.08});
+    var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if('IntersectionObserver' in window&&!reduz){
+      var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visivel');obs.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
       itens.forEach(function(el){obs.observe(el);});
     }else{itens.forEach(function(el){el.classList.add('visivel');});}
 
@@ -654,10 +781,24 @@
         })
         .catch(function(){
           b.disabled=false;b.textContent='Enviar mensagem';
-          aviso.textContent='Não consegui enviar agora. Me chama no WhatsApp: +55 47 98407-9480.';
+          aviso.textContent='Não consegui enviar agora. Me escreve direto em marketing@julianosantana.com.br.';
         });
     });
 
+
+    // vindo do diagnóstico: já abre o formulário no assunto mentoria e com o que a pessoa contou
+    try{
+      if(new URLSearchParams(location.search).get('assunto')==='mentoria'){
+        var sel=document.getElementById('f-assunto');sel.value='Mentoria individual';
+        var d=JSON.parse(localStorage.getItem('ar-diagnostico')||'null');
+        if(d){
+          var n=document.getElementById('f-nome'),m=document.getElementById('f-email'),c=document.getElementById('f-contexto');
+          if(d.nome&&!n.value) n.value=d.nome;
+          if(d.email&&!m.value) m.value=d.email;
+          if(d.resumo&&!c.value) c.value=d.resumo;
+        }
+      }
+    }catch(e){}
     document.getElementById('ano').textContent=new Date().getFullYear();
   })();
   </script>

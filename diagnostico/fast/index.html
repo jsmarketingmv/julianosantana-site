@@ -3,18 +3,225 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fast Diagnóstico Ação & Reação</title>
+  <title>Diagnóstico Ação & Reação · Juliano Sant'Ana</title>
+  <meta name="description" content="Um retrato rápido e gratuito do seu momento, nos 6 pilares da filosofia Ação & Reação. Resultado na hora.">
+  <meta property="og:title" content="Diagnóstico Ação & Reação">
+  <meta property="og:description" content="Como está a sua caminhada hoje? 24 perguntas, uns 5 minutos, resultado na hora.">
+  <meta property="og:image" content="https://www.julianosantana.com.br/assets/og-juliano.jpg">
+  <meta name="theme-color" content="#0D1A12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1A12'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='22' fill='%23F26522'%3E%26amp;%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--verde-profundo:#15301E;--verde-medio:#1F4429;--verde-linha:#2C5638;--dourado:#CFA24C;--dourado-claro:#E4C583;--rust:#A65248;--rust-claro:#C77A6F;--cream:#F4EFE3;--areia:#F2EEE4;--muted:#8CA091;--muted-escuro:#5E6E60;--font-display:'Montserrat','Helvetica Neue','Arial Narrow',system-ui,sans-serif;--font-body:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;--font-serif:'Playfair Display',Georgia,'Times New Roman',serif}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--verde-profundo);color:var(--cream);font-family:var(--font-body);-webkit-font-smoothing:antialiased;line-height:1.6;min-height:100vh}.stage{max-width:840px;margin:0 auto;padding:clamp(24px,5vw,64px) clamp(20px,5vw,48px) 90px;position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center}.watermark{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;overflow:hidden}.watermark span{font-family:var(--font-display);font-weight:800;font-size:clamp(80px,22vw,260px);letter-spacing:-.02em;color:#ffffff;opacity:.025;white-space:nowrap;text-transform:uppercase}.step{position:relative;z-index:1;animation:rise .5s ease both}.step[hidden]{display:none}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.step{animation:none}}.kicker{font-family:var(--font-display);font-weight:700;font-size:.82rem;letter-spacing:.28em;text-transform:uppercase;color:var(--dourado);display:block;margin-bottom:22px}.kicker .mark{opacity:.7;margin-right:.4em}h1{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;font-size:clamp(2.4rem,8vw,4.4rem);text-wrap:balance}h1 .amp{color:var(--dourado);font-weight:800;padding:0 .06em}h2{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;font-size:clamp(1.8rem,5.5vw,2.8rem);text-wrap:balance}h2 .g{color:var(--dourado)}.lede{max-width:56ch;color:var(--cream);opacity:.86;font-size:clamp(1rem,2.4vw,1.15rem);margin-top:24px}.lede strong{color:var(--dourado-claro);font-weight:600}.fine{font-size:.9rem;color:var(--muted);margin-top:30px;display:flex;gap:20px;flex-wrap:wrap;align-items:center}.fine b{color:var(--cream);font-weight:600}.fine .sep{opacity:.4}.btn{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.9rem;border:none;cursor:pointer;display:inline-block;text-decoration:none;line-height:1;padding:17px 34px;border-radius:2px;background:var(--dourado);color:var(--verde-profundo);transition:transform .15s ease,background .2s ease,opacity .2s ease}.btn:hover:not(:disabled){background:var(--dourado-claro);transform:translateY(-2px)}.btn:disabled{opacity:.32;cursor:not-allowed;transform:none;background:var(--dourado)}.btn:focus-visible{outline:2px solid var(--cream);outline-offset:3px}.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--verde-linha);padding:15px 22px}.btn-ghost:hover{background:transparent;color:var(--cream);border-color:var(--muted);transform:none}.intro-cta{margin-top:38px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.intro-cta .note{color:var(--muted);font-size:.86rem}.topbar{position:relative;z-index:1;display:flex;align-items:center;gap:18px;margin-bottom:36px}.progress-track{flex:1;height:3px;background:var(--verde-linha);border-radius:99px;overflow:hidden}.progress-fill{height:100%;background:var(--dourado);width:0;transition:width .4s ease}.progress-count{font-family:var(--font-display);font-weight:700;font-size:.8rem;letter-spacing:.14em;color:var(--muted);white-space:nowrap}.progress-count b{color:var(--cream)}.field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}.field label{font-size:.82rem;letter-spacing:.06em;color:var(--muted);font-weight:600}.field label span{color:var(--dourado)}.field input{padding:16px 18px;border-radius:3px;border:1px solid var(--verde-linha);background:var(--verde-medio);color:var(--cream);font-family:var(--font-body);font-size:1rem}.field input:focus{outline:2px solid var(--dourado);outline-offset:1px;border-color:var(--dourado)}.field input::placeholder{color:var(--muted-escuro)}.id-grid{max-width:520px;margin-top:26px}.side-tag{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-display);font-weight:700;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:20px}.side-tag .dot{width:9px;height:9px;border-radius:99px}.side-acao{color:var(--dourado)}.side-acao .dot{background:var(--dourado)}.side-reacao{color:var(--rust-claro)}.side-reacao .dot{background:var(--rust-claro)}.pilar-intro{display:flex;gap:20px;align-items:flex-start;background:var(--verde-medio);border:1px solid var(--verde-linha);border-radius:8px;padding:22px 24px;margin-bottom:36px}.pilar-icon{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid}.pilar-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.pilar-intro.acao .pilar-icon{border-color:var(--dourado);color:var(--dourado)}.pilar-intro.reacao .pilar-icon{border-color:var(--rust-claro);color:var(--rust-claro)}.pilar-intro .txt{min-width:0}.pilar-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}.pilar-num{font-family:var(--font-display);font-weight:800;font-size:1rem;color:var(--muted-escuro)}.pilar-name{font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1}.pilar-explain{color:var(--cream);opacity:.82;font-size:.98rem;max-width:60ch}.q{margin-bottom:26px}.q-text{font-size:clamp(1rem,2.4vw,1.16rem);font-weight:500;margin-bottom:15px;max-width:58ch;text-wrap:pretty}.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.scale button{font-family:var(--font-body);background:var(--verde-medio);border:1px solid var(--verde-linha);color:var(--muted);padding:13px 6px;border-radius:3px;cursor:pointer;font-size:.75rem;line-height:1.25;font-weight:600;transition:all .15s ease;min-height:66px;display:flex;align-items:center;justify-content:center;text-align:center}.scale button:hover{border-color:var(--muted);color:var(--cream)}.scale button:focus-visible{outline:2px solid var(--dourado);outline-offset:2px}.scale button[aria-pressed="true"]{background:var(--sel);border-color:var(--sel);color:var(--verde-profundo)}.acao-q{--sel:var(--dourado)}.reacao-q{--sel:var(--rust)}.reacao-q .scale button[aria-pressed="true"]{color:var(--cream)}.nav-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px}.laudo-split{display:grid;grid-template-columns:1fr auto 1fr;background:var(--verde-medio);border:1px solid var(--verde-linha);border-radius:6px;overflow:hidden;margin:8px 0 22px}.laudo-col{padding:30px 24px;text-align:center}.laudo-col .lbl{font-family:var(--font-display);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.74rem;margin-bottom:10px}.laudo-col.acao .lbl{color:var(--dourado)}.laudo-col.reacao .lbl{color:var(--rust-claro)}.laudo-col .score{font-family:var(--font-display);font-weight:800;font-size:clamp(3rem,12vw,4.4rem);line-height:1;font-variant-numeric:tabular-nums}.laudo-col.acao .score{color:var(--dourado)}.laudo-col.reacao .score{color:var(--rust-claro)}.laudo-col .score small{font-size:1.1rem;opacity:.5;font-weight:600}.laudo-col .band{margin-top:10px;font-family:var(--font-display);font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}.laudo-col .cap{font-size:.78rem;color:var(--muted);margin-top:4px}.laudo-mid{display:flex;align-items:center;justify-content:center;padding:0 8px;background:var(--verde-profundo);font-family:var(--font-serif);font-style:italic;color:var(--dourado);font-size:1.4rem}.reading{background:var(--areia);color:var(--verde-profundo);border-radius:6px;padding:clamp(24px,4vw,36px);margin-bottom:26px}.reading .eyebrow{font-family:var(--font-display);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--rust);margin-bottom:12px}.reading h3{font-family:var(--font-display);font-weight:800;font-size:clamp(1.3rem,3.6vw,1.8rem);line-height:1.15;margin-bottom:14px;text-wrap:balance}.reading p{color:#3d4a40;max-width:60ch}.reading .weak{margin-top:18px;padding-top:18px;border-top:1px solid rgba(21,48,30,.14);font-size:.98rem;color:#3d4a40}.reading .weak b{color:var(--rust)}.faixas{margin:6px 0 22px}.faixas .ftitle{font-family:var(--font-display);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;color:var(--muted);margin-bottom:14px}.faixas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.faixa{background:var(--verde-medio);border:1px solid var(--verde-linha);border-radius:5px;padding:14px 14px}.faixa .fr{font-family:var(--font-display);font-weight:800;font-size:.78rem;color:var(--cream);font-variant-numeric:tabular-nums}.faixa .fk{font-weight:700;font-size:.86rem;margin:4px 0 6px}.faixa .fm{font-size:.78rem;color:var(--muted);line-height:1.45}.faixa.cego .fk{color:var(--rust-claro)}.faixa.constru .fk{color:var(--dourado-claro)}.faixa.firme .fk{color:var(--dourado)}.faixa.forca .fk{color:#7FB08A}.bars{display:flex;flex-direction:column;gap:18px;margin-bottom:32px}.bar-item{display:flex;flex-direction:column;gap:8px}.bar-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.bar-name{font-size:.92rem;font-weight:600;color:var(--cream)}.bar-name span{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:8px}.bar-right{display:flex;align-items:baseline;gap:12px;white-space:nowrap}.bar-band{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}.bar-val{font-family:var(--font-display);font-weight:700;font-size:1rem;font-variant-numeric:tabular-nums}.bar-track{height:9px;background:var(--verde-profundo);border:1px solid var(--verde-linha);border-radius:99px;overflow:hidden}.bar-fill{height:100%;width:0;border-radius:99px;transition:width .8s cubic-bezier(.2,.7,.2,1)}.bar-fill.acao{background:linear-gradient(90deg,var(--dourado),var(--dourado-claro))}.bar-fill.reacao{background:linear-gradient(90deg,var(--rust),var(--rust-claro))}.rota{background:var(--verde-medio);border:1px solid var(--verde-linha);border-radius:6px;padding:clamp(26px,4vw,40px);text-align:center}.rota .eyebrow{font-family:var(--font-display);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.74rem;color:var(--dourado);margin-bottom:14px}.rota h3{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(1.4rem,4.4vw,2.1rem);line-height:1.05;margin-bottom:14px}.rota p{color:var(--cream);opacity:.86;max-width:52ch;margin:0 auto 24px}.rota .btn{margin:0 auto}.rota .sent{font-size:.82rem;color:var(--muted);margin-top:20px}.rota .sent b{color:var(--cream);font-weight:600}.rota-alt{margin-top:18px;font-size:.9rem;color:var(--muted)}.rota-alt .group-btn{background:none;border:none;color:var(--dourado);font-family:var(--font-body);font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}.rota-alt .group-btn:hover:not(:disabled){color:var(--dourado-claro)}.rota-alt .group-btn:disabled{color:var(--muted);text-decoration:none;cursor:default}.buen{text-align:center;font-family:var(--font-serif);font-style:italic;color:var(--dourado);font-size:1.5rem;margin-top:44px;letter-spacing:.01em}.buen small{display:block;font-family:var(--font-body);font-style:normal;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:10px}.restart{display:block;margin:24px auto 0;background:none;border:none;color:var(--muted);font-size:.82rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.restart:hover{color:var(--cream)}@media (max-width:600px){.laudo-split{grid-template-columns:1fr}.laudo-mid{padding:14px;border-block:1px solid var(--verde-linha)}.faixas-grid{grid-template-columns:1fr 1fr}.scale button{font-size:.66rem;min-height:60px;padding:11px 3px}.pilar-intro{flex-direction:column;gap:14px}}
-    .q-group-label{font-family:var(--font-display);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;color:var(--muted);margin:0 0 16px}.q-group-label.ia{color:var(--dourado-claro);margin-top:6px;padding-top:24px;border-top:1px solid var(--verde-linha)}
-    .gratis{display:inline-block;background:var(--dourado);color:var(--verde-profundo);font-family:var(--font-display);font-weight:700;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:2px;margin-left:12px;vertical-align:middle}
-    .ia-card{background:var(--verde-medio);border:1px solid var(--verde-linha);border-radius:6px;padding:clamp(24px,4vw,32px);margin-bottom:26px}.ia-card .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}.ia-card .eyebrow{font-family:var(--font-display);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--dourado-claro)}.ia-card .score-row{display:flex;align-items:baseline;gap:10px}.ia-card .score{font-family:var(--font-display);font-weight:800;font-size:2.2rem;color:var(--dourado-claro);font-variant-numeric:tabular-nums}.ia-card .score small{font-size:1rem;opacity:.5;font-weight:600}.ia-card .band{font-family:var(--font-display);font-weight:700;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}.ia-card h4{font-family:var(--font-display);font-weight:800;font-size:clamp(1.1rem,3vw,1.4rem);line-height:1.2;margin-bottom:10px;text-wrap:balance}.ia-card p{color:var(--cream);opacity:.86;max-width:60ch;margin-bottom:16px}.ia-card .cryia-link{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.76rem;background:none;border:none;color:var(--dourado);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}.ia-card .cryia-link:hover{color:var(--dourado-claro)}
-    .rota-ctas{display:flex;flex-direction:column;align-items:center;gap:12px}.rota-ctas .btn-ghost{padding:13px 22px;font-size:.8rem}
+    /* Diagnóstico Ação & Reação · mesma linguagem do site: floresta, areia, dourado e laranja */
+    :root{
+      --noite:#0D1A12;--noite-2:#12241A;--floresta:#15301E;
+      --areia:#F4ECDD;--areia-clara:#FBF7EF;
+      --dourado:#D9AE5B;--dourado-tinta:#80601C;
+      --laranja:#F26522;--laranja-2:#FF8A3D;--laranja-tinta:#A8390B;
+      --tinta:#17211A;--tinta-2:rgba(23,33,26,.78);
+      --claro:#FBF5EA;--claro-2:rgba(251,245,234,.8);
+      --linha-clara:rgba(251,245,234,.18);--linha-escura:rgba(23,33,26,.14);
+      --display:'Fraunces',Georgia,serif;--texto:'Plus Jakarta Sans',system-ui,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:100%}
+    body{background:var(--areia-clara);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    :focus-visible{outline:2px solid var(--laranja);outline-offset:3px;border-radius:4px}
+    .display{font-family:var(--display);font-optical-sizing:auto;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+    .rotulo{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-tinta)}
+    .escuro .rotulo{color:var(--dourado)}
+    .laranja{color:var(--laranja)}
+    .amp{font-family:var(--display);font-style:italic;color:var(--laranja);text-shadow:0 0 40px rgba(242,101,34,.5)}
+    .wrap{max-width:860px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;padding:.95rem 1.7rem;font-weight:700;font-size:1rem;border:0;cursor:pointer;font-family:inherit;transition:transform .2s ease,background .2s ease,opacity .2s ease}
+    .btn:hover:not(:disabled){transform:translateY(-1px)}
+    .btn:disabled{opacity:.35;cursor:not-allowed}
+    .btn-laranja{background:var(--laranja);color:var(--tinta)}
+    .btn-laranja:hover:not(:disabled){background:var(--laranja-2)}
+    .btn-linha{background:transparent;border:1.5px solid var(--linha-escura);color:var(--tinta)}
+    .btn-linha:hover{border-color:var(--tinta)}
+    .escuro .btn-linha{border-color:rgba(251,245,234,.35);color:var(--claro)}
+    .seta{width:18px;height:18px;flex:none}
+
+    .topo{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha-escura)}
+    .topo-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;max-width:1180px}
+    .marca{font-family:var(--display);font-size:1.3rem;font-weight:600}
+    .topo a.voltar{font-size:.9rem;font-weight:600;opacity:.8}
+    .topo a.voltar:hover{opacity:1}
+    body.na-abertura .topo{position:absolute;inset:0 0 auto 0;background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--claro)}
+
+    .step{animation:sobe .5s ease both}
+    .step[hidden]{display:none}
+    @keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+    /* ── Abertura ─────────────────────────────────────────── */
+    .abertura{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;background:var(--noite);color:var(--claro);overflow:hidden}
+    .abertura>img{position:absolute;top:0;right:0;bottom:0;width:54%;height:100%;object-fit:cover;object-position:60% 18%;z-index:-2}
+    .abertura::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,var(--noite) 0%,var(--noite) 46%,rgba(13,26,18,.55) 62%,rgba(13,26,18,.1) 100%),linear-gradient(to top,rgba(13,26,18,.75),rgba(13,26,18,0) 40%)}
+    @media (max-width:900px){.abertura{align-items:flex-start}.abertura>img{width:100%;height:58svh;bottom:auto;object-position:60% 16%}.abertura::after{background:linear-gradient(to bottom,rgba(13,26,18,.35) 0,rgba(13,26,18,0) 14svh,rgba(13,26,18,0) 34svh,rgba(13,26,18,.9) 52svh,var(--noite) 58svh)}.step.abertura .wrap{padding-top:50svh}}
+    .abertura .wrap{max-width:1180px;width:100%;padding-top:120px;padding-bottom:80px}
+    .ar-letras{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .26em;margin-top:18px;font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:.92;font-size:clamp(3rem,9vw,7rem)}
+    .abertura h1{font-size:clamp(1.7rem,3.4vw,2.6rem);margin-top:26px;max-width:22ch;font-weight:500}
+    .abertura .lead{margin-top:18px;max-width:36rem;font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--claro-2)}
+    .fatos{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;list-style:none}
+    .fatos li{font-size:.88rem;font-weight:600;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--linha-clara);color:var(--claro-2)}
+    .fatos b{color:var(--claro)}
+    .abertura .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:34px}
+    .abertura .nota{font-size:.92rem;color:var(--claro-2)}
+
+    /* ── Telas claras (cadastro, perguntas) ───────────────── */
+    .tela{padding:clamp(48px,8vw,88px) 0 clamp(64px,9vw,110px)}
+    .tela h2{font-size:clamp(2.2rem,5vw,3.4rem);margin-top:14px}
+    .tela .lead{margin-top:16px;max-width:38rem;font-size:1.1rem;color:var(--tinta-2)}
+    .campos{max-width:520px;margin-top:32px}
+    .campo{margin-bottom:18px}
+    .campo label{display:block;font-size:.92rem;font-weight:600;margin-bottom:8px}
+    .campo label small{font-weight:500;color:var(--tinta-2)}
+    .campo input{width:100%;font:inherit;font-size:1rem;color:var(--tinta);background:#fff;border:1px solid var(--linha-escura);border-radius:14px;padding:14px 16px}
+    .campo input:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(242,101,34,.15)}
+    .privado{font-size:.88rem;color:var(--tinta-2);margin-top:4px}
+    .linha-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:28px}
+
+    .progresso{display:flex;align-items:center;gap:16px;margin-bottom:36px}
+    .trilha{flex:1;height:6px;border-radius:99px;background:var(--areia);overflow:hidden}
+    .trilha i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--dourado),var(--laranja));transition:width .45s ease}
+    .contador{font-size:.88rem;font-weight:700;color:var(--tinta-2);white-space:nowrap}
+    .contador b{color:var(--tinta)}
+
+    .lado{display:inline-flex;align-items:center;gap:9px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .lado i{width:9px;height:9px;border-radius:50%}
+    .lado.acao{color:var(--dourado-tinta)}.lado.acao i{background:var(--dourado)}
+    .lado.reacao{color:var(--laranja-tinta)}.lado.reacao i{background:var(--laranja)}
+
+    .pilar{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;margin:18px 0 36px;padding:clamp(22px,4vw,32px);border-radius:24px;background:var(--noite);color:var(--claro)}
+    .pilar .ic{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor}
+    .pilar.acao .ic{color:var(--dourado)}.pilar.reacao .ic{color:var(--laranja-2)}
+    .pilar .ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .pilar .num{font-family:var(--display);font-style:italic;color:var(--laranja-2);font-size:1.1rem}
+    .pilar h3{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4.4vw,2.8rem);line-height:1;letter-spacing:-.02em;margin-top:4px}
+    .pilar p{margin-top:12px;color:var(--claro-2);max-width:56ch}
+
+    .grupo{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2);margin-bottom:18px}
+    .grupo.ia{margin-top:12px;padding-top:28px;border-top:1px solid var(--linha-escura);color:var(--laranja-tinta)}
+    .q{margin-bottom:30px}
+    .q p{font-size:clamp(1.05rem,2.2vw,1.2rem);font-weight:600;margin-bottom:14px;max-width:58ch;text-wrap:pretty}
+    .escala{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+    .escala button{font:inherit;font-size:.82rem;font-weight:600;line-height:1.25;min-height:62px;padding:10px 6px;border-radius:14px;border:1.5px solid var(--linha-escura);background:#fff;color:var(--tinta-2);cursor:pointer;transition:all .15s ease;display:flex;align-items:center;justify-content:center;text-align:center}
+    .escala button:hover{border-color:var(--tinta);color:var(--tinta)}
+    .escala button[aria-pressed="true"]{background:var(--sel);border-color:var(--sel);color:var(--sel-txt)}
+    .q.acao{--sel:var(--floresta);--sel-txt:var(--claro)}
+    .q.reacao{--sel:var(--laranja);--sel-txt:var(--tinta)}
+
+    /* ── Resultado ────────────────────────────────────────── */
+    .res-topo{background:var(--noite);color:var(--claro);padding:clamp(56px,8vw,96px) 0 clamp(48px,7vw,80px)}
+    .res-topo h2{font-size:clamp(2.3rem,5.4vw,3.8rem);margin-top:14px}
+    .placar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:36px;border:1px solid var(--linha-clara);border-radius:24px;overflow:hidden}
+    .placar .col{padding:28px 20px;text-align:center}
+    .placar .lbl{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .placar .acao .lbl{color:var(--dourado)}.placar .reacao .lbl{color:var(--laranja-2)}
+    .placar .nota{font-family:var(--display);font-weight:600;font-size:clamp(3.2rem,10vw,4.8rem);line-height:1;margin-top:8px}
+    .placar .acao .nota{color:var(--dourado)}.placar .reacao .nota{color:var(--laranja-2)}
+    .placar .nota small{font-size:1.1rem;opacity:.5}
+    .placar .faixa-nome{margin-top:8px;font-size:.88rem;font-weight:600;color:var(--claro-2)}
+    .placar .meio{font-family:var(--display);font-style:italic;font-size:2.4rem;color:var(--laranja);text-shadow:0 0 30px rgba(242,101,34,.6);padding:0 8px}
+
+    .res-corpo{padding:clamp(48px,7vw,80px) 0}
+    .leitura{border-radius:24px;background:var(--areia);padding:clamp(24px,4vw,40px)}
+    .leitura .rotulo{color:var(--laranja-tinta)}
+    .leitura h3{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.15;margin-top:12px;text-wrap:balance}
+    .leitura p{margin-top:14px;color:var(--tinta-2);max-width:60ch}
+    .leitura .fragil{margin-top:20px;padding-top:18px;border-top:1px solid var(--linha-escura)}
+    .leitura .fragil b{color:var(--laranja-tinta)}
+
+    .faixas{margin-top:40px}
+    .faixas-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+    .faixa{border:1px solid var(--linha-escura);border-radius:16px;padding:14px}
+    .faixa .fr{font-size:.8rem;font-weight:700;color:var(--tinta-2)}
+    .faixa .fk{font-family:var(--display);font-weight:600;font-size:1.1rem;margin-top:4px}
+    .faixa .fm{font-size:.84rem;color:var(--tinta-2);margin-top:2px}
+
+    .barras{display:flex;flex-direction:column;gap:18px;margin-top:40px}
+    .barra-topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+    .barra-nome{font-weight:700}
+    .barra-nome span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2);margin-left:8px;font-weight:700}
+    .barra-dir{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+    .barra-faixa{font-size:.82rem;color:var(--tinta-2)}
+    .barra-val{font-family:var(--display);font-weight:600;font-size:1.15rem}
+    .barra-trilha{height:10px;border-radius:99px;background:var(--areia);overflow:hidden;margin-top:8px}
+    .barra-trilha i{display:block;height:100%;width:0;border-radius:99px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+    .barra-trilha i.acao{background:linear-gradient(90deg,var(--floresta),var(--dourado))}
+    .barra-trilha i.reacao{background:linear-gradient(90deg,var(--laranja-tinta),var(--laranja-2))}
+
+    .ia{margin-top:44px;border-radius:24px;border:1px solid var(--linha-escura);padding:clamp(24px,4vw,36px);display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:start}
+    .ia .rotulo{color:var(--laranja-tinta)}
+    .ia h4{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.2;margin-top:10px;grid-column:1}
+    .ia p{color:var(--tinta-2);margin-top:8px;grid-column:1;max-width:56ch}
+    .ia .nota-ia{grid-column:2;grid-row:1/3;text-align:right}
+    .ia .nota-ia strong{font-family:var(--display);font-weight:600;font-size:2.6rem;line-height:1;color:var(--laranja-tinta)}
+    .ia .nota-ia strong small{font-size:1rem;opacity:.5}
+    .ia .nota-ia span{display:block;font-size:.84rem;font-weight:600;color:var(--tinta-2)}
+    .ia a{grid-column:1;margin-top:10px}
+
+    /* Mentoria: o fim da jornada */
+    .mentoria{position:relative;isolation:isolate;overflow:hidden;background:var(--noite);color:var(--claro);padding:clamp(72px,10vw,120px) 0}
+    .mentoria>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+    .mentoria::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,rgba(13,26,18,.95) 0%,rgba(13,26,18,.82) 55%,rgba(13,26,18,.55) 100%)}
+    .mentoria .rotulo{color:var(--dourado)}
+    .mentoria h2{font-size:clamp(2.4rem,5.6vw,4rem);margin-top:14px;max-width:16ch}
+    .mentoria .lead{margin-top:18px;max-width:38rem;font-size:1.12rem;color:var(--claro-2)}
+    .passos{list-style:none;margin-top:30px;display:grid;gap:14px;max-width:38rem;counter-reset:p}
+    .passos li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;padding-top:14px;border-top:1px solid var(--linha-clara)}
+    .passos li::before{counter-increment:p;content:counter(p,decimal-leading-zero);font-family:var(--display);font-style:italic;color:var(--laranja-2);font-size:1.2rem}
+    .mentoria .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+    .mentoria .grupo-link{margin-top:22px;font-size:.95rem;color:var(--claro-2)}
+    .mentoria .grupo-link a{color:var(--laranja-2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .mentoria .enviado{margin-top:10px;font-size:.9rem;color:var(--claro-2)}
+
+    .viver{padding:clamp(56px,8vw,96px) 0 0}
+    .viver-banner{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:32px;border-radius:28px;background:radial-gradient(80% 120% at 85% 20%,rgba(217,174,91,.28),transparent 60%),linear-gradient(160deg,#1C3A26,var(--floresta) 55%,#0F2416);color:var(--claro);padding:clamp(36px,5vw,64px) clamp(28px,5vw,64px) 0}
+    .viver-texto{padding-bottom:clamp(36px,5vw,64px)}
+    .viver-marca{display:flex;align-items:center;gap:12px}
+    .viver-marca .barras{display:grid;gap:4px}
+    .viver-marca .barras i{display:block;width:34px;height:9px;border-radius:2px;background:var(--claro)}
+    .viver-marca .barras i+i{width:26px;margin-left:8px;background:var(--dourado)}
+    .viver-marca b{display:block;font-size:1.3rem;font-weight:800;letter-spacing:.04em;line-height:1}
+    .viver-marca small{display:block;font-size:.78rem;color:var(--claro-2)}
+    .viver .rotulo{color:var(--dourado);margin-top:28px}
+    .viver h2{font-size:clamp(2.2rem,4.6vw,3.4rem);margin-top:12px}
+    .viver h2 em{color:var(--dourado);font-weight:500}
+    #viver-ponte{margin-top:16px;max-width:34rem;font-size:1.06rem;color:var(--claro-2)}
+    .viver-itens{list-style:none;margin-top:20px;display:grid;gap:8px}
+    .viver-itens li{display:flex;gap:10px;align-items:baseline;font-size:.98rem}
+    .viver-itens li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--dourado);transform:translateY(-1px)}
+    .btn-ouro{margin-top:28px;background:var(--dourado);color:var(--floresta)}
+    .btn-ouro:hover{background:#E6C07A}
+    .viver-tela{position:relative;align-self:end;display:flex;justify-content:center}
+    .viver-tela img{position:relative;width:min(100%,290px);border-radius:28px 28px 0 0;border:6px solid rgba(251,245,234,.12);border-bottom:0;box-shadow:0 -10px 60px rgba(0,0,0,.35)}
+    .viver-brilho{position:absolute;left:50%;top:30%;width:120%;aspect-ratio:1;transform:translate(-50%,-30%);background:radial-gradient(circle,rgba(217,174,91,.35),transparent 60%);z-index:-1}
+    @media (max-width:820px){.viver-banner{grid-template-columns:1fr}.viver-texto{padding-bottom:0}.viver-tela img{width:min(78%,260px)}.viver .btn-ouro{width:100%}}
+    .fim{padding:56px 0 72px;text-align:center}
+    .buen{font-family:var(--display);font-style:italic;font-size:1.8rem;color:var(--laranja-tinta)}
+    .refazer{margin-top:14px;background:none;border:0;font:inherit;font-size:.92rem;color:var(--tinta-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+    @media (max-width:640px){
+      .escala{gap:6px}
+      .escala button{font-size:.72rem;min-height:58px;padding:8px 3px;border-radius:12px}
+      .pilar{grid-template-columns:1fr;gap:14px}
+      .placar{grid-template-columns:1fr}
+      .placar .meio{padding:4px 0 0}
+      .faixas-grade{grid-template-columns:1fr 1fr}
+      .ia{grid-template-columns:1fr}
+      .ia .nota-ia{grid-column:1;grid-row:auto;text-align:left;order:-1}
+      .abertura .acoes .btn,.mentoria .acoes .btn{width:100%}
+    }
+    @media (prefers-reduced-motion:reduce){.step{animation:none}*{transition-duration:.001ms!important}}
   </style>
-  <svg style="display:none">
+  <svg style="display:none" aria-hidden="true">
     <defs>
       <symbol id="ic-atitude" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="14"/></symbol>
       <symbol id="ic-verdade" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -25,127 +232,176 @@
     </defs>
   </svg>
 </head>
-<body>
+<body class="na-abertura">
 
-<div class="watermark" aria-hidden="true"><span>AÇÃO&amp;REAÇÃO</span></div>
+<header class="topo">
+  <div class="wrap topo-in">
+    <a href="/" class="marca">Juliano Sant'Ana</a>
+    <a href="/" class="voltar">Voltar ao site</a>
+  </div>
+</header>
 
-<main class="stage" id="stage">
+<main>
 
-  <!-- INTRO SCREEN -->
-  <section class="step" id="step-intro">
-    <span class="kicker"><span class="mark">&gt;&gt;</span>Fast Diagnóstico<span class="gratis">Grátis</span></span>
-    <h1>Ação <span class="amp">&amp;</span> Reação</h1>
-    <p class="lede">Antes de qualquer ferramenta, olhe pra dentro. Este fast diagnóstico mede o equilíbrio entre a <strong>ação</strong> que você provoca no seu negócio e a <strong>reação</strong> que o mercado (e a IA) te devolve.</p>
-    <p class="lede" style="margin-top:14px">Sem enrolação, sem promessa fácil. Só a verdade do seu terreno, medida em 6 pilares.</p>
-    <div class="fine">
-      <span><b>6</b> pilares</span><span class="sep">·</span>
-      <span><b>24</b> perguntas</span><span class="sep">·</span>
-      <span><b>~5</b> minutos</span><span class="sep">·</span>
-      <span>Laudo <b>na hora</b></span>
-    </div>
-    <div class="intro-cta">
-      <button class="btn" id="start-btn">Começar a caminhada</button>
-      <span class="note">Responda com honestidade. É pra você.</span>
-    </div>
-  </section>
-
-  <!-- ID SCREEN -->
-  <section class="step" id="step-id" hidden>
-    <span class="kicker"><span class="mark">&gt;&gt;</span>Um passo antes</span>
-    <h2>Quem é você?</h2>
-    <p class="lede">Só pro laudo chegar no lugar certo. Seu e-mail vai receber o resultado completo, mais o convite do grupo.</p>
-    <div class="id-grid">
-      <div class="field">
-        <label>Seu nome <span>*</span></label>
-        <input type="text" id="in-nome" placeholder="Como você gosta de ser chamado?">
-      </div>
-      <div class="field">
-        <label>Seu e-mail <span>*</span></label>
-        <input type="email" id="in-email" placeholder="você@exemplo.com.br">
-      </div>
-      <div class="field">
-        <label>WhatsApp <span>(opcional)</span></label>
-        <input type="tel" id="in-wpp" placeholder="(47) 9 8407-9480">
-      </div>
-      <div class="nav-row">
-        <button class="btn btn-ghost" id="id-back">Voltar</button>
-        <button class="btn" id="id-next" disabled>Continuar</button>
+  <!-- Abertura -->
+  <section class="step abertura" id="step-intro">
+    <img src="/assets/site/acao.jpg" alt="">
+    <div class="wrap">
+      <p class="rotulo">Diagnóstico gratuito</p>
+      <p class="ar-letras" aria-label="Ação e Reação"><span>AÇÃO</span><span class="amp">&amp;</span><span>REAÇÃO</span></p>
+      <h1 class="display">Como está a sua caminhada hoje?</h1>
+      <p class="lead">Um retrato rápido do seu momento, feito com carinho. São perguntas sobre o que você provoca no seu trabalho e o que o mundo te devolve, com um olhar especial para a chegada da IA. Não existe resposta certa. Existe a sua verdade, e ela é o melhor ponto de partida.</p>
+      <ul class="fatos">
+        <li><b>6</b> pilares</li>
+        <li><b>24</b> perguntas</li>
+        <li>uns <b>5</b> minutos</li>
+        <li>resultado <b>na hora</b></li>
+      </ul>
+      <div class="acoes">
+        <button class="btn btn-laranja" id="start-btn">Começar o diagnóstico
+          <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <span class="nota">Responda com calma. É só para você.</span>
       </div>
     </div>
   </section>
 
-  <!-- QUIZ SCREEN -->
-  <section class="step" id="step-quiz" hidden>
-    <div class="topbar">
-      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-      <div class="progress-count"><b id="pilar-idx">0</b>/6</div>
-    </div>
-    <div id="quiz-body"></div>
-    <div class="nav-row">
-      <button class="btn btn-ghost" id="back-btn">Voltar</button>
-      <button class="btn" id="next-btn" disabled>Continuar</button>
+  <!-- Cadastro -->
+  <section class="step tela" id="step-id" hidden>
+    <div class="wrap">
+      <p class="rotulo">Antes de começar</p>
+      <h2 class="display">Como posso te chamar?</h2>
+      <p class="lead">Assim o seu resultado chega com o seu nome, e uma cópia vai direto para o seu e-mail.</p>
+      <div class="campos">
+        <div class="campo">
+          <label for="in-nome">Seu nome</label>
+          <input type="text" id="in-nome" placeholder="Como você gosta de ser chamado?" autocomplete="name">
+        </div>
+        <div class="campo">
+          <label for="in-email">Seu e-mail</label>
+          <input type="email" id="in-email" placeholder="voce@email.com" autocomplete="email">
+        </div>
+        <div class="campo">
+          <label for="in-wpp">WhatsApp <small>(opcional)</small></label>
+          <input type="tel" id="in-wpp" placeholder="(00) 00000-0000" autocomplete="tel">
+        </div>
+        <p class="privado">Seus dados ficam comigo. Nada de spam, prometo.</p>
+        <div class="linha-nav">
+          <button class="btn btn-linha" id="id-back">Voltar</button>
+          <button class="btn btn-laranja" id="id-next" disabled>Continuar</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- LAUDO SCREEN -->
+  <!-- Perguntas -->
+  <section class="step tela" id="step-quiz" hidden>
+    <div class="wrap">
+      <div class="progresso">
+        <div class="trilha"><i id="progress-fill"></i></div>
+        <div class="contador">Pilar <b id="pilar-idx">1</b> de 6</div>
+      </div>
+      <div id="quiz-body"></div>
+      <div class="linha-nav">
+        <button class="btn btn-linha" id="back-btn">Voltar</button>
+        <button class="btn btn-laranja" id="next-btn" disabled>Continuar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultado -->
   <section class="step" id="step-laudo" hidden>
-    <span class="kicker"><span class="mark">&gt;&gt;</span>Seu retrato</span>
-    <h2>A verdade do seu <span class="g">terreno</span></h2>
-    <div class="laudo-split">
-      <div class="laudo-col acao">
-        <div class="lbl">Ação</div>
-        <div class="score" id="score-acao">0<small>/10</small></div>
-        <div class="band" id="band-acao">—</div>
+    <div class="res-topo">
+      <div class="wrap">
+        <p class="rotulo">O seu retrato de hoje</p>
+        <h2 class="display" id="laudo-titulo">Aqui está a verdade do seu <span class="laranja">caminho.</span></h2>
+        <div class="placar">
+          <div class="col acao"><div class="lbl">Ação</div><div class="nota" id="score-acao">0<small>/10</small></div><div class="faixa-nome" id="band-acao"></div></div>
+          <div class="meio" aria-hidden="true">&amp;</div>
+          <div class="col reacao"><div class="lbl">Reação</div><div class="nota" id="score-reacao">0<small>/10</small></div><div class="faixa-nome" id="band-reacao"></div></div>
+        </div>
       </div>
-      <div class="laudo-mid">&amp;</div>
-      <div class="laudo-col reacao">
-        <div class="lbl">Reação</div>
-        <div class="score" id="score-reacao">0<small>/10</small></div>
-        <div class="band" id="band-reacao">—</div>
-      </div>
-    </div>
-    <div class="reading">
-      <div class="eyebrow" id="reading-eyebrow">—</div>
-      <h3 id="reading-title">—</h3>
-      <p id="reading-body">—</p>
-      <div class="weak" id="reading-weak">—</div>
-    </div>
-    <div class="faixas">
-      <div class="ftitle">Escala de leitura</div>
-      <div class="faixas-grid">
-        <div class="faixa cego"><div class="fr">0 – 3,9</div><div class="fk">Ponto cego</div><div class="fm">Não está no radar</div></div>
-        <div class="faixa constru"><div class="fr">4 – 5,9</div><div class="fk">Em construção</div><div class="fm">Base frágil</div></div>
-        <div class="faixa firme"><div class="fr">6 – 7,9</div><div class="fk">Caminho firme</div><div class="fm">Terreno sólido</div></div>
-        <div class="faixa forca"><div class="fr">8 – 10</div><div class="fk">Força de rota</div><div class="fm">Força que sustenta</div></div>
-      </div>
-    </div>
-    <div class="bars" id="bars"></div>
-
-    <div class="ia-card">
-      <div class="top">
-        <span class="eyebrow" id="ia-eyebrow">Adaptação à IA</span>
-        <div class="score-row"><span class="score" id="ia-score">0<small>/10</small></span><span class="band" id="ia-band">—</span></div>
-      </div>
-      <h4 id="ia-title">—</h4>
-      <p id="ia-body">—</p>
-      <button type="button" class="cryia-link" id="cryia-btn">Conhecer o CRYIA →</button>
     </div>
 
-    <div class="rota">
-      <span class="eyebrow">Próximo passo</span>
-      <h3>Diagnóstico 1:1</h3>
-      <p id="rota-body">—</p>
-      <div class="rota-ctas">
-        <a href="#" class="btn" id="rota-cta-1a1">Quero meu Diagnóstico 1:1</a>
-        <a href="#" class="btn btn-ghost" id="rota-cta-whats">Prefiro conversar no WhatsApp antes</a>
-      </div>
-      <p class="sent" id="rota-sent">—</p>
-      <div class="rota-alt">
-        ou <button type="button" class="group-btn" id="group-btn">entra no grupo Ação &amp; Reação e caminha comigo →</button>
+    <div class="res-corpo">
+      <div class="wrap">
+        <div class="leitura">
+          <p class="rotulo" id="reading-eyebrow"></p>
+          <h3 id="reading-title"></h3>
+          <p id="reading-body"></p>
+          <p class="fragil" id="reading-weak"></p>
+        </div>
+
+        <div class="faixas">
+          <p class="rotulo">Como ler as notas</p>
+          <div class="faixas-grade">
+            <div class="faixa"><div class="fr">0 a 3,9</div><div class="fk">Pede cuidado</div><div class="fm">Merece atenção agora</div></div>
+            <div class="faixa"><div class="fr">4 a 5,9</div><div class="fk">Em construção</div><div class="fm">Uma base que está crescendo</div></div>
+            <div class="faixa"><div class="fr">6 a 7,9</div><div class="fk">Caminho firme</div><div class="fm">Terreno sólido</div></div>
+            <div class="faixa"><div class="fr">8 a 10</div><div class="fk">Força de rota</div><div class="fm">Força que sustenta</div></div>
+          </div>
+        </div>
+
+        <div class="barras" id="bars"></div>
+
+        <div class="ia">
+          <p class="rotulo">Você e a IA</p>
+          <div class="nota-ia"><strong id="ia-score">0<small>/10</small></strong><span id="ia-band"></span></div>
+          <h4 id="ia-title"></h4>
+          <p id="ia-body"></p>
+          <a class="link-seta" href="https://www.cryia.com.br" target="_blank" rel="noopener" style="font-weight:700;color:var(--laranja-tinta)">Conhecer a CRYIA, tecnologia com gente dentro →</a>
+        </div>
       </div>
     </div>
-    <div class="buen">Buen Camino <small>por agora</small></div>
-    <button type="button" class="restart" id="restart-btn">Fazer outro diagnóstico</button>
+
+    <!-- Funil: mentoria -->
+    <section class="mentoria" aria-labelledby="mentoria-titulo">
+      <img src="/assets/site/cap-montanha-huayna.jpg" alt="" loading="lazy">
+      <div class="wrap">
+        <p class="rotulo">Mentoria Ação &amp; Reação</p>
+        <h2 class="display" id="mentoria-titulo">Ninguém precisa caminhar <span class="laranja">sozinho.</span></h2>
+        <p class="lead" id="rota-body"></p>
+        <ol class="passos">
+          <li><span>Uma primeira conversa, sem compromisso, para entender onde você está e para onde quer ir.</span></li>
+          <li><span id="passo-2">Uma rota feita para o seu momento, começando pelo pilar que mais pede cuidado.</span></li>
+          <li><span>Encontros com presença e apoio, no seu ritmo, como um guia nas trilhas e montanhas.</span></li>
+        </ol>
+        <div class="acoes">
+          <a href="/?assunto=mentoria#contato" class="btn btn-laranja" id="rota-cta-mentoria">Quero conhecer a mentoria
+            <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <p class="grupo-link">Ou, se preferir ir com calma, <a href="#" id="group-btn">entre no grupo Ação &amp; Reação</a> e caminhe com a gente.</p>
+        <p class="enviado" id="rota-sent"></p>
+      </div>
+    </section>
+
+    <!-- Funil leve: VIVER, para quem quer começar no próprio ritmo -->
+    <section class="viver" aria-labelledby="viver-titulo">
+      <div class="wrap">
+        <div class="viver-banner">
+          <div class="viver-texto">
+            <p class="viver-marca" aria-label="VIVER é inegociável"><span class="barras" aria-hidden="true"><i></i><i></i></span><span><b>VIVER</b><small>é inegociável.</small></span></p>
+            <p class="rotulo">Prefere começar no seu ritmo?</p>
+            <h2 class="display" id="viver-titulo">A caminhada é <em>sua.</em></h2>
+            <p id="viver-ponte">Se você prefere começar no seu ritmo, o VIVER te acompanha. Uma conversa com o GU.IA, o guia que pergunta, escuta e ajuda você a dar um passo de cada vez.</p>
+            <ul class="viver-itens">
+              <li>Conversas no seu tempo, sem pressa</li>
+              <li>Passos pequenos, que cabem na vida real</li>
+              <li>A mesma filosofia deste diagnóstico, todo dia</li>
+            </ul>
+            <a class="btn btn-ouro" href="https://viverinegociavel.com" target="_blank" rel="noopener">Começar minha caminhada <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+          <div class="viver-tela" aria-hidden="true">
+            <div class="viver-brilho"></div>
+            <img src="/assets/site/cryia-tela-viver.jpg" alt="" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="fim">
+      <p class="buen">Buen Camino.</p>
+      <button type="button" class="refazer" id="restart-btn">Fazer o diagnóstico de novo</button>
+    </div>
   </section>
 
 </main>

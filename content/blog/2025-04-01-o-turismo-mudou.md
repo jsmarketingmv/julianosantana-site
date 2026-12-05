@@ -29,21 +29,21 @@ Quem entende isso sai na frente. Sempre.
 
 ## O que minha bússola passou a apontar
 
-Depois de percorrer 37 países e caminhar mais de 2100km em trilhas pelo mundo, entendi que viagem não é sobre lugar — é sobre **quem você se torna durante a jornada**.
+Depois de percorrer 37 países e caminhar mais de 2100km em trilhas pelo mundo, entendi que viagem não é sobre lugar. É sobre **quem você se torna durante a jornada**.
 
 Esse entendimento virou o centro da minha consultoria para o setor de turismo. Não falo mais de "pacotes". Falo de proposta de valor, de jornada do cliente, de posicionamento real.
 
 A pergunta que faço para todo cliente do setor:
 
-> **Qual é a transformação que você entrega — não o produto?**
+> **Qual é a transformação que você entrega, e não o produto?**
 
 Se você não sabe responder, é por aí que começamos.
 
 ## Como aplicar isso agora
 
 1. **Reescreva sua proposta de valor** focando na transformação, não no destino
-2. **Revise seus canais** — o que você comunica em cada ponto de contato fala de produto ou de experiência?
-3. **Ouça seus melhores clientes** — o que eles dizem sobre o que receberam? Geralmente é mais rico do que o que você vende
+2. **Revise seus canais:** o que você comunica em cada ponto de contato fala de produto ou de experiência?
+3. **Ouça seus melhores clientes:** o que eles dizem sobre o que receberam? Geralmente é mais rico do que o que você vende
 
 ---
 
