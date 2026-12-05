@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Estudo de marca Ação &amp; Reação | Juliano Sant'Ana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --noite:#0D1A12; --floresta:#15301E; --brasa:#3C1606;
+      --areia:#F4ECDD; --areia-clara:#FBF7EF;
+      --dourado:#D9AE5B; --dourado-tinta:#80601C;
+      --laranja:#F26522; --laranja-2:#FF8A3D; --laranja-tinta:#A8390B;
+      --tinta:#17211A; --tinta-2:rgba(23,33,26,.72);
+      --claro:#FBF5EA; --claro-2:rgba(251,245,234,.78);
+      --display:'Fraunces',Georgia,serif; --texto:'Plus Jakarta Sans',system-ui,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--areia-clara);color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+    .rotulo{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-tinta)}
+    .amp{font-family:var(--display);font-style:italic;color:var(--laranja);font-weight:500}
+    header.topo{background:var(--noite);color:var(--claro);padding:72px 0 64px}
+    header.topo .rotulo{color:var(--dourado)}
+    header.topo h1{font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,5vw,4rem);line-height:1.04;letter-spacing:-.02em;margin-top:12px}
+    header.topo p{color:var(--claro-2);max-width:48rem;margin-top:16px;font-size:1.1rem}
+    header.topo a{color:var(--laranja-2)}
+    section{padding:72px 0}
+    section.branco{background:#fff}
+    section.escuro{background:var(--noite);color:var(--claro)}
+    section.escuro .rotulo{color:var(--dourado)}
+    h2{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.08;letter-spacing:-.02em;margin-top:8px}
+    h3.sub{font-family:var(--display);font-weight:600;font-size:1.4rem;margin:48px 0 6px}
+    .intro{max-width:46rem;margin-top:10px;color:var(--tinta-2)}
+    section.escuro .intro{color:var(--claro-2)}
+    .cod{font-family:var(--display);font-style:italic;color:var(--laranja-tinta);margin-right:6px}
+
+    .pilha{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:.88}
+    .pilha .l{display:block;white-space:nowrap}
+
+    .fundos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+    @media (max-width:960px){.fundos{grid-template-columns:1fr 1fr}}
+    @media (max-width:520px){.fundos{grid-template-columns:1fr}}
+    .fundo{border-radius:18px;overflow:hidden;border:1px solid rgba(23,33,26,.08);background:#fff}
+    .fundo .palco{height:210px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;position:relative;background-size:cover;background-position:center}
+    .fundo .pilha{font-size:clamp(1.4rem,2.3vw,1.95rem)}
+    .fundo .info{padding:12px 16px 14px;font-size:.86rem}
+    .fundo .info b{display:block;font-size:.95rem}
+    .fundo .info span{color:var(--tinta-2)}
+
+    .grade-s{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+    @media (max-width:960px){.grade-s{grid-template-columns:1fr 1fr}}
+    @media (max-width:620px){.grade-s{grid-template-columns:1fr}}
+    .simb{background:#fff;border-radius:22px;overflow:hidden;border:1px solid rgba(23,33,26,.08)}
+    .simb .grande{display:grid;place-items:center;padding:30px 0 24px;background:var(--areia)}
+    .simb .tamanhos{display:flex;align-items:center;justify-content:center;gap:16px;padding:14px;background:var(--areia-clara);border-top:1px solid rgba(23,33,26,.06)}
+    .simb .tamanhos .tab{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid rgba(23,33,26,.12);border-radius:8px 8px 0 0;padding:5px 10px;font-size:.72rem;color:var(--tinta-2)}
+    .simb .txt{padding:14px 18px 18px}
+    .simb .txt b{font-family:var(--display);font-size:1.12rem;display:block}
+    .simb .txt p{font-size:.9rem;color:var(--tinta-2);margin-top:2px}
+    .papel{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--noite);color:var(--dourado);border-radius:999px;padding:.2rem .6rem;margin-bottom:8px}
+    .papel.lar{background:var(--laranja);color:var(--tinta)}
+
+    .mk{width:1em;height:1em;position:relative;overflow:hidden;background:var(--noite);color:var(--claro);font-family:var(--display);font-weight:600;flex:none;display:grid;place-items:center}
+    .mk.q{border-radius:.22em}
+    .mk.c{border-radius:50%}
+    .mk .row{display:flex;align-items:center;justify-content:center;line-height:1}
+    .mk .p{position:absolute;line-height:1}
+
+    .selos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+    @media (max-width:960px){.selos{grid-template-columns:1fr 1fr}}
+    .selo-cena{border:1px solid rgba(251,245,234,.12);border-radius:18px;overflow:hidden;aspect-ratio:1;position:relative;background-size:cover;background-position:center;display:grid;place-items:center}
+    .selo-cena .s{width:58%}
+    .selo-cena .s svg{display:block;width:100%;height:auto}
+    .selo-cena.canto{place-items:start end;padding:7%}
+    .selo-cena.canto .s{width:38%;transform:rotate(-12deg)}
+    .selo-cena .frase{position:absolute;left:8%;bottom:8%;font-family:var(--display);font-weight:600;font-size:1.3rem;line-height:1.05;color:var(--claro);max-width:60%}
+    .selo-leg{font-size:.86rem;margin-top:8px;color:var(--claro-2)}
+    .selo-leg b{color:var(--claro)}
+    .seletor{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+    .seletor button{font-family:var(--texto);font-size:.85rem;font-weight:600;border:1.5px solid rgba(251,245,234,.35);background:transparent;color:var(--claro);border-radius:999px;padding:.45rem .9rem;cursor:pointer}
+    .seletor button.ativo{background:var(--laranja);border-color:var(--laranja);color:var(--tinta)}
+
+    .duelo-linha{display:grid;grid-template-columns:110px repeat(5,1fr);gap:14px;align-items:center;margin-top:22px}
+    .duelo-linha .nome{font-family:var(--display);font-size:1.6rem;font-weight:600}
+    .duelo-linha .uso{border-radius:16px;height:170px;display:grid;place-items:center;position:relative;overflow:hidden;background-size:cover;background-position:center}
+    .duelo-linha .uso small{position:absolute;left:10px;bottom:8px;font-size:.7rem;font-weight:600;opacity:.75}
+    .duelo-linha .uso .s{width:70%}
+    .duelo-linha .uso .s svg{display:block;width:100%;height:auto}
+    .duelo-linha .tabs{display:flex;flex-direction:column;gap:6px;width:80%}
+    .duelo-linha .tabs>span{display:flex;gap:6px;align-items:center;background:#fff;border-radius:6px;padding:4px 8px;font-size:.7rem}
+    @media (max-width:900px){.duelo-linha{grid-template-columns:1fr 1fr}.duelo-linha .nome{grid-column:span 2}}
+    footer{padding:48px 0;font-size:.9rem;color:var(--tinta-2)}
+  </style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <p class="rotulo">Estudo de marca · rodada 3.1</p>
+    <h1>S9 ou S9.3? O duelo da secundária</h1>
+    <p>A Parte 1 está resolvida: as cinco verticais são variações da mesma marca. Agora entram as regras de cor e de fundo. Na Parte 2, o S11 vira o principal e a disputa da secundária fica entre S2, S2b e S9, com seis versões do S9 testando o "&amp;". Na Parte 3, o selo aparece vazado, sem fundo, para carimbar as peças. As rodadas anteriores estão em <a href="rodada-1.html">rodada 1</a> e <a href="rodada-2.html">rodada 2</a>.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="rotulo">Parte 1</p>
+    <h2>Cores e fundos</h2>
+    <p class="intro">A mesma regra vale para V1, V2, V6, V7 e V8 e também para o S11. As letras seguem o fundo, e o "&amp;" é sempre o ponto de cor. Sobre o laranja e o dourado, o "&amp;" vira claro. Nas versões de uma cor só, ele acompanha as letras.</p>
+    <div class="fundos" id="fundos"></div>
+  </div>
+</section>
+
+<section class="branco">
+  <div class="wrap">
+    <p class="rotulo">Parte 2</p>
+    <h2>Principal e secundária</h2>
+    <p class="intro">O S11 é a marca principal. A secundária é o símbolo curto, para ícone, favicon, marca d'água e o centro do selo. As finalistas aparecem lado a lado e, logo abaixo, o S9 em seis versões com o "&amp;".</p>
+    <div class="grade-s" id="finalistas"></div>
+
+    <h3 class="sub">O S9 com o "&amp;"</h3>
+    <p class="intro">O movimento do A e do R continua igual. O que muda é onde o "&amp;" entra nessa conversa.</p>
+    <div class="grade-s" id="s9"></div>
+  </div>
+</section>
+
+
+<section>
+  <div class="wrap">
+    <p class="rotulo">O duelo</p>
+    <h2>S9 <span class="amp">&amp;</span> S9.3, lado a lado</h2>
+    <p class="intro">Os mesmos usos para os dois: ícone, aba do navegador, marca d'água sobre foto, fundo claro em uma cor e o selo. A diferença está toda no "&amp;" dourado ao fundo.</p>
+    <div id="duelo"></div>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="wrap">
+    <p class="rotulo">Parte 3</p>
+    <h2>Selo vazado</h2>
+    <p class="intro">Sem fundo e agora sem a borda de fora: fica só o anel de texto e o círculo central, que fecha o símbolo. Compare os dois centros finalistas, S9 e S9.3, sobre foto, noite, areia e laranja.</p>
+    <div class="seletor" id="seletor"></div>
+    <div class="selos" id="selos"></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Estudo de marca, rodada 3.1 · Juliano Sant'Ana · dezembro de 2026</div></footer>
+
+<script>
+  const C = {noite:'#0D1A12',floresta:'#15301E',brasa:'#3C1606',areia:'#F4ECDD',areiaClara:'#FBF7EF',dourado:'#D9AE5B',laranja:'#F26522',laranja2:'#FF8A3D',tinta:'#17211A',claro:'#FBF5EA'};
+  const F = "font-family:var(--display);";
+
+  /* ---------- Parte 1 ---------- */
+  const FOTO = 'linear-gradient(to right,rgba(13,26,18,.88),rgba(13,26,18,.35)),url(/assets/site/caminhada.jpg)';
+  const FUNDOS = [
+    {nome:'Noite', regra:'claro com & laranja, a versão padrão', bg:C.noite, cor:C.claro, amp:C.laranja},
+    {nome:'Floresta', regra:'claro com & laranja', bg:C.floresta, cor:C.claro, amp:C.laranja},
+    {nome:'Brasa', regra:'claro com & laranja 2, mais luminoso', bg:C.brasa, cor:C.claro, amp:C.laranja2},
+    {nome:'Foto com véu', regra:'claro com & laranja, sempre com véu escuro', bg:FOTO, cor:C.claro, amp:C.laranja},
+    {nome:'Areia', regra:'tinta com & laranja', bg:C.areia, cor:C.tinta, amp:C.laranja},
+    {nome:'Areia clara', regra:'tinta com & laranja', bg:C.areiaClara, cor:C.tinta, amp:C.laranja},
+    {nome:'Laranja', regra:'tinta com & claro, só em peça de destaque', bg:C.laranja, cor:C.tinta, amp:C.claro},
+    {nome:'Dourado', regra:'tinta com & claro, para material especial', bg:C.dourado, cor:C.tinta, amp:C.claro},
+    {nome:'Uma cor, claro', regra:'tudo claro: gravação, bordado, vidro', bg:C.floresta, cor:C.claro, amp:C.claro},
+    {nome:'Uma cor, tinta', regra:'tudo tinta: impressão em uma cor, carimbo', bg:'#ffffff', cor:C.tinta, amp:C.tinta},
+    {nome:'Uma cor, laranja', regra:'tudo laranja sobre noite, para destaque', bg:C.noite, cor:C.laranja, amp:C.laranja},
+    {nome:'Contorno', regra:'só o traço, para fundos muito movimentados', bg:FOTO, cor:'transparent', amp:C.laranja, stroke:C.claro},
+  ];
+  function v1(f){
+    const st = f.stroke ? `-webkit-text-stroke:1px ${f.stroke};` : '';
+    return `<div class="pilha" style="color:${f.cor};${st}"><span class="l">AÇÃO <span class="amp" style="color:${f.amp};-webkit-text-stroke:0">&amp;</span></span><span class="l">REAÇÃO</span></div>`;
+  }
+  function s11(px, f){
+    const st = f.stroke ? `-webkit-text-stroke:.6px ${f.stroke};` : '';
+    return `<div class="mk q" style="font-size:${px}px;background:transparent;box-shadow:inset 0 0 0 1.5px ${f.stroke||f.cor}"><div style="font-size:.205em;line-height:.9;letter-spacing:-.03em;text-align:left;color:${f.cor};${st}"><div>AÇÃO <span class="amp" style="color:${f.amp};-webkit-text-stroke:0">&amp;</span></div><div>REAÇÃO</div></div></div>`;
+  }
+  document.getElementById('fundos').innerHTML = FUNDOS.map(f => {
+    const bg = f.bg.includes('url') ? `background-image:${f.bg}` : `background:${f.bg}`;
+    return `<div class="fundo"><div class="palco" style="${bg}">${v1(f)}${s11(50,f)}</div><div class="info"><b>${f.nome}</b><span>${f.regra}</span></div></div>`;
+  }).join('');
+
+  /* ---------- Parte 2 ---------- */
+  const A_S9 = `<span class="p" style="left:46%;top:50%;transform:translate(-70%,-54%);font-size:.62em;text-shadow:.03em .02em 0 var(--noite)">A</span>`;
+  const R_S9 = `<span class="p" style="left:54%;top:50%;transform:translate(-30%,-46%);font-size:.62em;color:var(--laranja);opacity:.9">R</span>`;
+  const FINALISTAS = [
+    {cod:'S11', nome:'Nome inteiro', papel:'Principal', lar:true, desc:'A marca completa. Avatar oficial, abertura e fechamento.',
+      html:`<div style="font-size:.205em;line-height:.9;letter-spacing:-.03em;text-align:left"><div>AÇÃO <span class="amp">&amp;</span></div><div>REAÇÃO</div></div>`},
+    {cod:'S2', nome:'AR ligado', papel:'Secundária?', desc:'O mais firme no tamanho pequeno. Sóbrio, quase uma assinatura de pedra.',
+      html:`<div class="row" style="font-size:.56em"><span>A</span><span style="color:var(--laranja);margin-left:-.11em">R</span></div>`},
+    {cod:'S2b', nome:'AR com & pequenino', papel:'Secundária?', desc:'O S2 com a faísca. Some um pouco no favicon.',
+      html:`<div class="row" style="font-size:.56em;position:relative"><span>A</span><span style="color:var(--laranja);margin-left:-.11em">R</span><span class="amp" style="position:absolute;left:50%;top:50%;transform:translate(-58%,-8%);font-size:.34em;line-height:1;color:var(--claro);text-shadow:0 0 .12em var(--noite),0 0 .12em var(--noite)">&amp;</span></div>`},
+  ];
+  const S9 = [
+    {cod:'S9', nome:'Eco, original', desc:'A referência: A na frente, R laranja atrás, sem &.', html:R_S9+A_S9},
+    {cod:'S9.1', nome:'& no cruzamento', desc:'Um & pequenino no ponto onde o A e o R se encontram, embaixo.',
+      html:R_S9+A_S9+`<span class="p amp" style="left:51%;top:72%;transform:translate(-50%,-50%);font-size:.2em;color:var(--claro);text-shadow:0 0 .1em var(--noite),0 0 .1em var(--noite)">&amp;</span>`},
+    {cod:'S9.2', nome:'& no alto', desc:'O & sobe à direita, como a faísca que sai do encontro.',
+      html:R_S9+A_S9+`<span class="p amp" style="right:.1em;top:.08em;font-size:.26em">&amp;</span>`},
+    {cod:'S9.3', nome:'& de fundo', desc:'Um & grande em dourado, bem apagado, segurando o movimento por trás.',
+      html:`<span class="p amp" style="left:50%;top:50%;transform:translate(-50%,-50%);font-size:.95em;color:var(--dourado);opacity:.22">&amp;</span>`+R_S9+A_S9},
+    {cod:'S9.4', nome:'& em contorno', desc:'O & grande só no traço laranja, atrás das letras. Mais leve que o 9.3.',
+      html:`<span class="p amp" style="left:50%;top:50%;transform:translate(-50%,-50%);font-size:.95em;color:transparent;-webkit-text-stroke:.012em var(--laranja);opacity:.75">&amp;</span>`+R_S9+A_S9},
+    {cod:'S9.5', nome:'A, & e R em degraus', desc:'Os três em diagonal, como passos na trilha: ação, faísca, reação.',
+      html:`<span class="p" style="left:.12em;top:.06em;font-size:.48em">A</span><span class="p amp" style="left:50%;top:50%;transform:translate(-48%,-46%);font-size:.3em">&amp;</span><span class="p" style="right:.1em;bottom:.05em;font-size:.48em;color:var(--laranja)">R</span>`},
+    {cod:'S9.6', nome:'& no lugar do eco', desc:'O A na frente e o & laranja atrás, onde estava o R. Pergunta: precisa do R?',
+      html:`<span class="p amp" style="left:58%;top:50%;transform:translate(-36%,-48%);font-size:.66em">&amp;</span>`+A_S9},
+  ];
+  function mk(s, px, forma){
+    const miolo = forma==='c' ? `<div style="position:absolute;inset:0;display:grid;place-items:center;transform:scale(.8)">${s.html}</div>` : s.html;
+    return `<div class="mk ${forma}" style="font-size:${px}px">${miolo}</div>`;
+  }
+  function cartao(s){
+    return `<div class="simb"><div class="grande">${mk(s,180,'q')}</div>
+      <div class="tamanhos">${mk(s,72,'c')}${mk(s,44,'q')}<span class="tab">${mk(s,16,'q')} aba</span></div>
+      <div class="txt">${s.papel?`<span class="papel ${s.lar?'lar':''}">${s.papel}</span>`:''}<b><span class="cod">${s.cod}</span>${s.nome}</b><p>${s.desc}</p></div></div>`;
+  }
+  document.getElementById('finalistas').innerHTML = FINALISTAS.map(cartao).join('');
+  document.getElementById('s9').innerHTML = S9.map(cartao).join('');
+
+  /* ---------- Parte 3: selo vazado em SVG ---------- */
+  const CENTROS = {
+    'S2':  (c1,c2) => `<text x="50" y="61" text-anchor="middle" style="${F}font-weight:600" font-size="30" fill="${c1}">A<tspan dx="-3.3" fill="${c2}">R</tspan></text>`,
+    'S2b': (c1,c2) => CENTROS['S2'](c1,c2)+`<text x="49" y="67" text-anchor="middle" style="${F}font-style:italic;font-weight:500" font-size="10" fill="${c1}">&amp;</text>`,
+    'S9':  (c1,c2,mono) => `<text x="55" y="65" text-anchor="middle" style="${F}font-weight:600" font-size="36" ${mono?`fill="none" stroke="${c2}" stroke-width=".8"`:`fill="${c2}"`}>R</text><text x="45" y="61" text-anchor="middle" style="${F}font-weight:600" font-size="36" fill="${c1}">A</text>`,
+    'S9.3':(c1,c2,mono) => `<text x="50" y="74" text-anchor="middle" style="${F}font-style:italic;font-weight:500" font-size="64" fill="${mono?c1:C.dourado}" opacity="${mono?.14:.28}">&amp;</text>`+CENTROS['S9'](c1,c2,mono),
+    'S9.1':(c1,c2,mono) => CENTROS['S9'](c1,c2,mono)+`<text x="51" y="73" text-anchor="middle" style="${F}font-style:italic;font-weight:500" font-size="10" fill="${mono?c1:C.claro}">&amp;</text>`,
+    'S9.2':(c1,c2,mono) => CENTROS['S9'](c1,c2,mono)+`<text x="67" y="40" text-anchor="middle" style="${F}font-style:italic;font-weight:500" font-size="12" fill="${mono?c1:C.laranja}">&amp;</text>`,
+  };
+  let idSelo = 0;
+  function selo(centro, cor, cor2, mono){
+    const id = 'anel' + (idSelo++);
+    return `<svg viewBox="0 0 100 100" aria-label="Selo Ação e Reação"><defs><clipPath id="${id}c"><circle cx="50" cy="50" r="31"/></clipPath><path id="${id}" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
+      <circle cx="50" cy="50" r="31.5" fill="none" stroke="${cor}" stroke-width=".7"/>
+      <text style="${F}font-weight:600" font-size="8.6" fill="${cor}" textLength="249" lengthAdjust="spacing"><textPath href="#${id}">AÇÃO &amp; REAÇÃO · TODA AÇÃO GERA UMA REAÇÃO ·</textPath></text>
+      <g clip-path="url(#${id}c)">${CENTROS[centro](cor, cor2, mono)}</g></svg>`;
+  }
+  const CENAS = [
+    {nome:'Sobre foto', obs:'claro, com o R em laranja', bg:'linear-gradient(to top,rgba(13,26,18,.7),rgba(13,26,18,.1)),url(/assets/site/cap-montanha-huayna.jpg)', cor:C.claro, cor2:C.laranja, canto:true, frase:'Resiliência gera fidelidade.'},
+    {nome:'Sobre noite', obs:'claro e laranja', bg:C.noite, cor:C.claro, cor2:C.laranja},
+    {nome:'Sobre areia', obs:'uma cor, tinta: o carimbo clássico', bg:C.areia, cor:C.tinta, cor2:C.tinta, mono:true},
+    {nome:'Sobre laranja', obs:'uma cor, tinta', bg:C.laranja, cor:C.tinta, cor2:C.tinta, mono:true},
+  ];
+  const ORDEM = ['S9','S9.3'];
+  const seletor = document.getElementById('seletor');
+  function desenhar(centro){
+    document.getElementById('selos').innerHTML = CENAS.map(c => {
+      const bg = c.bg.includes('url') ? `background-image:${c.bg}` : `background:${c.bg}`;
+      return `<div><div class="selo-cena ${c.canto?'canto':''}" style="${bg}"><div class="s">${selo(centro,c.cor,c.cor2,c.mono)}</div>${c.frase?`<p class="frase">${c.frase}</p>`:''}</div><p class="selo-leg"><b>${c.nome}</b> · ${c.obs}</p></div>`;
+    }).join('');
+    [...seletor.children].forEach(b => b.classList.toggle('ativo', b.dataset.c===centro));
+  }
+  seletor.innerHTML = ORDEM.map(c => `<button type="button" data-c="${c}">Centro ${c}</button>`).join('');
+  [...seletor.children].forEach(b => b.addEventListener('click', () => desenhar(b.dataset.c)));
+  desenhar('S9');
+
+  /* ---------- Duelo ---------- */
+  const MONO_TINTA = h => h.replace(/color:var\(--laranja\)/g,'color:transparent;-webkit-text-stroke:.012em var(--tinta)').replace(/text-shadow:[^;"]*;?/g,'').replace(/color:var\(--dourado\)/g,'color:var(--tinta)');
+  function marcaDagua(s){
+    return `<div class="mk" style="font-size:90px;background:transparent">${s.html}</div>`;
+  }
+  const DUELO = [S9[0], S9[3]];
+  document.getElementById('duelo').innerHTML = DUELO.map((s,i) => {
+    const mono = {html:MONO_TINTA(s.html)};
+    return `<div class="duelo-linha">
+      <div class="nome"><span class="cod">${s.cod}</span></div>
+      <div class="uso" style="background:var(--areia)">${mk(s,120,'q')}<small>Ícone</small></div>
+      <div class="uso" style="background:var(--areia)"><div class="tabs"><span>${mk(s,16,'q')} Ação & Reação</span><span>${mk(s,16,'q')} Diagnóstico</span></div><small>Aba do navegador</small></div>
+      <div class="uso" style="background-image:linear-gradient(rgba(13,26,18,.25),rgba(13,26,18,.45)),url(/assets/site/caminhada.jpg);place-items:end end;padding:12px;color:var(--claro)">${marcaDagua(s)}<small>Marca d'água</small></div>
+      <div class="uso" style="background:#fff;color:var(--tinta)"><div class="mk" style="font-size:120px;background:transparent;color:var(--tinta)">${mono.html}</div><small>Uma cor</small></div>
+      <div class="uso" style="background:var(--noite);color:var(--claro)"><div class="s">${selo(s.cod,C.claro,C.laranja,false)}</div><small>Selo</small></div>
+    </div>`;
+  }).join('');
+</script>
+</body>
+</html>

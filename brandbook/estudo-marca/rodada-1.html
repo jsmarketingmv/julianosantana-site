@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Estudo de marca Ação &amp; Reação | Juliano Sant'Ana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --noite:#0D1A12; --floresta:#15301E; --brasa:#3C1606;
+      --areia:#F4ECDD; --areia-clara:#FBF7EF;
+      --dourado:#D9AE5B; --dourado-tinta:#80601C;
+      --laranja:#F26522; --laranja-2:#FF8A3D; --laranja-tinta:#A8390B;
+      --tinta:#17211A; --tinta-2:rgba(23,33,26,.72);
+      --claro:#FBF5EA; --claro-2:rgba(251,245,234,.78);
+      --display:'Fraunces',Georgia,serif; --texto:'Plus Jakarta Sans',system-ui,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--areia-clara);color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+    .rotulo{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-tinta)}
+    .amp{font-family:var(--display);font-style:italic;color:var(--laranja)}
+    header.topo{background:var(--noite);color:var(--claro);padding:72px 0 64px}
+    header.topo .rotulo{color:var(--dourado)}
+    header.topo h1{font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,5vw,4rem);line-height:1.04;letter-spacing:-.02em;margin-top:12px}
+    header.topo p{color:var(--claro-2);max-width:46rem;margin-top:16px;font-size:1.1rem}
+    section{padding:72px 0}
+    section.escuro{background:var(--noite);color:var(--claro)}
+    section.escuro .rotulo{color:var(--dourado)}
+    h2{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.08;letter-spacing:-.02em;margin-top:8px}
+    .intro{max-width:44rem;margin-top:10px;color:var(--tinta-2)}
+    section.escuro .intro{color:var(--claro-2)}
+
+    /* ---------- assinaturas verticais ---------- */
+    .grade-v{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:36px}
+    @media (max-width:860px){.grade-v{grid-template-columns:1fr}}
+    .cartao{border-radius:22px;overflow:hidden;position:relative}
+    .cartao .palco{min-height:360px;display:grid;place-items:center;padding:48px 32px}
+    .cartao .legenda{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;font-size:.88rem;background:#fff;border-top:1px solid rgba(23,33,26,.08)}
+    .cartao .legenda b{font-family:var(--display);font-size:1.05rem}
+    .cartao .legenda span{color:var(--tinta-2)}
+    .bg-noite{background:var(--noite);color:var(--claro)}
+    .bg-areia{background:var(--areia);color:var(--tinta)}
+    .bg-floresta{background:var(--floresta);color:var(--claro)}
+
+    .pilha{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:.88;font-size:clamp(3.4rem,7vw,5.8rem)}
+    .pilha .l{display:block;white-space:nowrap}
+    .pilha .amp{font-weight:500}
+    .v1{text-align:left}
+    .v2{text-align:center}
+    .v3 .l2{padding-left:.62em}
+    .v3 .amp{margin-right:.08em}
+    .v4{position:relative;padding-right:.5em}
+    .v4 .grande{position:absolute;right:-.12em;top:50%;transform:translateY(-52%);font-size:2.1em;line-height:1;font-weight:500;opacity:1;z-index:0}
+    .v4 .l{position:relative;z-index:1}
+    .v5{display:grid;width:min(100%,420px);border-radius:18px;overflow:hidden;font-size:clamp(3rem,6vw,4.8rem)}
+    .v5 .l{padding:.22em .3em .16em;display:flex;align-items:baseline;justify-content:space-between}
+    .v5 .l1{background:var(--noite);color:var(--dourado)}
+    .v5 .l2{background:var(--brasa);color:var(--claro)}
+    .v5 .amp{color:var(--laranja)}
+    .v6 .tag{display:block;font-family:var(--texto);font-weight:700;letter-spacing:.2em;font-size:.15em;text-transform:uppercase;color:var(--dourado);margin-top:1.1em;line-height:1.4}
+    .bg-areia .v6 .tag{color:var(--dourado-tinta)}
+    .v7 .l1{color:var(--dourado)}
+    .v7 .l2{color:var(--laranja-2)}
+    .v8{font-weight:800;letter-spacing:-.045em;line-height:.84}
+    .v8 .amp{font-weight:600}
+
+    /* ---------- símbolos ---------- */
+    .grade-s{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+    @media (max-width:960px){.grade-s{grid-template-columns:1fr 1fr}}
+    @media (max-width:620px){.grade-s{grid-template-columns:1fr}}
+    .simb{background:#fff;border-radius:22px;overflow:hidden;border:1px solid rgba(23,33,26,.08)}
+    .simb .grande{display:grid;place-items:center;padding:34px 0 26px;background:var(--areia)}
+    .simb .tamanhos{display:flex;align-items:center;justify-content:center;gap:18px;padding:16px;background:var(--areia-clara);border-top:1px solid rgba(23,33,26,.06)}
+    .simb .tamanhos .tab{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid rgba(23,33,26,.12);border-radius:8px 8px 0 0;padding:5px 10px;font-size:.72rem;color:var(--tinta-2)}
+    .simb .txt{padding:14px 18px 18px}
+    .simb .txt b{font-family:var(--display);font-size:1.15rem;display:block}
+    .simb .txt p{font-size:.9rem;color:var(--tinta-2);margin-top:2px}
+    .simb .cod{font-family:var(--display);font-style:italic;color:var(--laranja-tinta);font-size:1rem;margin-right:6px}
+
+    /* o símbolo em si: tudo em em, o tamanho vem do font-size */
+    .mk{width:1em;height:1em;position:relative;overflow:hidden;background:var(--noite);color:var(--claro);font-family:var(--display);font-weight:600;flex:none;display:grid;place-items:center}
+    .mk.q{border-radius:.22em}
+    .mk.c{border-radius:50%}
+    .mk svg{width:100%;height:100%;display:block}
+    .mk .row{display:flex;align-items:center;justify-content:center;line-height:1}
+    .mk .amp{font-weight:500}
+
+    /* ---------- na prática ---------- */
+    .pratica{display:grid;grid-template-columns:1.2fr 1fr .7fr;gap:20px;margin-top:36px;align-items:start}
+    @media (max-width:960px){.pratica{grid-template-columns:1fr}}
+    .perfil{background:#fff;border-radius:22px;padding:22px;color:var(--tinta)}
+    .perfil .linha{display:flex;gap:18px;align-items:center}
+    .perfil .nome{font-weight:700}
+    .perfil .bio{font-size:.86rem;color:var(--tinta-2);margin-top:2px}
+    .perfil .nums{display:flex;gap:18px;font-size:.82rem;margin-top:8px}
+    .perfil .destaques{display:flex;gap:14px;margin-top:20px}
+    .perfil .destaques div{text-align:center;font-size:.7rem;color:var(--tinta-2)}
+    .perfil .destaques .bola{width:56px;height:56px;border-radius:50%;border:2px solid rgba(23,33,26,.15);display:grid;place-items:center;margin-bottom:4px;font-family:var(--display);font-weight:600;font-size:.95rem;color:var(--tinta)}
+    .story{aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;background:url(/assets/site/caminhada.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:9%;color:var(--claro)}
+    .story::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,26,18,.96) 0%,rgba(13,26,18,.55) 45%,rgba(13,26,18,0) 72%)}
+    .story>*{position:relative}
+    .story .pilha{font-size:2.6rem}
+    .story p{font-size:.82rem;color:var(--claro-2);margin-top:14px}
+    .tela{color:var(--tinta);background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(23,33,26,.1)}
+    .tela .barra{display:flex;gap:6px;padding:10px 12px;background:#ECE6DA}
+    .tela .barra i{width:10px;height:10px;border-radius:50%;background:#cfc6b6}
+    .tela .abas{display:flex;flex-direction:column;gap:6px;padding:12px}
+    .tela .aba{display:flex;align-items:center;gap:8px;background:var(--areia-clara);border-radius:8px;padding:7px 10px;font-size:.78rem}
+    .seletor{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+    .seletor button{font-family:var(--texto);font-size:.85rem;font-weight:600;border:1.5px solid rgba(251,245,234,.35);background:transparent;color:var(--claro);border-radius:999px;padding:.45rem .9rem;cursor:pointer}
+    .seletor button.ativo{background:var(--laranja);border-color:var(--laranja);color:var(--tinta)}
+
+    footer{padding:48px 0;font-size:.9rem;color:var(--tinta-2)}
+  </style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <p class="rotulo">Estudo de marca · rodada 1</p>
+    <h1>Procurando a marca da Ação <span class="amp">&amp;</span> Reação</h1>
+    <p>O "&amp;" sozinho é bonito, mas ainda não é marca. Aqui estão testes de assinatura vertical e de símbolo (A&amp;R, AR, monogramas) para a gente escolher uma direção. Cada opção tem um código: me diga quais você gosta, quais descarta e o que misturar.</p>
+  </div>
+</header>
+
+<!-- ============ VERTICAL ============ -->
+<section>
+  <div class="wrap">
+    <p class="rotulo">Parte 1</p>
+    <h2>Assinatura vertical</h2>
+    <p class="intro">Do jeito do seu rascunho: AÇÃO em cima, REAÇÃO embaixo. Cada linha é uma metade da filosofia, e o "&amp;" é a passagem de uma para a outra.</p>
+
+    <div class="grade-v">
+      <div class="cartao"><div class="palco bg-noite"><div class="pilha v1"><span class="l">AÇÃO <span class="amp">&amp;</span></span><span class="l">REAÇÃO</span></div></div><div class="legenda"><b>V1 · Do rascunho</b><span>alinhada à esquerda, & no fim da ação</span></div></div>
+
+      <div class="cartao"><div class="palco bg-areia"><div class="pilha v2"><span class="l">AÇÃO <span class="amp">&amp;</span></span><span class="l">REAÇÃO</span></div></div><div class="legenda"><b>V2 · Centralizada</b><span>mesma ideia, sobre areia</span></div></div>
+
+      <div class="cartao"><div class="palco bg-noite"><div class="pilha v3"><span class="l">AÇÃO</span><span class="l l2"><span class="amp">&amp;</span>REAÇÃO</span></div></div><div class="legenda"><b>V3 · Escada</b><span>o & abre a segunda linha, como um degrau</span></div></div>
+
+      <div class="cartao"><div class="palco bg-floresta"><div class="pilha v4"><span class="grande amp" aria-hidden="true">&amp;</span><span class="l">AÇÃO</span><span class="l">REAÇÃO</span></div></div><div class="legenda"><b>V4 · & que abraça</b><span>um & grande liga as duas linhas</span></div></div>
+
+      <div class="cartao"><div class="palco bg-areia"><div class="pilha v5"><span class="l l1"><span>AÇÃO</span><span class="amp">&amp;</span></span><span class="l l2"><span>REAÇÃO</span></span></div></div><div class="legenda"><b>V5 · Duas metades</b><span>noite em cima, brasa embaixo, igual ao site</span></div></div>
+
+      <div class="cartao"><div class="palco bg-noite"><div class="pilha v1 v6"><span class="l">AÇÃO <span class="amp">&amp;</span></span><span class="l">REAÇÃO</span><span class="tag">Toda ação gera uma reação</span></div></div><div class="legenda"><b>V6 · Com assinatura</b><span>versão completa, para capas e fechamento</span></div></div>
+
+      <div class="cartao"><div class="palco bg-noite"><div class="pilha v1 v7"><span class="l l1">AÇÃO <span class="amp">&amp;</span></span><span class="l l2">REAÇÃO</span></div></div><div class="legenda"><b>V7 · Cores dos pilares</b><span>ação em dourado, reação em laranja</span></div></div>
+
+      <div class="cartao"><div class="palco bg-areia"><div class="pilha v1 v8"><span class="l">AÇÃO <span class="amp">&amp;</span></span><span class="l">REAÇÃO</span></div></div><div class="legenda"><b>V8 · Mais peso</b><span>Fraunces 800, bloco mais compacto</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SÍMBOLOS ============ -->
+<section class="areia-sec" style="background:#fff">
+  <div class="wrap">
+    <p class="rotulo">Parte 2</p>
+    <h2>Símbolo, avatar e ícone</h2>
+    <p class="intro">Testes com A&amp;R, AR e monogramas. Cada um aparece grande, como avatar redondo, como ícone quadrado e no tamanho de aba do navegador, que é onde símbolo fraco some.</p>
+    <div class="grade-s" id="simbolos"></div>
+  </div>
+</section>
+
+<!-- ============ NA PRÁTICA ============ -->
+<section class="escuro">
+  <div class="wrap">
+    <p class="rotulo">Parte 3</p>
+    <h2>Na prática</h2>
+    <p class="intro">Escolha um símbolo para ver no perfil, no story com a assinatura vertical e nas abas do navegador.</p>
+    <div class="seletor" id="seletor"></div>
+
+    <div class="pratica">
+      <div class="perfil">
+        <div class="linha">
+          <div id="p-avatar"></div>
+          <div>
+            <div class="nome">acaoereacao</div>
+            <div class="nums"><span><b>128</b> posts</span><span><b>4.210</b> seguidores</span></div>
+            <div class="bio">Ação &amp; Reação · Toda ação gera uma reação.<br />Por Juliano Sant'Ana</div>
+          </div>
+        </div>
+        <div class="destaques" id="p-destaques"></div>
+      </div>
+      <div class="story">
+        <div class="pilha v1"><span class="l">AÇÃO <span class="amp">&amp;</span></span><span class="l">REAÇÃO</span></div>
+        <p>Aqui se colhe o que se planta.</p>
+      </div>
+      <div class="tela">
+        <div class="barra"><i></i><i></i><i></i></div>
+        <div class="abas" id="p-abas"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Estudo de marca, rodada 1 · Juliano Sant'Ana · dezembro de 2026 · os textos de perfil são só exemplo</div></footer>
+
+<script>
+  /* Cada símbolo é um HTML em "em": o tamanho final vem do font-size do .mk */
+  const F = "font-family:var(--display);";
+  const SIMBOLOS = [
+    { cod:'S1', nome:'A&R justo', desc:'As três peças coladas, o & no meio fazendo a ponte.',
+      html:`<div class="row" style="font-size:.4em;letter-spacing:-.04em">A<span class="amp" style="font-size:1.15em;margin:0 -.04em">&amp;</span>R</div>` },
+    { cod:'S2', nome:'AR ligado', desc:'Sem o &. O R encosta no A, como se a reação nascesse da ação.',
+      html:`<div class="row" style="font-size:.56em;letter-spacing:-.13em"><span>A</span><span style="color:var(--laranja)">R</span></div>` },
+    { cod:'S3', nome:'Diagonal', desc:'A em cima, R embaixo, o & no caminho entre os dois.',
+      html:`<span style="position:absolute;left:.16em;top:.08em;font-size:.42em;line-height:1">A</span><span class="amp" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.3em;line-height:1">&amp;</span><span style="position:absolute;right:.15em;bottom:.08em;font-size:.42em;line-height:1">R</span>` },
+    { cod:'S4', nome:'Duas metades', desc:'Noite à esquerda, brasa à direita, o & na costura. É o site em um quadrado.',
+      bg:'linear-gradient(90deg,var(--noite) 50%,var(--brasa) 50%)',
+      html:`<div class="row" style="font-size:.4em;width:100%;justify-content:space-around;padding:0 .12em"><span>A</span><span class="amp" style="font-size:1.05em">&amp;</span><span>R</span></div>` },
+    { cod:'S5', nome:'Selo circular', desc:'A frase gira em volta do A&R. Bom para carimbo e peça impressa, fraco no tamanho pequeno.',
+      svg:`<svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><text style="${F}font-weight:600;letter-spacing:.9px" font-size="8" fill="#D9AE5B"><textPath href="#circ">AÇÃO &amp; REAÇÃO · TODA AÇÃO GERA UMA REAÇÃO ·</textPath></text><text x="50" y="58" text-anchor="middle" style="${F}font-weight:600" font-size="22" fill="#FBF5EA">A<tspan style="font-style:italic" fill="#F26522">&amp;</tspan>R</text></svg>` },
+    { cod:'S6', nome:'Ondas', desc:'Um A no centro e a reação se espalhando em anéis, como pedra na água.',
+      svg:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="27" fill="none" stroke="#F26522" stroke-width="2.4"/><circle cx="50" cy="50" r="37" fill="none" stroke="#F26522" stroke-width="1.8" opacity=".55"/><circle cx="50" cy="50" r="47" fill="none" stroke="#F26522" stroke-width="1.2" opacity=".28"/><text x="50" y="61" text-anchor="middle" style="${F}font-weight:600" font-size="34" fill="#FBF5EA">A</text></svg>` },
+    { cod:'S7', nome:'A montanha', desc:'O A vira pico e o & nasce atrás dele, como o sol. A caminhada dentro do símbolo.',
+      svg:`<svg viewBox="0 0 100 100"><text x="68" y="44" text-anchor="middle" style="${F}font-style:italic;font-weight:500" font-size="34" fill="#F26522">&amp;</text><text x="44" y="84" text-anchor="middle" style="${F}font-weight:600" font-size="66" fill="#FBF5EA">A</text></svg>` },
+    { cod:'S8', nome:'A sobre R', desc:'A pilha vertical em miniatura, com o & do lado. Conversa direto com a V1.',
+      html:`<div style="position:absolute;left:.2em;top:.12em;line-height:.82;font-size:.38em"><div>A</div><div>R</div></div><span class="amp" style="position:absolute;right:.14em;top:50%;transform:translateY(-52%);font-size:.5em;line-height:1">&amp;</span>` },
+    { cod:'S9', nome:'Eco', desc:'O A na frente e o R atrás, em laranja, como a resposta que volta.',
+      html:`<span style="position:absolute;left:54%;top:50%;transform:translate(-30%,-46%);font-size:.62em;line-height:1;color:var(--laranja);opacity:.9">R</span><span style="position:absolute;left:46%;top:50%;transform:translate(-70%,-54%);font-size:.62em;line-height:1;text-shadow:.03em .02em 0 var(--noite)">A</span>` },
+    { cod:'S10', nome:'Gera', desc:'A, uma seta e R. A frase da filosofia virando símbolo.',
+      svg:`<svg viewBox="0 0 100 100"><text x="25" y="63" text-anchor="middle" style="${F}font-weight:600" font-size="36" fill="#FBF5EA">A</text><path d="M40 51 H60 M53 44 L60 51 L53 58" fill="none" stroke="#F26522" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="76" y="63" text-anchor="middle" style="${F}font-weight:600" font-size="36" fill="#FF8A3D">R</text></svg>` },
+    { cod:'S11', nome:'Nome inteiro', desc:'A assinatura vertical dentro do avatar. Lê bem grande, some pequena.',
+      html:`<div style="font-size:.17em;line-height:.9;letter-spacing:-.03em;text-align:left"><div>AÇÃO <span class="amp">&amp;</span></div><div>REAÇÃO</div></div>` },
+    { cod:'S12', nome:'Só o &', desc:'A versão de hoje, para comparar. Bonito, mas sozinho não diz de quem é.',
+      html:`<span class="amp" style="font-size:.66em;line-height:1">&amp;</span>` },
+  ];
+
+  function mk(s, px, forma){
+    const bg = s.bg ? `background:${s.bg};` : '';
+    const miolo = forma==='c' ? `<div style="position:absolute;inset:0;display:grid;place-items:center;transform:scale(.8)">${s.svg || s.html}</div>` : (s.svg || s.html);
+    return `<div class="mk ${forma}" style="font-size:${px}px;${bg}">${miolo}</div>`;
+  }
+
+  const grade = document.getElementById('simbolos');
+  grade.innerHTML = SIMBOLOS.map((s,i) => {
+    // ids únicos para os caminhos dos SVGs repetidos
+    return `<div class="simb">
+      <div class="grande">${mk(s,180,'q')}</div>
+      <div class="tamanhos">${mk(s,72,'c')}${mk(s,44,'q')}<span class="tab">${mk(s,16,'q')} aba</span></div>
+      <div class="txt"><b><span class="cod">${s.cod}</span>${s.nome}</b><p>${s.desc}</p></div>
+    </div>`;
+  }).join('');
+
+  const seletor = document.getElementById('seletor');
+  function aplicar(i){
+    const s = SIMBOLOS[i];
+    document.getElementById('p-avatar').innerHTML = mk(s,84,'c');
+    document.getElementById('p-destaques').innerHTML = ['Pilares','Trilhas','Diagnóstico','VIVER'].map(t => `<div><div class="bola">${t[0]}</div>${t}</div>`).join('');
+    document.getElementById('p-abas').innerHTML = ['Ação & Reação','Diagnóstico','Brandbook'].map(t => `<div class="aba">${mk(s,16,'q')} ${t}</div>`).join('');
+    [...seletor.children].forEach((b,j) => b.classList.toggle('ativo', j===i));
+  }
+  seletor.innerHTML = SIMBOLOS.map(s => `<button type="button">${s.cod} ${s.nome}</button>`).join('');
+  [...seletor.children].forEach((b,i) => b.addEventListener('click', () => aplicar(i)));
+  aplicar(0);
+</script>
+</body>
+</html>

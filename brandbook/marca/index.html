@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Kit da marca Ação &amp; Reação | Juliano Sant'Ana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="marca.css" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#FBF7EF;color:#17211A;font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.6;font-size:16px}
+    .wrap{max-width:1180px;margin:0 auto;padding:56px clamp(20px,4vw,40px)}
+    h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.02em}
+    h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.7rem;margin:56px 0 6px}
+    p.lead{max-width:46rem;color:rgba(23,33,26,.75);margin-top:12px}
+    .rot{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#80601C}
+    .amp{font-family:'Fraunces',serif;font-style:italic;color:#F26522}
+    .linha{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    @media (max-width:860px){.linha{grid-template-columns:1fr}}
+    .caixa{border-radius:18px;overflow:hidden;border:1px solid rgba(23,33,26,.1);background:#fff}
+    .caixa .palco{height:200px;display:flex;align-items:center;justify-content:center;gap:24px}
+    .caixa .legenda{padding:12px 16px;font-size:.88rem}
+    .caixa .legenda b{display:block}
+    pre{background:#0D1A12;color:#FBF5EA;border-radius:12px;padding:14px 16px;font-size:.74rem;line-height:1.5;overflow-x:auto;margin:0 16px 16px;white-space:pre-wrap;word-break:break-all}
+    .regras{margin-top:18px;display:grid;gap:10px;max-width:52rem}
+    .regras li{margin-left:18px}
+    .mock{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    @media (max-width:860px){.mock{grid-template-columns:1fr}}
+    .peca{aspect-ratio:4/5;border-radius:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8%}
+    .peca.story{aspect-ratio:9/16}
+    .peca .topo{position:absolute;top:4.6%;left:50%;transform:translateX(-50%)}
+    .peca .pe{position:absolute;bottom:4.6%;left:50%;transform:translateX(-50%);font-family:'Fraunces',serif;font-weight:600;font-size:.82rem;white-space:nowrap}
+    .peca .frase{font-family:'Fraunces',serif;font-weight:600;font-size:1.7rem;line-height:1;letter-spacing:-.02em}
+    .peca .frase i{color:#F26522}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="rot">Brandbook · kit da marca</p>
+  <h1>A marca Ação <span class="amp">&amp;</span> Reação pronta para usar</h1>
+  <p class="lead">Trechos prontos para as peças em HTML. Basta ligar o <code>marca.css</code> desta pasta, com a Fraunces carregada na página. O tamanho de cada símbolo vem do <code>font-size</code>: 1em é o lado do símbolo.</p>
+
+  <h2>Onde vai cada assinatura</h2>
+  <ul class="regras">
+    <li><b>Post e story:</b> o S9 solto (sem quadrado) no topo, centralizado, no lugar do antigo "A&amp;R" escrito. Tamanho de 64 px numa peça de 1080 px de largura (cerca de 6% da largura), a 50 px da borda de cima. O rodapé continua com "Juliano Sant'Ana" em Fraunces: a marca em cima e a pessoa embaixo.</li>
+    <li><b>Última lâmina do carrossel e capas:</b> o S11 solto no lugar do S9, com 120 px, porque ali a marca pode aparecer inteira.</li>
+    <li><b>Selo:</b> é opcional e no máximo um por peça. Ele carimba as peças especiais, como uma frase da filosofia ou um lançamento. Vai inclinado uns 12 graus num canto livre, com 180 a 220 px, sempre vazado. Quando o selo entra, o S9 do topo sai, para não repetir a marca.</li>
+    <li><b>Respiro:</b> em volta de qualquer versão, deixe livre pelo menos metade do tamanho do símbolo.</li>
+    <li><b>Sobre foto:</b> use a versão escura e ajuste <code>--ar-fundo</code> para a cor que domina atrás do símbolo. É ela que desenha a sombra que separa o A do R.</li>
+  </ul>
+
+  <h2>S9 · secundária</h2>
+  <p class="lead">Solto, para as peças. Com quadrado, para avatar e ícone.</p>
+  <div class="linha">
+    <div class="caixa">
+      <div class="palco" style="background:#0D1A12"><span class="ar-s9 escuro solto" style="font-size:96px"><span class="ar-r">R</span><span class="ar-a">A</span></span><span class="ar-s9 escuro" style="font-size:72px;box-shadow:0 0 0 1px rgba(251,245,234,.2)"><span class="ar-r">R</span><span class="ar-a">A</span></span></div>
+      <div class="legenda"><b>Fundo escuro · noite e floresta</b>A claro, R laranja. Na floresta, acrescente a classe <code>floresta</code>.</div>
+      <pre>&lt;span class="ar-s9 escuro solto" style="font-size:64px"&gt;&lt;span class="ar-r"&gt;R&lt;/span&gt;&lt;span class="ar-a"&gt;A&lt;/span&gt;&lt;/span&gt;</pre>
+    </div>
+    <div class="caixa">
+      <div class="palco" style="background:#F4ECDD"><span class="ar-s9 claro solto" style="font-size:96px"><span class="ar-r">R</span><span class="ar-a">A</span></span><span class="ar-s9" style="font-size:72px"><span class="ar-r">R</span><span class="ar-a">A</span></span></div>
+      <div class="legenda"><b>Fundo claro · areia e papel</b>A tinta, R laranja. No papel, acrescente a classe <code>papel</code>.</div>
+      <pre>&lt;span class="ar-s9 claro solto" style="font-size:64px"&gt;&lt;span class="ar-r"&gt;R&lt;/span&gt;&lt;span class="ar-a"&gt;A&lt;/span&gt;&lt;/span&gt;</pre>
+    </div>
+    <div class="caixa">
+      <div class="palco" style="background:#F26522"><span class="ar-s9 laranja solto" style="font-size:96px"><span class="ar-r">R</span><span class="ar-a">A</span></span><span class="ar-s9" style="font-size:72px"><span class="ar-r">R</span><span class="ar-a">A</span></span></div>
+      <div class="legenda"><b>Fundo laranja</b>A tinta, R claro. Sobre laranja, a cor de destaque vira claro.</div>
+      <pre>&lt;span class="ar-s9 laranja solto" style="font-size:64px"&gt;&lt;span class="ar-r"&gt;R&lt;/span&gt;&lt;span class="ar-a"&gt;A&lt;/span&gt;&lt;/span&gt;</pre>
+    </div>
+  </div>
+
+  <h2>S11 · principal</h2>
+  <div class="linha">
+    <div class="caixa">
+      <div class="palco" style="background:#0D1A12"><span class="ar-s11 escuro solto" style="font-size:120px"><span><span class="ar-l">AÇÃO <span class="ar-amp">&amp;</span></span><span class="ar-l">REAÇÃO</span></span></span><span class="ar-s11" style="font-size:72px;box-shadow:0 0 0 1px rgba(251,245,234,.2)"><span><span class="ar-l">AÇÃO <span class="ar-amp">&amp;</span></span><span class="ar-l">REAÇÃO</span></span></span></div>
+      <div class="legenda"><b>Fundo escuro</b>Claro com "&amp;" laranja.</div>
+      <pre>&lt;span class="ar-s11 escuro solto" style="font-size:120px"&gt;&lt;span&gt;&lt;span class="ar-l"&gt;AÇÃO &lt;span class="ar-amp"&gt;&amp;amp;&lt;/span&gt;&lt;/span&gt;&lt;span class="ar-l"&gt;REAÇÃO&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;</pre>
+    </div>
+    <div class="caixa">
+      <div class="palco" style="background:#F4ECDD"><span class="ar-s11 claro solto" style="font-size:120px"><span><span class="ar-l">AÇÃO <span class="ar-amp">&amp;</span></span><span class="ar-l">REAÇÃO</span></span></span></div>
+      <div class="legenda"><b>Fundo claro</b>Tinta com "&amp;" laranja.</div>
+      <pre>&lt;span class="ar-s11 claro solto" style="font-size:120px"&gt;&lt;span&gt;&lt;span class="ar-l"&gt;AÇÃO &lt;span class="ar-amp"&gt;&amp;amp;&lt;/span&gt;&lt;/span&gt;&lt;span class="ar-l"&gt;REAÇÃO&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;</pre>
+    </div>
+    <div class="caixa">
+      <div class="palco" style="background:#F26522"><span class="ar-s11 laranja solto" style="font-size:120px"><span><span class="ar-l">AÇÃO <span class="ar-amp">&amp;</span></span><span class="ar-l">REAÇÃO</span></span></span></div>
+      <div class="legenda"><b>Fundo laranja</b>Tinta com "&amp;" claro.</div>
+      <pre>&lt;span class="ar-s11 laranja solto" style="font-size:120px"&gt;&lt;span&gt;&lt;span class="ar-l"&gt;AÇÃO &lt;span class="ar-amp"&gt;&amp;amp;&lt;/span&gt;&lt;/span&gt;&lt;span class="ar-l"&gt;REAÇÃO&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;</pre>
+    </div>
+  </div>
+
+  <h2>Selo vazado</h2>
+  <p class="lead">Sem fundo e sem borda de fora. Colorido sobre escuro e foto. Em uma cor só sobre claro e laranja, com o R em contorno. Se houver mais de um selo na mesma página, troque o id <code>ar-anel</code> de cada um.</p>
+  <div class="linha" id="selos"></div>
+
+  <h2>Como fica na peça</h2>
+  <div class="mock">
+    <div class="peca" style="background:#0D1A12;color:#D9AE5B"><span class="topo ar-s9 escuro solto" style="font-size:34px"><span class="ar-r">R</span><span class="ar-a">A</span></span><p class="frase">pequena muda<br />o caminho inteiro.</p><span class="pe" style="color:#FBF5EA">Juliano Sant'Ana</span></div>
+    <div class="peca" style="background:#EFE4CF;color:#15301E"><span class="topo ar-s9 claro papel solto" style="font-size:34px"><span class="ar-r">R</span><span class="ar-a">A</span></span><p class="frase">aprende<br /><i>andando.</i></p><span class="pe">Juliano Sant'Ana</span></div>
+    <div class="peca" style="background:#F26522;color:#17211A"><span class="ar-selo laranja" style="font-size:96px;position:absolute;top:6%;right:6%;transform:rotate(-12deg)" data-selo="mono"></span><p class="frase">o caminho<br /><i style="color:#FBF5EA">ensina.</i></p><span class="pe">Juliano Sant'Ana</span></div>
+  </div>
+</div>
+
+<template id="selo-cor">
+<svg viewBox="0 0 100 100" aria-label="Selo Ação e Reação"><defs><clipPath id="ar-anel-c"><circle cx="50" cy="50" r="31"/></clipPath><path id="ar-anel" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><circle cx="50" cy="50" r="31.5" fill="none" stroke="currentColor" stroke-width=".7"/><text style="font-family:'Fraunces',Georgia,serif;font-weight:600" font-size="8.6" fill="currentColor" textLength="249" lengthAdjust="spacing"><textPath href="#ar-anel">AÇÃO &amp; REAÇÃO · TODA AÇÃO GERA UMA REAÇÃO ·</textPath></text><g clip-path="url(#ar-anel-c)"><text x="55" y="65" text-anchor="middle" style="font-family:'Fraunces',Georgia,serif;font-weight:600" font-size="36" fill="#F26522">R</text><text x="45" y="61" text-anchor="middle" style="font-family:'Fraunces',Georgia,serif;font-weight:600" font-size="36" fill="currentColor">A</text></g></svg>
+</template>
+<template id="selo-mono">
+<svg viewBox="0 0 100 100" aria-label="Selo Ação e Reação"><defs><clipPath id="ar-anel-c"><circle cx="50" cy="50" r="31"/></clipPath><path id="ar-anel" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><circle cx="50" cy="50" r="31.5" fill="none" stroke="currentColor" stroke-width=".7"/><text style="font-family:'Fraunces',Georgia,serif;font-weight:600" font-size="8.6" fill="currentColor" textLength="249" lengthAdjust="spacing"><textPath href="#ar-anel">AÇÃO &amp; REAÇÃO · TODA AÇÃO GERA UMA REAÇÃO ·</textPath></text><g clip-path="url(#ar-anel-c)"><text x="55" y="65" text-anchor="middle" style="font-family:'Fraunces',Georgia,serif;font-weight:600" font-size="36" fill="none" stroke="currentColor" stroke-width=".8">R</text><text x="45" y="61" text-anchor="middle" style="font-family:'Fraunces',Georgia,serif;font-weight:600" font-size="36" fill="currentColor">A</text></g></svg>
+</template>
+
+<script>
+  /* Os SVGs reais estão nos <template> acima e em selo-cor.svg e selo-uma-cor.svg; aqui só montamos a vitrine */
+  let n = 0;
+  function seloHTML(tipo){
+    const id = 's' + (n++);
+    return document.getElementById(tipo === 'mono' ? 'selo-mono' : 'selo-cor').innerHTML
+      .replaceAll('ar-anel-c', id + 'c').replaceAll('ar-anel', id);
+  }
+  const casos = [
+    {bg:'#0D1A12', cls:'', tipo:'cor', t:'Fundo escuro e foto', d:'Claro, com o R em laranja.', cod:'&lt;span class="ar-selo" style="font-size:200px"&gt;…selo-cor.svg…&lt;/span&gt;'},
+    {bg:'#F4ECDD', cls:'claro', tipo:'mono', t:'Fundo claro', d:'Uma cor, tinta. O R vira contorno.', cod:'&lt;span class="ar-selo claro" style="font-size:200px"&gt;…selo-uma-cor.svg…&lt;/span&gt;'},
+    {bg:'#F26522', cls:'laranja', tipo:'mono', t:'Fundo laranja', d:'Uma cor, tinta. O R vira contorno.', cod:'&lt;span class="ar-selo laranja" style="font-size:200px"&gt;…selo-uma-cor.svg…&lt;/span&gt;'},
+  ];
+  document.getElementById('selos').innerHTML = casos.map(c => `<div class="caixa"><div class="palco" style="background:${c.bg}"><span class="ar-selo ${c.cls}" style="font-size:150px">${seloHTML(c.tipo)}</span></div><div class="legenda"><b>${c.t}</b>${c.d}</div><pre>${c.cod}</pre></div>`).join('');
+  document.querySelectorAll('[data-selo]').forEach(el => el.innerHTML = seloHTML(el.dataset.selo));
+</script>
+</body>
+</html>

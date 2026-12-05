@@ -1,0 +1,38 @@
+/* Marca Ação & Reação · kit para peças em HTML
+   Precisa da Fraunces carregada na página:
+   https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap
+
+   O tamanho de tudo vem do font-size do elemento: 1em = lado do símbolo.
+   Classes internas com prefixo ar- (ar-a, ar-r, ar-l, ar-amp) para não colidir com a página.
+   Versões: .escuro (noite e floresta), .claro (areia e papel), .laranja (fundo laranja).
+   .solto = sem quadrado, direto sobre o fundo da peça. Sem .solto = dentro do quadrado (avatar, ícone). */
+
+.ar-s9,.ar-s11{
+  --ar-a:#FBF5EA; --ar-r:#F26522; --ar-amp:#F26522; --ar-fundo:#0D1A12;
+  display:inline-grid;place-items:center;width:1em;height:1em;position:relative;overflow:hidden;
+  background:var(--ar-fundo);border-radius:.22em;flex:none;vertical-align:middle;
+  font-family:'Fraunces',Georgia,serif;font-weight:600;font-style:normal;color:var(--ar-a);
+  font-variation-settings:normal;line-height:1;
+}
+.ar-s9.claro,.ar-s11.claro{--ar-a:#17211A;--ar-r:#F26522;--ar-amp:#F26522;--ar-fundo:#F4ECDD}
+.ar-s9.laranja,.ar-s11.laranja{--ar-a:#17211A;--ar-r:#FBF5EA;--ar-amp:#FBF5EA;--ar-fundo:#F26522}
+.ar-s9.floresta{--ar-fundo:#15301E}
+.ar-s9.papel{--ar-fundo:#EFE4CF}
+.ar-s9.solto,.ar-s11.solto{background:transparent;border-radius:0;overflow:visible}
+
+/* S9 · secundária: A na frente, R atrás, em eco */
+.ar-s9 .ar-a,.ar-s9 .ar-r{position:absolute;top:50%;font-size:.62em;line-height:1}
+.ar-s9 .ar-r{left:54%;transform:translate(-30%,-46%);color:var(--ar-r);opacity:.9}
+.ar-s9 .ar-a{left:46%;transform:translate(-70%,-54%);text-shadow:.03em .02em 0 var(--ar-fundo)}
+/* solto sobre foto: o contorno do A usa a cor que estiver atrás; ajuste --ar-fundo para a cor dominante */
+
+/* S11 · principal: o nome inteiro em duas linhas */
+.ar-s11>span{font-size:.205em;letter-spacing:-.03em;line-height:.9;text-align:left}
+.ar-s11 .ar-l{display:block;white-space:nowrap}
+.ar-s11 .ar-amp{font-style:italic;font-weight:500;color:var(--ar-amp)}
+
+/* Selo vazado: use inline o SVG de selo-cor.svg ou selo-uma-cor.svg; a cor do traço vem de currentColor */
+.ar-selo{display:inline-block;width:1em;height:1em;color:#FBF5EA;--ar-r:#F26522}
+.ar-selo svg{display:block;width:100%;height:100%;overflow:visible}
+.ar-selo.claro{color:#17211A;--ar-r:#17211A}
+.ar-selo.laranja{color:#17211A;--ar-r:#17211A}
