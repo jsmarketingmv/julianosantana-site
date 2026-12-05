@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/estudio", "destination": "https://estudio-juliano.vercel.app/estudio" },
+    { "source": "/estudio/:path*", "destination": "https://estudio-juliano.vercel.app/estudio/:path*" }
+  ]
+}
