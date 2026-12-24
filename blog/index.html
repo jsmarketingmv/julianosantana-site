@@ -10,93 +10,66 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.julianosantana.com.br/blog/" />
   <meta property="og:image" content="https://www.julianosantana.com.br/assets/og-juliano.jpg" />
-  <meta name="theme-color" content="#0D1A12" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1A12'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='22' fill='%23F26522'%3E%26amp;%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0b1416" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="/assets/home/icone.png" />
+  <link rel="apple-touch-icon" href="/assets/home/icone.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/home/dentro.css" />
   <link rel="stylesheet" href="/blog/blog.css" />
-  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="pula" href="#conteudo">Ir para o conteúdo</a>
+<div class="ceu" id="ceu" aria-hidden="true"><i class="on" style="--d:url(/assets/home/fotos/neve.jpg);--m:url(/assets/home/fotos/paine-m.jpg)"></i></div>
 
-  <header class="nav" id="nav">
-    <div class="wrap nav-in">
-      <a href="/" class="marca">Juliano Sant'Ana</a>
-      <ul class="nav-links">
-        <li class="so-largo"><a href="/#historia">Minha história</a></li>
-        <li class="so-largo"><a href="/#filosofia">A filosofia</a></li>
-        <li><a href="/#contato" class="btn btn-laranja">Conversar</a></li>
-      </ul>
+<header class="alto">
+  <a class="marca" href="/">Juliano Sant'Ana</a>
+  <nav aria-label="Principal"><a href="/#historia">História</a><a href="/#filosofia">Filosofia</a><a href="/#nasceu">O que nasceu</a><a class="fica" href="/#contato">Conversar</a></nav>
+</header>
+
+<main id="conteudo">
+  <section class="abre">
+    <p class="rot">Blog</p>
+    <h1>Pensamentos de quem caminha.</h1>
+    <p class="guia">O que eu aprendo no mercado, nas trilhas e na vida, escrito do jeito que eu falo. Sem fórmula pronta, com a verdade de quem vive o que ensina.</p>
+  </section>
+
+  <section class="corpo">
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por assunto">
+      <button class="filtro" type="button" data-cat="" aria-pressed="true">Todos</button>
     </div>
-  </header>
+    <div id="posts" aria-live="polite"><p class="estado">Carregando os textos...</p></div>
+  </section>
 
-  <main>
-    <section class="topo topo-blog">
-      <img src="/assets/site/caminhada.jpg" alt="" />
-      <div class="wrap topo-in">
-        <p class="rotulo">Blog</p>
-        <h1 class="display">Pensamentos de quem <span class="laranja">caminha.</span></h1>
-        <p class="lead">O que eu aprendo no mercado, nas trilhas e na vida, escrito do jeito que eu falo. Sem fórmula pronta, com a verdade de quem vive o que ensina.</p>
-      </div>
-    </section>
+  <section class="fecho">
+    <h2>Ler ajuda. Dar o próximo passo muda.</h2>
+    <p class="guia">Descubra em uns 5 minutos onde o seu caminho pede mais cuidado hoje. É gratuito e o resultado sai na hora.</p>
+    <div class="acoes"><a class="bt" href="/diagnostico/fast/">Fazer o meu diagnóstico</a><a class="ln" href="/#contato">Conversar comigo</a></div>
+  </section>
+</main>
 
-    <section style="padding:0 0 clamp(96px,12vw,140px)">
-      <div class="wrap">
-        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por assunto">
-          <button class="filtro" type="button" data-cat="" aria-pressed="true">Todos</button>
-        </div>
-        <div id="posts" aria-live="polite">
-          <p class="estado">Carregando os textos...</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="faixa">
-      <div class="wrap faixa-in">
-        <div>
-          <p class="rotulo">Comece por você</p>
-          <h2 class="display">Ler ajuda. Dar o próximo passo muda.</h2>
-          <p>O VIVER é o meu programa para quem quer colocar a filosofia Ação &amp; Reação no dia a dia, um passo de cada vez.</p>
-        </div>
-        <div class="acoes">
-          <a class="btn btn-escuro" href="https://viverinegociavel.com" target="_blank" rel="noopener">Conhecer o VIVER</a>
-          <a class="btn btn-linha-escura" href="/#contato">Conversar comigo</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap rodape">
-      <p>© <span id="ano">2026</span> Juliano Sant'Ana · Toda ação gera uma reação.</p>
-      <ul>
-        <li><a href="/">Início</a></li>
-        <li><a href="https://instagram.com/julianopsantana" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://www.linkedin.com/in/julianopsantana/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://viverinegociavel.com" target="_blank" rel="noopener">VIVER é inegociável</a></li>
-      </ul>
-    </div>
-  </footer>
+<footer class="pe">
+  <p><b>Juliano Sant'Ana</b>Toda ação gera uma reação.</p>
+  <nav aria-label="Rodapé"><a href="/">Início</a><a href="/blog/">Blog</a><a href="/diagnostico/fast/">Diagnóstico</a><a href="https://instagram.com/julianopsantana" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/julianopsantana/" target="_blank" rel="noopener">LinkedIn</a><a href="https://viverinegociavel.com" target="_blank" rel="noopener">VIVER</a></nav>
+</footer>
 
   <script src="/blog/blog.js"></script>
   <script>
   (function () {
     var B = window.Blog, caixa = document.getElementById('posts'), filtros = document.getElementById('filtros');
     var lista = [];
-    B.base();
 
     function desenhar(cat) {
       var ps = cat ? lista.filter(function (p) { return p.category === cat; }) : lista;
       if (!ps.length) { caixa.innerHTML = '<p class="estado">Nenhum texto por aqui ainda.</p>'; return; }
       var d = ps[0], resto = ps.slice(1);
       caixa.innerHTML =
-        '<a class="destaque surge" href="' + B.link(d) + '">' +
-          '<span class="foto">' + (d.image ? '<img src="' + B.esc(d.image) + '" alt="" />' : '') + '</span>' +
-          '<span>' + B.meta(d) + '<h2 class="display">' + B.esc(d.title) + '</h2><p>' + B.esc(d.summary) + '</p>' +
-          '<span class="link-seta">Ler o texto ' + B.SETA + '</span></span></a>' +
+        '<a class="destaque" href="' + B.link(d) + '">' + B.foto(d) +
+          '<span class="dizer">' + B.meta(d) + '<h2>' + B.esc(d.title) + '</h2><p>' + B.esc(d.summary) + '</p>' +
+          '<span class="ln">Ler o texto</span></span></a>' +
         (resto.length ? '<ul class="lista">' + resto.map(B.item).join('') + '</ul>' : '');
-      B.surgir(caixa);
     }
 
     B.todos().then(function (ps) {

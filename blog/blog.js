@@ -72,36 +72,21 @@
     });
   }
 
-  // navegação e entrada suave, iguais às da home
-  function base() {
-    var nav = document.getElementById('nav');
-    function rolou() { nav.classList.toggle('rolou', window.scrollY > 10); }
-    window.addEventListener('scroll', rolou, { passive: true }); rolou();
-    var ano = document.getElementById('ano'); if (ano) ano.textContent = new Date().getFullYear();
+  // as fotos do painel chegam grandes: usa a versão leve quando existe, senão a original
+  function foto(p) {
+    if (!p.image) return '';
+    var leve = String(p.image).replace(/^\/assets\/blog\/([^\/]+)\.\w+$/, '/assets/blog/leve/$1.jpg');
+    return '<span class="foto"><img src="' + esc(leve) + '" data-original="' + esc(p.image) + '" alt="" onerror="this.onerror=null;this.src=this.dataset.original" /></span>';
   }
-
-  var obs = null;
-  function surgir(raiz) {
-    var itens = (raiz || document).querySelectorAll('.surge:not(.visivel)');
-    var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!('IntersectionObserver' in window) || reduz) { itens.forEach(function (el) { el.classList.add('visivel'); }); return; }
-    if (!obs) obs = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); } });
-    }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
-    itens.forEach(function (el) { obs.observe(el); });
-  }
-
-  var SETA = '<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
   function link(p) { return '/blog/post.html?slug=' + encodeURIComponent(p.slug); }
   function meta(p) {
     return '<span class="meta">' + esc(p.category || 'Blog') + '<i>·</i>' + esc(data(p.date)) + '<i>·</i>' + p.minutos + ' min</span>';
   }
   function item(p) {
-    return '<li class="surge"><a href="' + link(p) + '">' +
-      '<span class="mini">' + (p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy" />' : '') + '</span>' +
-      '<span>' + meta(p) + '<h3>' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p></span>' + SETA + '</a></li>';
+    return '<li><a href="' + link(p) + '">' + (foto(p) || '<span></span>') +
+      '<span>' + meta(p) + '<h3>' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p></span></a></li>';
   }
 
-  window.Blog = { esc: esc, data: data, carregar: carregar, todos: todos, base: base, surgir: surgir, item: item, meta: meta, link: link, SETA: SETA };
+  window.Blog = { esc: esc, data: data, carregar: carregar, todos: todos, foto: foto, item: item, meta: meta, link: link };
 })();

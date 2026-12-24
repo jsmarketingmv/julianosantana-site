@@ -5,70 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog · Juliano Sant'Ana</title>
   <meta name="description" content="" id="meta-desc" />
-  <meta name="theme-color" content="#0D1A12" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1A12'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='22' fill='%23F26522'%3E%26amp;%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0b1416" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="/assets/home/icone.png" />
+  <link rel="apple-touch-icon" href="/assets/home/icone.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/home/dentro.css" />
   <link rel="stylesheet" href="/blog/blog.css" />
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="pula" href="#conteudo">Ir para o conteúdo</a>
+<div class="ceu" id="ceu" aria-hidden="true"><i class="on" style="--d:url(/assets/home/fotos/alpes.jpg);--m:url(/assets/home/fotos/alpes-m.jpg)"></i></div>
 
-  <header class="nav" id="nav">
-    <div class="wrap nav-in">
-      <a href="/" class="marca">Juliano Sant'Ana</a>
-      <ul class="nav-links">
-        <li class="so-largo"><a href="/blog/">Todos os textos</a></li>
-        <li><a href="/#contato" class="btn btn-laranja">Conversar</a></li>
-      </ul>
-    </div>
-  </header>
+<header class="alto">
+  <a class="marca" href="/">Juliano Sant'Ana</a>
+  <nav aria-label="Principal"><a href="/blog/">Todos os textos</a><a class="fica" href="/#contato">Conversar</a></nav>
+</header>
 
-  <main id="conteudo">
-    <section class="topo topo-post">
-      <div class="wrap topo-in"><p class="estado" style="color:var(--claro-2)">Carregando o texto...</p></div>
-    </section>
-  </main>
+<main id="conteudo">
+  <section class="topo-post so"><p class="estado">Carregando o texto...</p></section>
+</main>
 
-  <section class="faixa">
-    <div class="wrap faixa-in">
-      <div>
-        <p class="rotulo">Gostou da reflexão?</p>
-        <h2 class="display">Toda ação gera uma reação. Qual vai ser a sua?</h2>
-        <p>Se esse texto mexeu com alguma coisa aí dentro, me conta. Ou comece pelo VIVER, um passo de cada vez.</p>
-      </div>
-      <div class="acoes">
-        <a class="btn btn-escuro" href="/#contato">Conversar comigo</a>
-        <a class="btn btn-linha-escura" href="https://viverinegociavel.com" target="_blank" rel="noopener">Conhecer o VIVER</a>
-      </div>
-    </div>
-  </section>
+<section class="fecho" style="position:relative;z-index:2">
+  <h2>Toda ação gera uma reação. Qual vai ser a sua?</h2>
+  <p class="guia">Se esse texto mexeu com alguma coisa aí dentro, me conta. Ou comece pelo diagnóstico: uns 5 minutos, gratuito, com resultado na hora.</p>
+  <div class="acoes"><a class="bt" href="/diagnostico/fast/">Fazer o meu diagnóstico</a><a class="ln" href="/#contato">Conversar comigo</a></div>
+</section>
 
-  <footer>
-    <div class="wrap rodape">
-      <p>© <span id="ano">2026</span> Juliano Sant'Ana · Toda ação gera uma reação.</p>
-      <ul>
-        <li><a href="/">Início</a></li>
-        <li><a href="/blog/">Blog</a></li>
-        <li><a href="https://instagram.com/julianopsantana" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://www.linkedin.com/in/julianopsantana/" target="_blank" rel="noopener">LinkedIn</a></li>
-      </ul>
-    </div>
-  </footer>
+<footer class="pe">
+  <p><b>Juliano Sant'Ana</b>Toda ação gera uma reação.</p>
+  <nav aria-label="Rodapé"><a href="/">Início</a><a href="/blog/">Blog</a><a href="/diagnostico/fast/">Diagnóstico</a><a href="https://instagram.com/julianopsantana" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/julianopsantana/" target="_blank" rel="noopener">LinkedIn</a><a href="https://viverinegociavel.com" target="_blank" rel="noopener">VIVER</a></nav>
+</footer>
 
   <script src="/blog/blog.js"></script>
   <script>
   (function () {
     var B = window.Blog, main = document.getElementById('conteudo');
-    B.base();
-    var VOLTAR = '<a class="voltar" href="/blog/"><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Todos os textos</a>';
+    var VOLTAR = '<a class="ln" href="/blog/">Todos os textos</a>';
 
     function erro() {
-      main.innerHTML = '<section class="topo topo-post"><div class="wrap topo-in">' + VOLTAR +
-        '<h1 class="display">Esse texto saiu para <span class="laranja">caminhar.</span></h1>' +
-        '<p class="lead">Não encontrei o que você procurava. Que tal ver os outros textos?</p></div></section>';
+      main.innerHTML = '<section class="topo-post so"><div class="dizer">' + VOLTAR +
+        '<h1>Esse texto saiu para caminhar.</h1>' +
+        '<p class="guia">Não encontrei o que você procurava. Que tal ver os outros textos?</p></div></section>';
     }
 
     var slug = new URLSearchParams(location.search).get('slug');
@@ -79,26 +60,30 @@
       document.getElementById('meta-desc').content = p.summary || '';
       var corpo = window.marked ? marked.parse(p.body) : '<p>' + B.esc(p.body) + '</p>';
 
+      // cada texto ganha a sua montanha, sempre a mesma
+      var SERRAS = ['paine', 'alpes', 'camadas', 'cimas'], n = 0, i;
+      for (i = 0; i < p.slug.length; i++) n += p.slug.charCodeAt(i);
+      var ceu = document.querySelector('#ceu i'), s = SERRAS[n % SERRAS.length];
+      ceu.style.setProperty('--d', 'url(/assets/home/fotos/' + s + '.jpg)');
+      ceu.style.setProperty('--m', 'url(/assets/home/fotos/' + s + '-m.jpg)');
+
+      // o resumo só aparece quando não repete a primeira frase do texto
+      var repete = p.summary && p.body.indexOf(p.summary.slice(0, 50)) === 0;
+
       main.innerHTML =
-        '<section class="topo topo-post">' +
-          (p.image ? '<img src="' + B.esc(p.image) + '" alt="" />' : '') +
-          '<div class="wrap topo-in">' + VOLTAR + B.meta(p) +
-            '<h1 class="display">' + B.esc(p.title) + '</h1>' +
-            (p.summary ? '<p class="lead">' + B.esc(p.summary) + '</p>' : '') +
-          '</div></section>' +
-        '<article class="artigo"><div class="wrap">' +
+        '<section class="topo-post' + (p.image ? '' : ' so') + '"><div class="dizer">' + VOLTAR + B.meta(p) +
+            '<h1>' + B.esc(p.title) + '</h1>' +
+            (p.summary && !repete ? '<p class="guia">' + B.esc(p.summary) + '</p>' : '') +
+          '</div>' + B.foto(p) + '</section>' +
+        '<article class="artigo">' +
           '<div class="texto">' + corpo + '</div>' +
           '<div class="autor">' +
             '<img src="/assets/juliano-retrato.jpg" alt="Juliano Sant\'Ana" loading="lazy" />' +
             '<div><strong>Juliano Sant\'Ana</strong>' +
-            '<p>Criador da filosofia Ação <span class="amp">&amp;</span> Reação. 25 anos de comunicação, 37 países e muitos quilômetros de trilha.</p>' +
-            '<a class="link-seta" href="/#historia">Conhecer a minha história ' + B.SETA + '</a></div>' +
-          '</div>' +
-        '</div></article>' +
-        '<section class="continue" id="continue" hidden><div class="wrap">' +
-          '<p class="rotulo">Continue lendo</p><h2 class="display">Outros passos do caminho.</h2>' +
-          '<ul class="lista" id="outros"></ul></div></section>';
-      B.surgir(main);
+            '<p>Criador da filosofia Ação &amp; Reação. 25 anos de comunicação, 37 países e muitos quilômetros de trilha.</p>' +
+            '<a class="ln" href="/#historia">Conhecer a minha história</a></div>' +
+          '</div></article>' +
+        '<section class="continue" id="continue" hidden><h2>Outros passos do caminho.</h2><ul class="lista" id="outros"></ul></section>';
 
       // "continue lendo": até dois outros textos
       B.todos().then(function (ps) {
@@ -106,7 +91,6 @@
         if (!outros.length) return;
         document.getElementById('outros').innerHTML = outros.map(B.item).join('');
         document.getElementById('continue').hidden = false;
-        B.surgir(main);
       });
     }).catch(erro);
   })();

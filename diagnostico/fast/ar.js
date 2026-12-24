@@ -42,12 +42,45 @@
 
   var el = function(id){return document.getElementById(id);};
 
+  // a paisagem acompanha a caminhada: um lugar para cada etapa, do amanhecer às estrelas
+  var CEU = {"step-intro":"sol", "step-id":"sol", "step-laudo":"alpes"};
+  var CEU_PILAR = ["alpes","vale","paine","camadas","cimas","estrelas"];
+  function ceu(nome){
+    var c = el("ceu"), i = c.querySelector('[data-ceu="'+nome+'"]');
+    if(!i){
+      i = document.createElement("i"); i.setAttribute("data-ceu", nome);
+      i.style.setProperty("--d", "url(/assets/home/fotos/"+nome+".jpg)");
+      i.style.setProperty("--m", "url(/assets/home/fotos/"+nome+"-m.jpg)");
+      c.appendChild(i); void i.offsetWidth;
+    }
+    c.querySelectorAll("i").forEach(function(x){x.classList.toggle("on", x===i);});
+  }
+  function topo(){
+    window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  }
+
+  // as seis notas desenham a montanha da pessoa, igual à amostra da home
+  function serra(){
+    var notas = PILARES.map(function(_,i){return pilarScore(i);}), g = document.querySelector("#serra g"), N = 13, h = "";
+    function alt(x){
+      var m = 0;
+      notas.forEach(function(v,i){ m = Math.max(m, (14+v*16.5)*Math.max(0, 1-Math.abs(x-60-i*96)/(62+(i*37%26)))); });
+      return m + 5*Math.sin(x*.11) + 4*Math.sin(x*.23+1) + 2.4*Math.sin(x*.61);
+    }
+    for(var k=0;k<N;k++){
+      var d = "";
+      for(var x=0;x<=600;x+=6) d += (d?"L":"M")+x+" "+(200-alt(x+k*2.2)*(1-k*.055)+k*2.3).toFixed(1);
+      h += '<path d="'+d+'" style="opacity:'+(k ? .5*(1-k/N) : 1)+'"/>';
+    }
+    g.innerHTML = h;
+  }
+
   function show(id){
     document.querySelectorAll(".step").forEach(function(s){s.hidden=true;});
     var s = el(id); s.hidden=false;
     s.classList.remove("step");void s.offsetWidth;s.classList.add("step");
-    document.body.classList.toggle("na-abertura", id==="step-intro");
-    window.scrollTo({top:0,behavior:"smooth"});
+    if(id!=="step-quiz") ceu(CEU[id]);
+    topo();
   }
 
   function band(s){
@@ -78,6 +111,7 @@
 
   function renderPilar(i){
     var p = PILARES[i];
+    ceu(CEU_PILAR[i]);
     el("pilar-idx").textContent = i+1;
     el("progress-fill").style.width = (i/6*100)+"%";
     var ladoTxt = p.side==="acao" ? "Ação · o que você provoca" : "Reação · o que o mundo devolve";
@@ -87,13 +121,13 @@
         '<div class="ic"><svg viewBox="0 0 24 24"><use href="#'+p.icon+'"></use></svg></div>'+
         '<div><span class="num">0'+(i+1)+'</span><h3>'+p.name+'</h3><p>'+p.explain+'</p></div>'+
       '</div>'+
-      '<p class="grupo">Sobre o seu jeito de caminhar</p>';
+      '<div class="vidro"><p class="grupo">Sobre o seu jeito de caminhar</p>';
 
     p.qs.forEach(function(q,qi){
       html += '<div class="q '+p.side+'" data-q="'+qi+'"><p>'+q+'</p>'+escala(answers[i][qi], q)+'</div>';
     });
     html += '<p class="grupo ia">Sobre a IA no seu caminho</p>'+
-      '<div class="q '+p.side+'" data-q="ia"><p>'+p.iaQ+'</p>'+escala(iaAnswers[i], p.iaQ)+'</div>';
+      '<div class="q '+p.side+'" data-q="ia"><p>'+p.iaQ+'</p>'+escala(iaAnswers[i], p.iaQ)+'</div></div>';
 
     el("quiz-body").innerHTML = html;
 
@@ -204,6 +238,7 @@
 
     el("rota-sent").textContent = "Uma cópia do seu resultado está indo para "+lead.email+".";
 
+    serra();
     show("step-laudo");
     el("progress-fill").style.width="100%";
     requestAnimationFrame(function(){requestAnimationFrame(function(){
@@ -252,11 +287,11 @@
     });
     el("next-btn").addEventListener("click",function(){
       if(current===5){computeLaudo();return;}
-      current++;renderPilar(current);window.scrollTo({top:0,behavior:"smooth"});
+      current++;renderPilar(current);topo();
     });
     el("back-btn").addEventListener("click",function(){
       if(current===0){show("step-id");return;}
-      current--;renderPilar(current);window.scrollTo({top:0,behavior:"smooth"});
+      current--;renderPilar(current);topo();
     });
     el("group-btn").addEventListener("click",function(e){
       e.preventDefault();
