@@ -87,3 +87,14 @@ Pendências desta rodada:
 - Pendente: o e-mail do laudo (api/diagnostico.js) ainda tem os textos antigos e não convida para a mentoria.
 - Fim do laudo: além da mentoria, banner leve do VIVER ("A caminhada é sua.", botão "Começar minha caminhada" para viverinegociavel.com), com o pilar mais frágil citado no texto.
 - Home: diagnóstico virou faixa inteira (sem caixa) e a analogia da caminhada ganhou faixa verde própria. Foto do diagnóstico reenquadrada (rosto inteiro).
+
+## 24/12/2026: home "montanha" (aprovada e publicada com o sim do Juliano)
+
+A home foi refeita no nível da landing do VIVER: montanha em tela cheia, luz do amanhecer à noite, símbolo A&R vivo e o eco da filosofia.
+
+- `index.html` tem só a estrutura. O resto fica em `assets/home/` (`estilo.css`, `cena.js`, `marca.js`, `pagina.js`, `fotos/`).
+- Ação principal: "Fazer o meu diagnóstico" (`/diagnostico/fast/`), que leva à mentoria em `/?assunto=mentoria#contato`, com o formulário preenchido.
+- Formulário: Formspree `mrejdrqv`, com os mesmos campos de antes (nome, email, servico, contexto).
+- Os endereços antigos (`#sobre`, `#ecossistema`, `#cryia`, `#comece`) levam às seções novas.
+- Protótipo de origem: `~/dev/juliano-landing`.
+- Pendente: "Quem sou" na voz do Juliano; blog e diagnóstico no mesmo visual.
