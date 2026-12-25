@@ -51,4 +51,4 @@ Metas são importantes. Mas o que você faz entre hoje e a meta é o que realmen
 
 Se você quer trabalhar isso de forma estruturada, o **Mapa da Verdade** começa exatamente aqui: com a verdade sobre onde você está e o que está (ou não está) fazendo para chegar onde quer.
 
-[Quero um diagnóstico](/index.html#contato)
+[Quero um diagnóstico](/diagnostico/fast/)

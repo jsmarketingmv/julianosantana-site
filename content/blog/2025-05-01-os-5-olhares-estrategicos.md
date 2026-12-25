@@ -47,4 +47,4 @@ O posicionamento não é slogan. É a soma de todas as escolhas que você faz so
 
 Se você quer aplicar esses 5 olhares no seu negócio, o **Mapa da Verdade** é o ponto de partida. É um diagnóstico direto, sem rodeios, e com um caminho claro para onde ir.
 
-[Quero um diagnóstico](/index.html#contato)
+[Quero um diagnóstico](/diagnostico/fast/)

@@ -50,4 +50,4 @@ Roteiros vivem. Não são documentos. São processos.
 
 Se o seu destino, produto ou operação turística precisa de um olhar honesto sobre o que está funcionando e o que precisa mudar, o **Mapa da Verdade** é o ponto de partida. Diagnóstico direto, sem enrolação, com rota clara para onde ir.
 
-[Quero um diagnóstico](/turismo/#contato)
+[Quero um diagnóstico](/diagnostico/fast/)
