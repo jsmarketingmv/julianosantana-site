@@ -4,22 +4,46 @@
   const mq = matchMedia('(prefers-reduced-motion: reduce)'), calmo = () => mq.matches || html.hasAttribute('data-calma');
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
-  // ---------- a filosofia: a ação corre pela crista e volta como reação ----------
-  const PARES = [
-    ['Verdade', 'Olhar a realidade como ela é, mesmo quando dói.', 'Empatia', 'Quem se sente entendido se aproxima.', 'M0 78 L38 66 60 70 98 38 118 47 152 12 176 34 196 26 232 58 262 48 300 70 340 62 400 80'],
-    ['Atitude', 'Ação imperfeita vale mais que inércia elegante.', 'Confiança', 'Não se promete. Se constrói, entrega por entrega.', 'M0 80 L52 60 84 66 126 44 150 52 206 8 230 30 254 24 292 60 322 52 360 74 400 78'],
-    ['Resiliência', 'Caminho longo se faz com passos constantes.', 'Fidelidade', 'Quem é bem cuidado volta, e traz alguém junto.', 'M0 76 L30 70 72 48 96 56 134 30 158 40 190 28 222 44 262 14 290 38 318 32 352 64 400 80'],
-  ];
-  $('#pares').innerHTML = PARES.map(([a, b, c, d, p]) => `<button class="par"><span class="acao"><b>${a}</b><span>${b}</span></span><span class="crista"><em>gera</em><svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="${p}"/><path class="vai" pathLength="100" d="${p}"/><path class="volta" pathLength="100" d="${p}"/></svg></span><span class="reacao"><b>${c}</b><span>${d}</span></span></button>`).join('');
-  const eco = b => {
-    if (calmo()) return; b.getAnimations({ subtree: true }).forEach(a => a instanceof CSSTransition || a.cancel());
-    const o = { duration: 1100, easing: 'cubic-bezier(.45,.05,.4,1)', fill: 'backwards' };
-    $('.vai', b).animate([{ strokeDashoffset: 22, opacity: 1 }, { strokeDashoffset: -100, opacity: 1 }], o);
-    $('.reacao', b).animate([{ opacity: 1 }, { opacity: .3, offset: .12 }, { opacity: .3, offset: .8 }, { opacity: 1 }], { duration: 1500 });
-    $('.volta', b).animate([{ strokeDashoffset: -100, opacity: 1 }, { strokeDashoffset: 22, opacity: 1 }], { ...o, duration: 1500, delay: 1200 });
+  // ---------- a filosofia: três ações erguem uma montanha só, e só o conjunto gera as três reações ----------
+  const ACOES = [['Verdade', 'Olhar a realidade como ela é, mesmo quando dói.'], ['Atitude', 'Ação imperfeita vale mais que inércia elegante.'], ['Resiliência', 'Caminho longo se faz com passos constantes.']];
+  const REACOES = [['Empatia', 'Quem se sente entendido se aproxima.'], ['Confiança', 'Não se promete. Se constrói, entrega por entrega.'], ['Fidelidade', 'Quem é bem cuidado volta, e traz alguém junto.']];
+  // O que volta em cada combinação, na ordem Verdade, Atitude, Resiliência.
+  // A primeira resposta de cada lista é a escolha do Juliano e aparece primeiro; as outras se revezam, em ordem sorteada.
+  const VOLTA = {
+    111: [['As três reações juntas', 'É o conjunto da ação que gera o conjunto da reação.']],
+    100: [['Uma intenção', 'Ver a realidade é só o começo.'], ['Uma aproximação', 'A pessoa se sente compreendida, mas nada acontece depois.'], ['Uma boa conversa', 'Teve verdade, faltou o passo seguinte.']],
+    110: [['Encanto', 'Conquista hoje, mas não sustenta amanhã.'], ['Precipitação', 'A empatia nasce, mas a ansiedade e o impulso atropelam a confiança.'], ['Um bom começo', 'Aproxima rápido e, sem constância, esfria rápido.']],
+    101: [['Espera', 'Existe empatia, mas quem só espera não entrega. E sem entrega não há confiança.'], ['Companhia', 'Compreende e fica por perto, mas nada muda.'], ['Promessa', 'A intenção é boa, e o passo não vem.']],
+    '010': [['Uma percepção', 'Chama a atenção, mas ainda não cria vínculo.'], ['Barulho', 'Todo mundo vê, ninguém se aproxima.'], ['Impulso', 'Muito movimento, pouca direção.']],
+    '001': [['Resistência', 'Fica de pé, mas não sai do lugar.'], ['Cansaço', 'Aguentar por aguentar só desgasta.'], ['Rotina', 'Repete todo dia, sem saber por quê.']],
+    '011': [['Pressão', 'Muita entrega, pouca escuta.'], ['Insistência', 'Força e constância, sem ouvir o outro lado.'], ['Teimosia', 'Segue firme, talvez na direção errada.']],
+    '000': [['Distância', 'Quem não planta não encontra nada na volta.'], ['Silêncio', 'Sem ação, não há o que voltar.'], ['Acaso', 'Sem escolher o que plantar, resta esperar a sorte.']],
   };
-  $('#pares').addEventListener('click', e => { const b = e.target.closest('.par'); if (b) eco(b); });
-  const viuPares = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { viuPares.unobserve(e.target); setTimeout(eco, 350, e.target); } }), { threshold: .8 }); $$('.par').forEach(b => viuPares.observe(b));
+  const vistas = {}; Object.values(VOLTA).forEach(l => { if (l.length > 2 && Math.random() < .5) [l[1], l[2]] = [l[2], l[1]]; });
+  // a Empatia nasce com a Verdade; Confiança e Fidelidade, só com as três ações juntas
+  const acende = ([v, a, r]) => [v, v && a && r, v && a && r];
+  const conj = $('#conjunto'), CUME = [[118, 150], [300, 196], [486, 166]], NL = 11; let ligadas = [1, 1, 1], alt3 = [0, 0, 0], quadroSerra = 0, vez = 0, prazos = [];
+  conj.innerHTML = `<ul class="acoes3">${ACOES.map(([n, f], i) => `<li><button aria-pressed="true" data-i="${i}"><b>${n}</b><span>${f}</span></button></li>`).join('')}</ul>
+    <div class="monte"><svg viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true"><g>${Array.from({ length: NL }, (_, k) => `<path style="opacity:${k ? .42 * (1 - k / NL) : .9}"/>`).join('')}</g><path class="vai" pathLength="100"/><path class="volta" pathLength="100"/></svg><em>gera</em></div>
+    <ul class="reacoes3">${REACOES.map(([n, f]) => `<li><b>${n}</b><span>${f}</span></li>`).join('')}</ul>
+    <p class="retorno" aria-live="polite"><b></b><span></span></p>`;
+  const linhas3 = $$('.monte g path', conj), vai = $('.vai', conj), volta = $('.volta', conj), retorno = $('.retorno', conj);
+  const relevo = x => { let h = 0; CUME.forEach(([c, a], i) => { h = Math.max(h, (16 + (a - 16) * alt3[i]) * Math.max(0, 1 - Math.abs(x - c) / (118 + i * 9))); }); return h + (5 * Math.sin(x * .11) + 4 * Math.sin(x * .23 + 1) + 2.6 * Math.sin(x * .61)) * Math.min(1, x / 40, (600 - x) / 40); };
+  const desenha = () => linhas3.forEach((l, k) => { let d = ''; for (let x = 0; x <= 600; x += 5) d += `${d ? 'L' : 'M'}${x} ${(212 - relevo(x) * (1 - k * .07) + k * 2.4).toFixed(1)}`; l.setAttribute('d', d); if (!k) { vai.setAttribute('d', d); volta.setAttribute('d', d); } });
+  const ergue = alvo => { cancelAnimationFrame(quadroSerra); const de = [...alt3], t0 = performance.now(); if (calmo()) { alt3 = [...alvo]; return desenha(); } const passo = t => { const u = Math.min(1, Math.max(0, (t - t0) / 700)), s = 1 - (1 - u) ** 3; alt3 = de.map((v, i) => v + (alvo[i] - v) * s); desenha(); if (u < 1) quadroSerra = requestAnimationFrame(passo); }; quadroSerra = requestAnimationFrame(passo); };
+  const mostra = quais => $$('.reacoes3 li', conj).forEach((l, i) => l.classList.toggle('acesa', !!quais[i]));
+  const responde = () => { const k = ligadas.join(''), n = vistas[k] = (vistas[k] ?? -1) + 1, [b, s] = VOLTA[k][n % VOLTA[k].length]; $('b', retorno).textContent = b; $('span', retorno).textContent = s; conj.toggleAttribute('data-inteiro', k === '111'); mostra(acende(ligadas)); retorno.classList.remove('espera'); };
+  const ecoa = () => {
+    prazos.forEach(clearTimeout); prazos = []; const eu = ++vez; [vai, volta].forEach(p => p.getAnimations().forEach(a => a.cancel())); if (calmo()) return responde();
+    conj.removeAttribute('data-inteiro'); mostra([]); retorno.classList.add('espera'); const inteiro = ligadas.every(Boolean), o = { duration: 1000, easing: 'cubic-bezier(.45,.05,.4,1)' }, depois = (f, ms) => prazos.push(setTimeout(() => { if (eu === vez) f(); }, ms));
+    if (!ligadas.some(Boolean)) return depois(responde, 500);
+    depois(() => vai.animate([{ strokeDashoffset: 22, opacity: 1 }, { strokeDashoffset: -100, opacity: 1 }], o), 450);
+    volta.style.stroke = ligadas[0] ? '' : 'rgba(251,245,234,.5)'; depois(() => volta.animate(inteiro ? [{ strokeDashoffset: -100, opacity: 1 }, { strokeDashoffset: 22, opacity: 1 }] : [{ strokeDashoffset: -100, opacity: .9 }, { strokeDashoffset: -50, opacity: 0 }], { ...o, duration: 1300 }), 1450); depois(responde, 1750);
+  };
+  conj.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; ligadas[i] ^= 1; b.setAttribute('aria-pressed', !!ligadas[i]); ergue(ligadas); ecoa(); });
+  // na chegada, um pico de cada vez, e então a resposta
+  desenha(); responde(); if (calmo()) ergue([1, 1, 1]);
+  const viuMonte = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; viuMonte.disconnect(); if (calmo() || vez) return ergue(ligadas); const eu = vez; conj.removeAttribute('data-inteiro'); mostra([]); retorno.classList.add('espera'); [[1, 0, 0], [1, 1, 0], [1, 1, 1]].forEach((a, i) => setTimeout(() => { if (vez === eu) ergue(a); }, 250 + i * 520)); setTimeout(() => { if (vez === eu) ecoa(); }, 1900); }, { threshold: .55 }); viuMonte.observe($('.monte', conj));
 
   // ---------- a amostra do diagnóstico: seis pilares desenham uma serra ----------
   const PIL = [['Verdade', 'Olho para as coisas como elas são'], ['Atitude', 'Começo, mesmo sem tudo pronto'], ['Resiliência', 'Sigo quando a trilha aperta'], ['Empatia', 'As pessoas se abrem comigo'], ['Confiança', 'Quem está perto conta comigo'], ['Fidelidade', 'Quem caminha comigo volta']];
