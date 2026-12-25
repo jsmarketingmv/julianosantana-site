@@ -100,3 +100,4 @@ A home foi refeita no nível da landing do VIVER: montanha em tela cheia, luz do
 - Blog e diagnóstico rápido no mesmo visual: base em `assets/home/dentro.css`, mais `blog/blog.css` e `diagnostico/fast/estilo.css`. Perguntas, contas e envio do diagnóstico não mudaram.
 - Fotos do blog: a versão leve fica em `assets/blog/leve/` (mesmo nome, `.jpg`, 1400 px). Sem ela, a página usa a original do painel.
 - Pendente: "Quem sou" na voz do Juliano. `/diagnostico/`, `/diagnostico/agendar/` e `/diagnostico/pontozero/` seguem no visual antigo.
+- 25/12/2026: o Juliano achou estranho o símbolo em traços no meio da abertura. Escolheu o S9 inteiro ao lado do nome, no topo. A parte viva virou a luz que corre pela crista da foto (`marca.js`): branca na ida, laranja na volta. Se a foto da abertura mudar, é preciso traçar a crista de novo.

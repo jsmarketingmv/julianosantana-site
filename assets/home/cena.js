@@ -108,6 +108,12 @@ window.Cena = (() => {
       Object.assign(Z, { cor: mix(A.cor, B.cor), nc: mix(A.nc, B.nc), ex: mix(A.ex, B.ex) * peq * jeito.ex, neb: Math.min(1, mix(A.neb, B.neb) * jeito.neb), raio: mix(A.raio, B.raio) * (jeito.chuva ? .3 : 1), chuva: jeito.chuva });
       document.documentElement.dataset.luz = ultLuz; if (!gl && atual) plano.style.filter = LUZ[ultLuz].css;
     },
+    // onde um ponto da foto (0 a 1) aparece na tela agora, com o mesmo enquadramento do shader
+    onde(foto) {
+      const pe = innerWidth / innerHeight < .85; if (!atual.endsWith(`/${foto}${pe ? '-m' : ''}.jpg`) || (gl && S.m < 1)) return null;
+      const w = plano.clientWidth, h = plano.clientHeight, r = gl ? prop[1] : pe ? .6 : 1.6, q = gl ? W / H : w / h, p = passo[1], z = gl ? .935 + (.83 - .935) * p : 1, sx = (q > r ? 1 : q / r) * z, sy = (q > r ? r / q : 1) * z, dx = gl ? S.mao[0] * .011 : 0, dy = gl ? S.mao[1] * .011 + (p - .5) * .046 : 0;
+      return { pe, ponto: (x, y) => [((x - .5 - dx) / sx + .5) * w, ((y - .5 - dy) / sy + .5) * h] };
+    },
     entra(p) { passoZ = p; if (calmo.matches) liga(); },
     async foto(foto, { chuva = 0, neb = 1, ex = 1, lado = -1, sol = [.62, .12], aberta = false } = {}) {
       jeito = { chuva, neb, ex }; Z.lado = innerWidth < 860 ? (aberta ? 2 : 0) : lado; Z.sol = sol; const src = arq(foto), eu = ++fila;
