@@ -1,6 +1,34 @@
 {
+  "redirects": [
+    {
+      "source": "/diagnostico",
+      "destination": "/mentoria/",
+      "permanent": false
+    },
+    {
+      "source": "/diagnostico/",
+      "destination": "/mentoria/",
+      "permanent": false
+    },
+    {
+      "source": "/diagnostico/agendar",
+      "destination": "/mentoria/",
+      "permanent": false
+    },
+    {
+      "source": "/diagnostico/agendar/",
+      "destination": "/mentoria/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/estudio", "destination": "https://estudio-juliano.vercel.app/estudio" },
-    { "source": "/estudio/:path*", "destination": "https://estudio-juliano.vercel.app/estudio/:path*" }
+    {
+      "source": "/estudio",
+      "destination": "https://estudio-juliano.vercel.app/estudio"
+    },
+    {
+      "source": "/estudio/:path*",
+      "destination": "https://estudio-juliano.vercel.app/estudio/:path*"
+    }
   ]
 }
