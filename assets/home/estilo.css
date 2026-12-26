@@ -107,3 +107,7 @@ footer{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-cont
 .canais small b{display:block;font-weight:600;color:var(--brasa)}
 #solucoes b{display:flex;align-items:center;gap:12px}#solucoes b img{flex:none;width:28px;height:28px;border-radius:7px}
 @media(min-width:861px){#solucoes li{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 14em}#solucoes .bt2{white-space:nowrap}}
+@media(max-width:860px){#turismo{padding-top:62svh}#turismo .vem{padding:24px 20px;margin-inline:-6px;border-radius:22px;background:rgba(11,20,22,.86)}}
+@media(max-width:860px){#estrada{padding-top:62svh}.numeros{padding:4px 20px 8px;margin-inline:-6px;border-radius:22px;background:rgba(11,20,22,.86)}.numeros div:nth-child(-n+2){border-top:0}}
+#convite h2{font-size:clamp(40px,4.7vw,76px);max-width:11.5em}#convite .guia{font-size:clamp(19px,1.6vw,24px);max-width:30em}
+@media(max-width:860px){#convite{padding-top:80svh;padding-bottom:40px}#convite .vem{padding:24px 20px;margin-inline:-6px;border-radius:22px;background:rgba(11,20,22,.86)}#convite .s9{--s9:74px}#convite h2{font-size:clamp(34px,10vw,56px)}#convite .bt{padding-inline:14px}}
