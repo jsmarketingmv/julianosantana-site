@@ -91,13 +91,13 @@
 
   // ---------- a rolagem é a caminhada ----------
   const cenas = $$('[data-foto]'), num = (d, p) => d === undefined ? p : +d; let ultima = '', marcado = 0;
-  const cenaDe = el => ({ foto: el.dataset.foto, aberta: el.classList.contains('aberta'), lado: num(el.dataset.lado, -1), neb: num(el.dataset.neb, 1), ex: num(el.dataset.ex, 1), sol: (el.dataset.sol ?? '.6,.1').split(',').map(Number) });
+  const cenaDe = el => ({ foto: el.dataset.foto, aberta: el.classList.contains('aberta'), azul: 'azul' in el.dataset, lado: num(el.dataset.lado, -1), neb: num(el.dataset.neb, 1), ex: num(el.dataset.ex, 1), sol: (el.dataset.sol ?? '.6,.1').split(',').map(Number) });
   const olha = () => {
     marcado = 0; const H = innerHeight, m = H / 2, R = cenas.map(c => c.getBoundingClientRect()), centro = R.map(r => r.top + r.height / 2);
     let i = 0; R.forEach((r, k) => { if (r.top <= m) i = k; }); const r = R[i], c = cenaDe(cenas[i]); let v = +cenas[0].dataset.luz;
     cenas.forEach((s, k) => { const a = +s.dataset.luz; if (centro[k] <= m) { const b = cenas[k + 1]; v = b ? a + (+b.dataset.luz - a) * Math.min(1, (m - centro[k]) / (centro[k + 1] - centro[k])) : a; } });
     if (c.foto !== ultima) { ultima = c.foto; Cena.foto(c.foto, c); const s = cenas[i + 1]; if (s) Cena.adianta(s.dataset.foto); }
-    Cena.luz(v); Cena.entra(Math.max(0, Math.min(1, (m - r.top) / r.height)));
+    Cena.luz(v); Cena.entra('inteira' in cenas[i].dataset ? 0 : Math.max(0, Math.min(1, (m - r.top) / r.height)));
     const bot = $$('main .bt').some(b => { const q = b.getBoundingClientRect(); return q.width && q.bottom > 0 && q.top < H; }), fim = $('#convite').getBoundingClientRect().top < H * .75;
     $('#siga').classList.toggle('on', $('#quem').getBoundingClientRect().bottom < H * .35 && !fim && !bot && !cenas[i].hasAttribute('data-quieto'));
   };

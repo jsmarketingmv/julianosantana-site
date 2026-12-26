@@ -41,7 +41,7 @@
   var el = function(id){return document.getElementById(id);};
 
   // a paisagem acompanha a caminhada: um lugar para cada etapa, do amanhecer às estrelas
-  var CEU = {"step-intro":"sol", "step-id":"sol", "step-laudo":"alpes"};
+  var CEU = {"step-intro":"gelo", "step-id":"gelo", "step-laudo":"alpes"};
   var CEU_PILAR = ["alpes","vale","paine","camadas","cimas","estrelas"];
   function ceu(nome){
     var c = el("ceu"), i = c.querySelector('[data-ceu="'+nome+'"]');
