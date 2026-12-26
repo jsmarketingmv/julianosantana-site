@@ -58,15 +58,18 @@
     P.forEach((v, i) => $('#p' + i).style.setProperty('--v', v * 10 + '%'));
     const m = Math.min(...P), M = Math.max(...P), b = PIL.filter((_, i) => P[i] === m).map(p => p[0]), a = PIL.filter((_, i) => P[i] === M).map(p => p[0]);
     const t = m === M ? 'Uma serra toda na mesma altura. Se tivesse que escolher uma para cuidar primeiro, qual seria?' : b.length > 2 ? `Você já pisa firme em ${junta(a)}. Dá para começar por aí.` : `${junta(b)} ${b.length > 1 ? 'parecem pedir' : 'parece pedir'} um pouco mais de cuidado hoje.`;
-    if ($('#leitura').textContent !== t) $('#leitura').textContent = mexeu ? t : 'Que montanha é a sua?';
+    if ($('#leitura').textContent !== t) $('#leitura').textContent = mexeu ? t : 'Que montanha é a sua hoje? Arraste as barrinhas e descubra.';
     if (mexeu && !escreveu && m !== M && b.length < 3) recado.value = `Brinquei com os seis pilares e ${junta(b)} ${b.length > 1 ? 'parecem pedir' : 'parece pedir'} mais cuidado hoje.`;
   };
-  $('#pilares').addEventListener('input', e => { mexeu = true; P[+e.target.dataset.p] = +e.target.value; serra(); });
+  $('#pilares').addEventListener('input', e => { if (!mexeu) { $('#convida').textContent = 'Este foi só o primeiro olhar. O diagnóstico completo mostra a nota de cada pilar e por onde começar.'; $('#completo').textContent = 'Descobrir o meu diagnóstico completo'; } mexeu = true; P[+e.target.dataset.p] = +e.target.value; serra(); });
   recado.addEventListener('input', () => { escreveu = true; });
 
   // ---------- o que nasceu, e os textos ----------
-  const SOL = [['VIVER é inegociável', 'Para sair do automático e dar o próximo passo.', 'Piloto por convite', 'https://viverinegociavel.com'], ['Combinado', 'Para pais e filhos: regras claras, autonomia e conversa.', 'Em teste com famílias'], ['Morada', 'Para quem recomeça na Europa e quer a vida financeira clara.', 'Em desenvolvimento'], ['Norte das Marcas', 'Para pequenos negócios que precisam de direção.', 'Em revisão', 'https://nortedasmarcas.com'], ['TRAKO', 'Para percorrer os caminhos de Portugal e Espanha.', 'Em desenvolvimento']];
-  $('#solucoes').innerHTML = SOL.map(([n, p, s, u]) => { const c = `<b>${n}</b><span>${p}</span><small>${s}</small>`; return `<li>${u ? `<a href="${u}">${c}</a>` : `<div>${c}</div>`}</li>`; }).join('');
+  const SOL = [['Viver é inegociável', 'Para sair do automático e dar o próximo passo.', 'Piloto por convite', 'https://viverinegociavel.com', 'Conhecer o Viver'], ['Combinado', 'Para pais e filhos: regras claras, autonomia e conversa.', 'Em teste com famílias', 'https://www.tacombinado.app', 'Conhecer o Combinado'], ['Morada', 'Para quem recomeça na Europa e quer a vida financeira clara.', 'Em desenvolvimento'], ['Norte das Marcas', 'Para pequenos negócios que precisam de direção.', 'Em revisão', 'https://nortedasmarcas.com', 'Conhecer o Norte'], ['Trako', 'Para percorrer os caminhos de Portugal e Espanha.', 'Em desenvolvimento']];
+  $('#solucoes').innerHTML = SOL.map(([n, p, s, u, r]) => `<li><b>${n}<img src="/assets/home/projetos/${n.split(' ')[0].toLowerCase()}.svg" alt="" width="28" height="28"></b><span>${p}</span><small>${s}</small>${u ? `<a class="bt2" href="${u}">${r}</a>` : `<a class="bt2" href="#contato" data-quer="${n}" aria-label="Quero saber mais sobre o projeto ${n}">Quero saber mais</a>`}</li>`).join('');
+  // sem página ainda: o botão leva para a conversa, com o assunto já escolhido
+  let pedido = '';
+  $('#solucoes').addEventListener('click', e => { const b = e.target.closest('[data-quer]'); if (!b) return; $('#assunto').value = 'Uma das soluções do ecossistema'; if (!escreveu || recado.value === pedido) { recado.value = pedido = `Quero saber mais sobre o projeto ${b.dataset.quer}.`; escreveu = true; } });
   const TXT = [['Roteirizar é um ato de coragem', 'Junho de 2025', '2025-06-01-roteirizar-e-um-ato-de-coragem'], ['Os 5 olhares estratégicos para criar experiências que vendem', 'Maio de 2025', '2025-05-01-os-5-olhares-estrategicos'], ['O turismo mudou. Minha bússola também!', 'Abril de 2025', '2025-04-01-o-turismo-mudou'], ['Como você lida com metas?', 'Março de 2025', '2025-03-01-como-voce-lida-com-metas']];
   $('#textos').innerHTML = TXT.map(([t, d, s]) => `<li><a href="/blog/post.html?slug=${s}"><small>${d}</small><b>${t}</b></a></li>`).join('');
 
@@ -96,7 +99,7 @@
     if (c.foto !== ultima) { ultima = c.foto; Cena.foto(c.foto, c); const s = cenas[i + 1]; if (s) Cena.adianta(s.dataset.foto); }
     Cena.luz(v); Cena.entra(Math.max(0, Math.min(1, (m - r.top) / r.height)));
     const bot = $$('main .bt').some(b => { const q = b.getBoundingClientRect(); return q.width && q.bottom > 0 && q.top < H; }), fim = $('#convite').getBoundingClientRect().top < H * .75;
-    $('#siga').classList.toggle('on', scrollY > H * .7 && !fim && !bot && !cenas[i].hasAttribute('data-quieto'));
+    $('#siga').classList.toggle('on', $('#quem').getBoundingClientRect().bottom < H * .35 && !fim && !bot && !cenas[i].hasAttribute('data-quieto'));
   };
   const pede = () => { if (!marcado) marcado = requestAnimationFrame(olha); };
   addEventListener('scroll', pede, { passive: true }); addEventListener('resize', () => { ultima = ''; pede(); });

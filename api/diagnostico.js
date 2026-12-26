@@ -2,7 +2,7 @@
 // Os textos do e-mail acompanham os da página /diagnostico/fast/ (ar.js). Mudou lá, muda aqui.
 
 const SITE = 'https://www.julianosantana.com.br';
-const MENTORIA = `${SITE}/?assunto=mentoria#contato`;
+const MENTORIA = `${SITE}/mentoria/`;
 const VIVER = 'https://viverinegociavel.com';
 
 const PILARES = [

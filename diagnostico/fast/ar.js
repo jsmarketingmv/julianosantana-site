@@ -31,8 +31,6 @@
     {v:10,  t:"Tudo a ver<br>comigo"}
   ];
 
-  var GRUPO_LINK = "https://chat.whatsapp.com/ECQvwH1c3uTA94Js3yWiKX?s=cl&p=i&ilr=0";
-  var MENTORIA_LINK = "/?assunto=mentoria#contato";
 
   var lead = {nome:"", email:"", wpp:""};
   var answers = PILARES.map(function(){return [null,null,null];});
@@ -93,11 +91,49 @@
   function firstName(){return (lead.nome||"").trim().split(/\s+/)[0];}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 
-  function validId(){
-    var nome = el("in-nome").value.trim();
-    var email = el("in-email").value.trim();
-    return nome.length>=2 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  function emailOk(){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el("in-email").value.trim());}
+  function fone(){return Fone.ler(el("in-wpp").value, el("in-pais").value);}
+  function validId(){return el("in-nome").value.trim().length>=2 && emailOk() && fone().ok;}
+
+  // países: os mais comuns primeiro, depois todos em ordem alfabética
+  (function(){
+    var nomes; try{ nomes = new Intl.DisplayNames(["pt-BR"],{type:"region"}); }catch(e){}
+    function op(p){return '<option value="'+p.iso+'">'+(nomes?nomes.of(p.iso):p.iso)+' +'+p.cod+'</option>';}
+    var resto = Fone.paises.slice(Fone.frente).map(op).sort(function(a,b){return a.slice(19).localeCompare(b.slice(19),"pt");});
+    el("in-pais").innerHTML = '<optgroup label="Mais comuns">'+Fone.paises.slice(0,Fone.frente).map(op).join("")+'</optgroup><optgroup label="Todos os outros">'+resto.join("")+'</optgroup>';
+    var regiao = ((navigator.language||"").split("-")[1]||"").toUpperCase();
+    el("in-pais").value = /^pt/i.test(navigator.language||"") && Fone.acha(regiao) ? regiao : "BR";
+  })();
+
+  function aviso(campo, id, texto, certo){
+    el(id).textContent = texto; el(id).classList.toggle("certo", !!certo);
+    el(campo).setAttribute("aria-invalid", texto && !certo ? "true" : "false");
   }
+  function avisoEmail(){
+    aviso("in-email","aviso-email", el("in-email").value.trim() && !emailOk() ? "Confere o e-mail? Ele precisa do @ e do final, como voce@email.com." : "");
+  }
+  function avisoFone(){
+    var r = fone();
+    if(r.vazio) return aviso("in-wpp","aviso-wpp","");
+    if(r.ok) return aviso("in-wpp","aviso-wpp","Certinho: +"+r.pais.cod+" "+Fone.bonito(r), true);
+    var dica = r.pais.iso==="BR" ? "Use o DDD e o número, como (47) 90000-0000." : "Confira o país e a quantidade de números.";
+    aviso("in-wpp","aviso-wpp","Esse número não parece existir. "+dica+" Se preferir, deixe em branco.");
+  }
+  function dicaFone(){var i=el("in-pais").value; el("in-wpp").placeholder = i==="BR" ? "(00) 00000-0000" : i==="PT" ? "900 000 000" : "Seu número";}
+  dicaFone();
+  el("in-email").addEventListener("blur",avisoEmail);
+  el("in-email").addEventListener("input",function(){ if(emailOk()||!this.value) avisoEmail(); });
+  el("in-wpp").addEventListener("input",function(){
+    var r = fone();
+    if(r.pais.iso!==el("in-pais").value){ el("in-pais").value = r.pais.iso; dicaFone(); }
+    if(r.ok) avisoFone(); else if(el("aviso-wpp").classList.contains("certo")) aviso("in-wpp","aviso-wpp","");
+  });
+  el("in-wpp").addEventListener("blur",function(){ var r=fone(); if(r.ok && !r.vazio) this.value = Fone.bonito(r); avisoFone(); });
+  el("in-pais").addEventListener("change",function(){
+    // trocar o país vale mais que um + digitado antes
+    var c=el("in-wpp"); if(/^\s*(\+|00)/.test(c.value)) c.value="";
+    dicaFone(); avisoFone(); updateId();
+  });
   function updateId(){el("id-next").disabled = !validId();}
   ["in-nome","in-email","in-wpp"].forEach(function(id){el(id).addEventListener("input",updateId);});
 
@@ -155,7 +191,7 @@
     return sum/iaAnswers.length;
   }
 
-  function computeLaudo(){
+  function computeLaudo(volta){
     var acao = (pilarScore(0)+pilarScore(1)+pilarScore(2))/3;
     var reacao = (pilarScore(3)+pilarScore(4)+pilarScore(5))/3;
     el("score-acao").innerHTML = round1(acao)+'<small>/10</small>';
@@ -196,7 +232,7 @@
       var s=pilarScore(i), b=band(s);
       barsHtml += '<div>'+
         '<div class="barra-topo"><div class="barra-nome">'+p.name+'<span>'+(p.side==="acao"?"Ação":"Reação")+'</span></div>'+
-        '<div class="barra-dir"><span class="barra-faixa">'+b.label+'</span><span class="barra-val">'+round1(s)+'</span></div></div>'+
+        '<div class="barra-dir"><span class="barra-faixa '+b.k+'">'+b.label+'</span><span class="barra-val">'+round1(s)+'</span></div></div>'+
         '<div class="barra-trilha"><i class="'+p.side+'" data-w="'+(s*10)+'"></i></div></div>';
     });
     el("bars").innerHTML = barsHtml;
@@ -224,7 +260,6 @@
 
     // funil: a mentoria
     el("rota-body").textContent = pre+"esse retrato já mostra onde o seu caminho pede atenção. Na Mentoria Ação & Reação eu caminho junto com você, como um guia nas trilhas e montanhas: com presença, apoio e uma rota pensada para o seu momento.";
-    el("passo-2").textContent = "Uma rota feita para o seu momento, começando por "+weakName+", o pilar que mais pede cuidado hoje.";
 
     // funil leve: o VIVER, para quem prefere começar no próprio ritmo
     el("viver-ponte").textContent = pre+"se você prefere começar no seu ritmo, o VIVER te acompanha. Uma conversa com o GU.IA, o guia que pergunta, escuta e ajuda você a trabalhar o pilar "+weakName+", um passo de cada vez.";
@@ -233,10 +268,9 @@
       "Ação " + round1(acao) + " (" + band(acao).label + ") · Reação " + round1(reacao) + " (" + band(reacao).label + ")\n"+
       "Pilar que mais pede cuidado: " + weakName + " (" + round1(weakVal) + ")\n"+
       "Você e a IA: " + round1(ia) + " (" + iaBand.label + ")";
-    try{ localStorage.setItem("ar-diagnostico", JSON.stringify({nome:lead.nome, email:lead.email, resumo:resumo})); }catch(e){}
-    el("rota-cta-mentoria").href = MENTORIA_LINK;
+    try{ localStorage.setItem("ar-diagnostico", JSON.stringify({nome:lead.nome, email:lead.email, resumo:resumo, acao:round1(acao), reacao:round1(reacao), fraco:weakName})); }catch(e){}
 
-    el("rota-sent").textContent = "Uma cópia do seu resultado está indo para "+lead.email+".";
+    el("rota-sent").textContent = volta ? "" : "Uma cópia do seu resultado está indo para "+lead.email+".";
 
     serra();
     show("step-laudo");
@@ -245,8 +279,41 @@
       el("bars").querySelectorAll(".barra-trilha i").forEach(function(b){b.style.width=b.getAttribute("data-w")+"%";});
     });});
 
+    levar(acao, reacao, weakIdx, title, body);
+    if(volta) return; // só reabriu o resultado: não grava nem manda e-mail de novo
+    try{ sessionStorage.setItem("ar-laudo", JSON.stringify({lead:{nome:lead.nome,email:lead.email}, answers:answers, ia:iaAnswers})); }catch(e){}
     submitToBrevo(acao, reacao, weakIdx, weakVal, ia);
   }
+
+  // ---------- levar o retrato: PDF e WhatsApp ----------
+  var retrato = null, vez = 0;
+  function levar(acao, reacao, weakIdx, titulo, texto){
+    var forteIdx=0; PILARES.forEach(function(p,i){ if(pilarScore(i)>pilarScore(forteIdx)) forteIdx=i; });
+    var iguais = pilarScore(forteIdx)===pilarScore(weakIdx), forte = iguais ? "Os seis pilares" : PILARES[forteIdx].name, fraco = PILARES[weakIdx].name;
+    el("levar-texto").textContent = iguais ? "Os seus seis pilares estão no mesmo nível. Guarde este retrato e refaça daqui a um tempo, para ver a sua montanha mudar."
+      : "Tenha orgulho de "+forte+", que já te sustenta. E "+fraco+" é onde dá para crescer agora. Refaça daqui a um tempo e veja a sua montanha mudar.";
+    function nota(s){var b=band(s);return {nota:round1(s), faixa:b.label, k:b.k, v:s};}
+    var pdfBt=el("pdf-btn"), esta=++vez; retrato=null;
+    pdfBt.removeAttribute("href"); pdfBt.setAttribute("aria-disabled","true"); pdfBt.textContent="Preparando o PDF..."; el("levar-previa").hidden=true;
+    el("levar-dica").textContent = noCelular() ? "No WhatsApp, o PDF vai junto. É só escolher para quem mandar." : "No computador, o WhatsApp leva as suas notas em texto. Para mandar o PDF, baixe e anexe na conversa.";
+    zapTexto = "Fiz o Diagnóstico Ação & Reação, de Juliano Sant'Ana.\n\nMinha Ação: "+round1(acao)+" ("+band(acao).label+")\nMinha Reação: "+round1(reacao)+" ("+band(reacao).label+")\n\nE a sua caminhada, como está? São uns 5 minutos, de graça:\nhttps://www.julianosantana.com.br/diagnostico/fast/";
+    Retrato.gera({
+      nome:lead.nome.trim(), data:new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}),
+      acao:nota(acao), reacao:nota(reacao), titulo:titulo, texto:texto, forte:forte, fraco:fraco,
+      pilares:PILARES.map(function(p,i){var n=nota(pilarScore(i));n.nome=p.name;return n;}),
+      montanha:Array.prototype.map.call(document.querySelectorAll("#serra g path"),function(p){return {d:p.getAttribute("d"), o:parseFloat(p.style.opacity)};})
+    }).then(function(r){
+      if(esta!==vez) return;
+      retrato=r; el("levar-previa").src=r.imagem; el("levar-previa").hidden=false;
+      if(pdfBt.dataset.url) URL.revokeObjectURL(pdfBt.dataset.url);
+      pdfBt.href=pdfBt.dataset.url=URL.createObjectURL(r.arquivo); pdfBt.download=r.arquivo.name; pdfBt.removeAttribute("aria-disabled"); pdfBt.textContent="Baixar em PDF";
+    }).catch(function(e){ console.error("PDF:",e); if(esta!==vez) return; pdfBt.hidden=true; el("levar-dica").textContent="Não consegui montar o PDF neste aparelho, mas a cópia do resultado vai para o seu e-mail."; });
+  }
+  var zapTexto = "";
+  function noCelular(){
+    try{ return matchMedia("(pointer:coarse)").matches && !!navigator.canShare && navigator.canShare({files:[new File(["a"],"a.pdf",{type:"application/pdf"})]}); }catch(e){ return false; }
+  }
+  function abreZap(){ window.open("https://wa.me/?text="+encodeURIComponent(zapTexto), "_blank", "noopener"); }
 
   // Mesmo envio de antes: grava o contato no Brevo e dispara o e-mail com o resultado.
   function submitToBrevo(acao, reacao, weakIdx, weakVal, ia){
@@ -282,7 +349,7 @@
       if(!validId())return;
       lead.nome=el("in-nome").value.trim();
       lead.email=el("in-email").value.trim();
-      lead.wpp=el("in-wpp").value.trim();
+      lead.wpp=fone().e164;
       current=0;renderPilar(0);show("step-quiz");
     });
     el("next-btn").addEventListener("click",function(){
@@ -293,11 +360,20 @@
       if(current===0){show("step-id");return;}
       current--;renderPilar(current);topo();
     });
-    el("group-btn").addEventListener("click",function(e){
-      e.preventDefault();
-      window.open(GRUPO_LINK, "_blank", "noopener");
+    el("zap-btn").addEventListener("click",function(){
+      if(!retrato || !noCelular()) return abreZap();
+      navigator.share({files:[retrato.arquivo], text:zapTexto}).catch(function(e){ if(e.name!=="AbortError") abreZap(); });
     });
+    // quem saiu do resultado e voltou, encontra o resultado, e não o começo
+    try{
+      var g = JSON.parse(sessionStorage.getItem("ar-laudo")||"null");
+      if(g && g.answers.length===6 && g.ia.length===6 && g.answers.every(function(a){return a.length===3 && a.every(function(v){return typeof v==="number";});})){
+        lead.nome=g.lead.nome; lead.email=g.lead.email; el("in-nome").value=lead.nome; el("in-email").value=lead.email; updateId();
+        answers=g.answers; iaAnswers=g.ia; computeLaudo(true);
+      }
+    }catch(e){}
     el("restart-btn").addEventListener("click",function(){
+      try{ sessionStorage.removeItem("ar-laudo"); }catch(e){}
       answers=PILARES.map(function(){return [null,null,null];});
       iaAnswers=PILARES.map(function(){return null;});
       current=0;

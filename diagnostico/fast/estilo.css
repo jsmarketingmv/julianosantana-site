@@ -39,3 +39,21 @@ div.ia{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 32px;margin-t
 @media(max-width:820px){div.ia{grid-template-columns:minmax(0,1fr)}.viver-banner{padding-top:26px}.viver-foto{object-position:50% 0;height:auto;aspect-ratio:3/4;bottom:auto}.viver-banner::after{background:linear-gradient(rgba(36,28,14,.42),rgba(48,34,12,.24) 120px,rgba(48,34,12,.3) min(44vw,250px),rgba(13,27,18,.78) min(74vw,400px),#12291F min(128vw,980px))}.viver-marca{margin-bottom:min(52vw,280px)}.viver-itens{grid-template-columns:minmax(0,1fr);gap:12px}.ia .nota-ia{grid-column:1;grid-row:auto;text-align:left;margin:14px 0 4px}.faixas-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.mentoria{padding-top:min(96vw,60svh);align-content:start}.mentoria>img{inset:0 0 auto;width:100%;height:min(110vw,70svh)}.mentoria::after{background:linear-gradient(rgba(11,20,22,.9),rgba(11,20,22,0) 90px,rgba(11,20,22,0) min(60vw,38svh),var(--fundo) min(108vw,69svh))}}
 @media(max-width:640px){.abertura .bt,.mentoria .bt,.viver .bt{width:100%}.escala{grid-template-columns:repeat(6,minmax(0,1fr))}.escala button{grid-column:span 2;font-size:14.5px;min-height:56px;padding:6px 4px}.escala button:nth-child(n+4){grid-column:span 3}.barra-dir{width:100%;justify-content:space-between}.q p{font-size:17px}.linha-nav .bt{flex:1;padding-inline:18px}}
 @media(max-width:420px){.tela .vidro{padding-inline:15px}}
+
+/* telefone com país e avisos do cadastro */
+.fone{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:8px}.fone select{width:100%;min-height:54px;padding:13px 40px 13px 18px;border-radius:18px;border:1px solid rgba(251,245,234,.36);color:var(--claro);font:inherit;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;background:rgba(7,14,16,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23FF9A62' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 16px center/12px}.fone option,.fone optgroup{background:#0f1b1f;color:var(--claro)}
+.aviso{font-size:14.5px;line-height:1.45;margin-top:8px;color:var(--rosa)}.aviso:empty{display:none}.aviso.certo{color:var(--verde)}.campo input[aria-invalid=true]{border-color:var(--brasa)}
+@media(max-width:520px){.fone{grid-template-columns:minmax(0,1fr)}}
+
+/* cor com sentido: brasa para o caminho, gelo para a IA, verde para a escolha */
+:root{--verde:#A9D46F;--gelo:#9AD4E6}
+.lado.acao,.grupo{color:var(--brasa)}.grupo.ia{color:var(--gelo)}
+.escala button:hover{border-color:var(--verde)}.escala button[aria-pressed=true],.q.reacao .escala button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:var(--tinta)}.escala button:focus-visible{outline-color:var(--claro);outline-offset:3px;border-radius:16px}
+
+/* as faixas das notas, cada uma com a sua cor */
+.barra-faixa.forca,.faixa.forca .fk{color:var(--verde)}.barra-faixa.firme,.faixa.firme .fk{color:var(--gelo)}.barra-faixa.constru,.faixa.constru .fk{color:#F2C25E}.barra-faixa.cego,.faixa.cego .fk{color:var(--brasa)}
+
+/* levar o retrato */
+.levar{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:clamp(48px,8vh,76px)}.levar>div:only-of-type{display:grid;gap:14px}.levar h3{font:300 clamp(28px,3.4vw,42px)/1.16 var(--serifa);letter-spacing:-.02em;text-wrap:balance}.levar .acoes{gap:12px;margin-top:6px}.levar .bt,.levar .bt2{padding-inline:26px}
+.levar img{width:100%;height:auto;border-radius:12px;box-shadow:0 26px 60px -24px #000,0 0 0 1px var(--linha);rotate:-2.5deg}.levar img[hidden]+div{grid-column:1/-1}
+@media(max-width:720px){.levar{grid-template-columns:minmax(0,1fr)}.levar img{width:min(62%,230px);margin:4px auto 6px}.levar .bt,.levar .bt2{width:100%}}

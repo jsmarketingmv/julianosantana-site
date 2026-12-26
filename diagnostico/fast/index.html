@@ -61,11 +61,16 @@
         </div>
         <div class="campo">
           <label for="in-email">Seu e-mail</label>
-          <input type="email" id="in-email" placeholder="voce@email.com" autocomplete="email">
+          <input type="email" id="in-email" placeholder="voce@email.com" autocomplete="email" aria-describedby="aviso-email">
+          <p class="aviso" id="aviso-email" aria-live="polite"></p>
         </div>
         <div class="campo">
           <label for="in-wpp">WhatsApp <small>(opcional)</small></label>
-          <input type="tel" id="in-wpp" placeholder="(00) 00000-0000" autocomplete="tel">
+          <div class="fone">
+            <select id="in-pais" aria-label="País do WhatsApp"></select>
+            <input type="tel" id="in-wpp" autocomplete="tel" aria-describedby="aviso-wpp">
+          </div>
+          <p class="aviso" id="aviso-wpp" aria-live="polite"></p>
         </div>
         <p class="privado">Seus dados ficam comigo. Nada de spam, prometo.</p>
         <div class="linha-nav">
@@ -118,13 +123,27 @@
 
         <div class="barras" id="bars"></div>
 
+        <div class="levar vidro" aria-labelledby="levar-titulo">
+          <img id="levar-previa" alt="Prévia do seu retrato em PDF" width="1240" height="1754" hidden>
+          <div>
+            <p class="rot">Ação &amp; Reação por Juliano Sant'Ana</p>
+            <h3 id="levar-titulo">Este retrato é seu. Leve com você.</h3>
+            <p id="levar-texto"></p>
+            <div class="acoes">
+              <button type="button" class="bt" id="zap-btn">Compartilhar no WhatsApp</button>
+              <a class="bt2" id="pdf-btn" role="button" aria-disabled="true">Preparando o PDF...</a>
+            </div>
+            <p class="mini" id="levar-dica" aria-live="polite"></p>
+          </div>
+        </div>
+
         <div class="faixas">
           <p class="rot">Como ler as notas</p>
           <div class="faixas-grade">
-            <div class="faixa"><div class="fr">0 a 3,9</div><div class="fk">Pede cuidado</div><div class="fm">Merece atenção agora</div></div>
-            <div class="faixa"><div class="fr">4 a 5,9</div><div class="fk">Em construção</div><div class="fm">Uma base que está crescendo</div></div>
-            <div class="faixa"><div class="fr">6 a 7,9</div><div class="fk">Caminho firme</div><div class="fm">Terreno sólido</div></div>
-            <div class="faixa"><div class="fr">8 a 10</div><div class="fk">Força de rota</div><div class="fm">Força que sustenta</div></div>
+            <div class="faixa cego"><div class="fr">0 a 3,9</div><div class="fk">Pede cuidado</div><div class="fm">Merece atenção agora</div></div>
+            <div class="faixa constru"><div class="fr">4 a 5,9</div><div class="fk">Em construção</div><div class="fm">Uma base que está crescendo</div></div>
+            <div class="faixa firme"><div class="fr">6 a 7,9</div><div class="fk">Caminho firme</div><div class="fm">Terreno sólido</div></div>
+            <div class="faixa forca"><div class="fr">8 a 10</div><div class="fk">Força de rota</div><div class="fm">Força que sustenta</div></div>
           </div>
         </div>
 
@@ -146,15 +165,10 @@
         <p class="rot">Mentoria Ação &amp; Reação</p>
         <h2 id="mentoria-titulo">Ninguém precisa caminhar <span class="laranja">sozinho.</span></h2>
         <p class="guia" id="rota-body"></p>
-        <ol class="passos">
-          <li><span>Uma primeira conversa, sem compromisso, para entender onde você está e para onde quer ir.</span></li>
-          <li><span id="passo-2">Uma rota feita para o seu momento, começando pelo pilar que mais pede cuidado.</span></li>
-          <li><span>Encontros com presença e apoio, no seu ritmo, como um guia nas trilhas e montanhas.</span></li>
-        </ol>
         <div class="acoes">
-          <a href="/?assunto=mentoria#contato" class="bt" id="rota-cta-mentoria">Quero conhecer a mentoria</a>
+          <a href="/mentoria/" class="bt" id="rota-cta-mentoria">Quero conhecer a mentoria</a>
         </div>
-        <p class="grupo-link">Ou, se preferir ir com calma, <a href="#" id="group-btn">entre no grupo Ação &amp; Reação</a> e caminhe com a gente.</p>
+        <p class="grupo-link">Ou, se preferir ir com calma, <a href="https://chat.whatsapp.com/ECQvwH1c3uTA94Js3yWiKX?s=cl&amp;p=i&amp;ilr=0" target="_blank" rel="noopener" id="group-btn">entre no grupo Ação &amp; Reação</a> e caminhe com a gente.</p>
         <p class="enviado" id="rota-sent"></p>
       </div>
     </section>
@@ -190,9 +204,11 @@
 
 <footer class="pe">
   <p><b>Juliano Sant'Ana</b>Toda ação gera uma reação.</p>
-  <nav aria-label="Rodapé"><a href="/">Início</a><a href="/blog/">Blog</a><a href="/diagnostico/fast/">Diagnóstico</a><a href="https://instagram.com/julianopsantana" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/julianopsantana/" target="_blank" rel="noopener">LinkedIn</a><a href="https://viverinegociavel.com" target="_blank" rel="noopener">VIVER</a></nav>
+  <nav aria-label="Rodapé"><a href="/">Início</a><a href="/blog/">Blog</a><a href="/mentoria/">Mentoria</a><a href="https://instagram.com/julianopsantana" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/julianopsantana/" target="_blank" rel="noopener">LinkedIn</a><a href="https://viverinegociavel.com" target="_blank" rel="noopener">VIVER</a></nav>
 </footer>
 
+<script src="./fone.js"></script>
+<script src="./retrato.js"></script>
 <script src="./ar.js"></script>
 </body>
 </html>
